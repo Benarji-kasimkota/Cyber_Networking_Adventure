@@ -39,8 +39,15 @@ let PAL = PALETTES.light;
 const canvas = document.getElementById('c');
 let renderer = null;
 if (!HEADLESS) {
-  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
-  renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  try {
+    renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+  } catch (e) {
+    renderer = null;
+    const m = document.getElementById('loading');
+    if (m) m.textContent = 'This game needs WebGL (3D graphics). Please try a recent Chrome, Edge, Firefox or Safari with hardware acceleration on.';
+    throw e;
+  }
 }
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(55, 16 / 9, 0.1, 400);
