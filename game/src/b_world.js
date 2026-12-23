@@ -116,7 +116,7 @@ function respawn(first) {
   snapCamera();
 }
 function buildSkyNet(SW, SD) {
-  // Indra's Net hangs in the sky: a lattice of jewels, joined by threads of light
+  // The Jewel Net hangs in the sky: a lattice of jewels, joined by threads of light
   const pts = [], line = [];
   const N = 9, span = Math.max(SW, SD) * 1.6, y = 34;
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {

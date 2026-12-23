@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 2: The Echo Caves  (Guild of the Conch)
+// NETWEAVER — Level 2: The Echo Caves  (Guild of the Conch)
 // Teaches: bits & bytes, place values, binary<->decimal, hex, bandwidth vs latency, copper/fibre/radio. Unlocks Echo.
 GAME.registerLevel({
   id: 2,

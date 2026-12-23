@@ -1,4 +1,4 @@
-/* INDRAJĀLA — Level 6 — The River Crossroads — Guild of the Lotus */
+/* NETWEAVER — Level 6 — The River Crossroads — Guild of the Lotus */
 GAME.registerLevel({
   id: 6,
   title: 'The River Crossroads',

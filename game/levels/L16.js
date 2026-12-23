@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 16: The Fortress of Walls (Guild of the Banyan)
+// NETWEAVER — Level 16: The Fortress of Walls (Guild of the Banyan)
 // Firewalls (packet filter, stateful, NGFW, WAF), ACL order + implicit deny, wildcard masks,
 // VLANs & 802.1Q, segmentation, DMZ, proxies, NAC. Unlocks Ward (E).
 GAME.registerLevel({

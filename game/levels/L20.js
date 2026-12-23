@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 20: The Archive of Whispers (Guild of the Banyan)
+// NETWEAVER — Level 20: The Archive of Whispers (Guild of the Banyan)
 // Logging & SIEM: log anatomy, syslog PRI & severities, Windows Event IDs (4624/4625/4672/4688/4720, 1102),
 // Sysmon, NTP & time zones, centralised logging & forwarders, Splunk SPL, Elastic KQL, Sentinel KQL,
 // QRadar AQL, correlation rules & dashboards. End of Act II.

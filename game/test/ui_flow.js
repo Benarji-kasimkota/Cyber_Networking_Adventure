@@ -613,6 +613,8 @@ async function playLevel(w, h, id, o) {
     wa.close();
     wa = makeGame({ storage: store }); ha = H(wa); Da = ha.D;
     ok(/Welcome back/.test(ha.top().textContent), 'title says welcome back');
+    ok(/Netweaver/.test(ha.top().textContent) && !/Indraj/i.test(ha.top().textContent), 'title shows the name Netweaver');
+    ok(wa.document.title === 'Netweaver: The Jewel Net', 'tab title is Netweaver: ' + wa.document.title);
     ok(ha.d.activeElement === ha.$('[data-a=cont]') || ha.$('[data-a=cont]').hasAttribute('autofocus'), 'Continue is the first choice');
     ha.click(ha.$('[data-a=cont]')); await sleep(40);
     ok(Da.W.L.id === 1 && Math.abs(Da.W.px - tx) < 0.2 && Math.abs(Da.W.pz - tz) < 0.2, 'Continue puts the player back on the same spot: ' + [Da.W.px, Da.W.pz]);

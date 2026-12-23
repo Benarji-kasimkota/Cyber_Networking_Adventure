@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 17: The Toolsmiths' Forge (Guild of the Banyan)
+// NETWEAVER — Level 17: The Toolsmiths' Forge (Guild of the Banyan)
 // Everyday network CLI: ipconfig / ip a, ping & TTL, traceroute / tracert, nslookup / dig,
 // netstat / ss, arp -a, route / ip route, curl, netcat, whois. Troubleshooting bottom-up.
 GAME.registerLevel({

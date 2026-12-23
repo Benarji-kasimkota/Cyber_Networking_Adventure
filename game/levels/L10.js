@@ -1,4 +1,4 @@
-/* INDRAJĀLA — Level 10 — The Monastery of Gifts — Guild of the Lotus */
+/* NETWEAVER — Level 10 — The Monastery of Gifts — Guild of the Lotus */
 GAME.registerLevel({
   id: 10,
   title: 'The Monastery of Gifts',

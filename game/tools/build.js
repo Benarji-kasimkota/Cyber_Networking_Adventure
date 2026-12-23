@@ -10,8 +10,8 @@ const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>Indrajāla: The Jewel Net</title>
-<meta name="claude:search" content="Indrajāla is a 3D adventure game that teaches networking and cyber security from zero across 30 levels. Walk a colourful world of Indra's Net, learn packets, IP, routing, DNS, TLS, firewalls, SIEM, pentesting and incident response, and solve an escape room at the end of every level. Choices shape one of four endings.">
+<title>Netweaver: The Jewel Net</title>
+<meta name="claude:search" content="Netweaver is a 3D adventure game that teaches networking and cyber security from zero across 30 levels. Walk a colourful world of the Jewel Net, learn packets, IP, routing, DNS, TLS, firewalls, SIEM, pentesting and incident response, and solve an escape room at the end of every level. Choices shape one of four endings.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">

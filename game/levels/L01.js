@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 1: The Still Well  (Guild of the Conch)
+// NETWEAVER — Level 1: The Still Well  (Guild of the Conch)
 // Teaches: what a network is (nodes, links, messages), sender/receiver, client & server, protocol.
 GAME.registerLevel({
   id: 1,

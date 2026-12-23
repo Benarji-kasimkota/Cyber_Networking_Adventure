@@ -1,4 +1,4 @@
-# Indrajāla: The Jewel Net
+# Netweaver: The Jewel Net
 
 A 3D browser adventure that teaches networking and cyber security from zero, in 30 levels across 3 acts, with an escape-room vault at the end of every level and four endings.
 
@@ -7,6 +7,8 @@ A 3D browser adventure that teaches networking and cyber security from zero, in 
 **Saves:** progress saves by itself, on this device and, when played on claude.ai, in a private save for your account. Continue on the title screen drops you back on the same level, at the spot where you stood.
 
 **Theme:** Settings has Light, Dark and Match my device. Dark mode gives every level a night sky with glowing jewels.
+
+**Name:** the game is called Netweaver. It was first called Indrajāla; saves made under the old name still load.
 
 **Characters:** short, friendly names from many places (Mira the mentor, Nox the masked stranger, Hush the serpent of silence, Pip, Rosa, Kenzo, Noor, Kofi and more).
 

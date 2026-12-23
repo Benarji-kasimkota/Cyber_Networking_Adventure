@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 19: The Hall of Seals (Guild of the Banyan)
+// NETWEAVER — Level 19: The Hall of Seals (Guild of the Banyan)
 // IAM: AAA, password hashing & salts, MFA factors & fatigue, RBAC/ABAC, least privilege,
 // separation of duties, PAM vaults, SSO with SAML / OAuth 2.0 / OIDC (JWT), Kerberos & AD,
 // Entra ID / Okta, joiner-mover-leaver, access reviews. Nox appears (MFA fatigue).

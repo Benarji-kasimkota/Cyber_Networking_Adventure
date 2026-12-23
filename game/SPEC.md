@@ -1,4 +1,4 @@
-# INDRAJĀLA — The Jewel Net
+# NETWEAVER — The Jewel Net (first called Indrajāla)
 ### A black-and-white 3D networking adventure (design spec for level designers)
 
 ## 1. The player and the promise

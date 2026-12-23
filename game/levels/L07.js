@@ -1,4 +1,4 @@
-/* INDRAJĀLA — Level 7 — The Tower of Seven Floors — Guild of the Lotus */
+/* NETWEAVER — Level 7 — The Tower of Seven Floors — Guild of the Lotus */
 GAME.registerLevel({
   id: 7,
   title: 'The Tower of Seven Floors',

@@ -1,4 +1,4 @@
-/* INDRAJĀLA — Level 8 — The Twin Ferries — Guild of the Lotus */
+/* NETWEAVER — Level 8 — The Twin Ferries — Guild of the Lotus */
 GAME.registerLevel({
   id: 8,
   title: 'The Twin Ferries',

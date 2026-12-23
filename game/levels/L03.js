@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 3: The Weavers' Bazaar  (Guild of the Conch)
+// NETWEAVER — Level 3: The Weavers' Bazaar  (Guild of the Conch)
 // Teaches: topologies (bus/star/ring/mesh, SPOF, redundancy), PAN/LAN/MAN/WAN/Internet, media, client-server vs P2P.
 GAME.registerLevel({
   id: 3,

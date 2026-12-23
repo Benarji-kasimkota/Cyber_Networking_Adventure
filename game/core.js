@@ -1,4 +1,4 @@
-/* INDRAJALA core: pure game logic shared by the browser engine and the Node validator/tests. */
+/* NETWEAVER core: pure game logic shared by the browser engine and the Node validator/tests. */
 (function (root) {
   'use strict';
 

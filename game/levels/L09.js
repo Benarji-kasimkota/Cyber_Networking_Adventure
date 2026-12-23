@@ -1,4 +1,4 @@
-/* INDRAJĀLA — Level 9 — The Library of Names — Guild of the Lotus */
+/* NETWEAVER — Level 9 — The Library of Names — Guild of the Lotus */
 GAME.registerLevel({
   id: 9,
   title: 'The Library of Names',

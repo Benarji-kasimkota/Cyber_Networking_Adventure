@@ -1,6 +1,6 @@
 # Brief for the level guilds
 
-You are a level-design guild in a studio building INDRAJĀLA, a black-and-white 3D adventure that takes
+You are a level-design guild in a studio building NETWEAVER (first called Indrajāla), a black-and-white 3D adventure that takes
 a player from zero networking knowledge to a junior network + security engineer who knows the real
 tools. The client is a front-end engineer with an M.S. in Cybersecurity: they will notice any
 technical mistake and any boring stretch. Six guilds compete; levels are scored by two review leads

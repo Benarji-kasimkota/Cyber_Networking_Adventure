@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 5: The Hall of Numbers  (Guild of the Conch)
+// NETWEAVER — Level 5: The Hall of Numbers  (Guild of the Conch)
 // Teaches: IPv4 & octets, network vs host, subnet masks & CIDR, host counts, network/broadcast addresses,
 // subnetting a /24, why both MAC and IP exist. Ends with the first glimpse of Hush's coil.
 GAME.registerLevel({

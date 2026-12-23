@@ -604,7 +604,7 @@ function titleScreen() {
   const has = S.started;
   const CL = levelById(Math.min(S.level, LEVELS.length));
   const where = has ? `Level ${S.level} · ${CL.title}` : '';
-  const P = openPanel(`<div class="title-art">◆</div><h1 class="game">Indrajāla</h1><p class="sub">The Jewel Net</p>
+  const P = openPanel(`<div class="title-art">◆</div><h1 class="game">Netweaver</h1><p class="sub">The Jewel Net</p>
     ${has ? `<p class="lead">Welcome back, ${esc(S.name)}. Your journey is saved right where you left it.</p>` : `<p class="lead">A 3D adventure where you learn networking and cyber security, from your very first packet to stopping Hush, the serpent of silence.</p>`}
     <div class="col">${has ? `<button class="btn primary" data-a="cont" autofocus>Continue<span class="btn-sub">${esc(where)}</span></button>` : ''}
     <button class="btn ${has ? 'ghost' : 'primary'}" data-a="new">${has ? 'Start a new journey' : 'Begin the journey'}</button>

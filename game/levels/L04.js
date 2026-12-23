@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 4: The Gatehouse of True-Names  (Guild of the Conch)
+// NETWEAVER — Level 4: The Gatehouse of True-Names  (Guild of the Conch)
 // Teaches: MAC addresses & OUI, Ethernet frames, hub vs switch, MAC learning, broadcast, collision vs broadcast domains.
 // Nox's first appearance.
 GAME.registerLevel({

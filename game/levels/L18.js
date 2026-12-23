@@ -1,4 +1,4 @@
-// INDRAJĀLA — Level 18: The Listening Stones (Guild of the Banyan)
+// NETWEAVER — Level 18: The Listening Stones (Guild of the Banyan)
 // Packet analysis: Wireshark (capture vs display filters, Follow TCP Stream, Statistics),
 // tcpdump (BPF, -i, -nn, -w), Zeek logs, NetFlow/IPFIX, cleartext creds, DNS tunnelling exfiltration.
 GAME.registerLevel({
