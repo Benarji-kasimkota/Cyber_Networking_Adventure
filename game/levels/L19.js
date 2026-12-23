@@ -1,7 +1,7 @@
 // INDRAJĀLA — Level 19: The Hall of Seals (Guild of the Banyan)
 // IAM: AAA, password hashing & salts, MFA factors & fatigue, RBAC/ABAC, least privilege,
 // separation of duties, PAM vaults, SSO with SAML / OAuth 2.0 / OIDC (JWT), Kerberos & AD,
-// Entra ID / Okta, joiner-mover-leaver, access reviews. Chhāyā appears (MFA fatigue).
+// Entra ID / Okta, joiner-mover-leaver, access reviews. Nox appears (MFA fatigue).
 GAME.registerLevel({
   id: 19,
   title: 'The Hall of Seals',
@@ -13,43 +13,43 @@ GAME.registerLevel({
   start: [0, 26],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Hall of Seals, {name}. Here the Net decides WHO you are, and what you may touch.' },
-    { s: 'Sīlā', t: 'Name? Seal? Purpose? Stamp, stamp, stamp. Welcome to the Hall. Please do not touch anything you are not allowed to.' },
-    { s: 'Ānvi', t: 'Vritra no longer needs to break walls. It is easier to steal a seal and walk through the front door.' },
-    { s: 'Ānvi', t: 'Learn how seals are checked, granted and taken away. And if a masked stranger offers help... think.' }
+    { s: 'Mira', t: 'The Hall of Seals, {name}. Here the Net decides WHO you are, and what you may touch.' },
+    { s: 'Selma', t: 'Name? Seal? Purpose? Stamp, stamp, stamp. Welcome to the Hall. Please do not touch anything you are not allowed to.' },
+    { s: 'Mira', t: 'Hush no longer needs to break walls. It is easier to steal a seal and walk through the front door.' },
+    { s: 'Mira', t: 'Learn how seals are checked, granted and taken away. And if a masked stranger offers help... think.' }
   ],
   outro: [
-    { s: 'Sīlā', t: 'Every seal checked, every key justified, every leaver locked out. Stamp. I could cry. Stamp.' },
-    { s: 'Rājan', t: 'Fewer keys on my belt. Lighter walk. I hate admitting that.' },
-    { s: 'Ānvi', t: 'Next is the Archive of Whispers, {name}. Every seal you used today left a record there.' }
+    { s: 'Selma', t: 'Every seal checked, every key justified, every leaver locked out. Stamp. I could cry. Stamp.' },
+    { s: 'Rory', t: 'Fewer keys on my belt. Lighter walk. I hate admitting that.' },
+    { s: 'Mira', t: 'Next is the Archive of Whispers, {name}. Every seal you used today left a record there.' }
   ],
   entities: [
     // ---------------- Entrance ----------------
-    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Ānvi (in a jewel)', x: -7, z: 24,
+    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Mira (in a jewel)', x: -7, z: 24,
       talk: [
-        { s: 'Ānvi', t: 'Passwords are never stored as they are, {name}. A good hall keeps only a slow, salted hash: bcrypt or Argon2.' },
-        { s: 'Ānvi', t: 'Real halls: Active Directory and Entra ID (Microsoft), Okta, Ping. Vaults for admin keys: CyberArk, HashiCorp Vault.' },
-        { s: 'Ānvi', t: 'Cipher Sight (R) reads sealed ledgers. Echo (Q) finds notes people hid. Both matter here.' }
+        { s: 'Mira', t: 'Passwords are never stored as they are, {name}. A good hall keeps only a slow, salted hash: bcrypt or Argon2.' },
+        { s: 'Mira', t: 'Real halls: Active Directory and Entra ID (Microsoft), Okta, Ping. Vaults for admin keys: CyberArk, HashiCorp Vault.' },
+        { s: 'Mira', t: 'Cipher Sight (R) reads sealed ledgers. Echo (Q) finds notes people hid. Both matter here.' }
       ],
-      again: [{ s: 'Ānvi', t: 'Who are you? Prove it. What may you do? We wrote it down. That is the whole hall.' }] },
+      again: [{ s: 'Mira', t: 'Who are you? Prove it. What may you do? We wrote it down. That is the whole hall.' }] },
 
-    { type: 'npc', id: 'sila', model: 'scribe', label: 'Sīlā, Keeper of Seals', x: 7, z: 19,
+    { type: 'npc', id: 'sila', model: 'scribe', label: 'Selma, Keeper of Seals', x: 7, z: 19,
       talk: [
-        { s: 'Sīlā', t: 'Four stamps for every visitor, in order. Claim. Prove. Permit. Record. I do them in my sleep.' },
-        { s: 'Sīlā', t: 'Also: someone left the hall yesterday. The change order is still at the steward\'s desk, north-west. Bring it?' },
-        { s: 'Sīlā', t: 'A leaver who keeps their seal for a week is a gift to Vritra. Same day. Always same day.' }
+        { s: 'Selma', t: 'Four stamps for every visitor, in order. Claim. Prove. Permit. Record. I do them in my sleep.' },
+        { s: 'Selma', t: 'Also: someone left the hall yesterday. The change order is still at the steward\'s desk, north-west. Bring it?' },
+        { s: 'Selma', t: 'A leaver who keeps their seal for a week is a gift to Hush. Same day. Always same day.' }
       ],
-      again: [{ s: 'Sīlā', t: 'Joiner, mover, leaver. Give, adjust, remove. Stamp.' }] },
+      again: [{ s: 'Selma', t: 'Joiner, mover, leaver. Give, adjust, remove. Stamp.' }] },
 
     { type: 'station', id: 'aaa_seal', model: 'altar', label: 'The Four Stamps', x: 0, z: 14,
       objective: 'Stamp the four A\'s in order',
       teach: [
-        { t: 'Identification: you CLAIM who you are ("I am Rājan"). Authentication: you PROVE it (password, key, face).',
-          d: { type: 'seq', actors: ['Rājan', 'Hall'], msgs: [[0, 1, 'I am rajan'], [1, 0, 'Prove it'], [0, 1, 'password + code'], [1, 0, 'OK: you may read ledgers']] } },
+        { t: 'Identification: you CLAIM who you are ("I am Rory"). Authentication: you PROVE it (password, key, face).',
+          d: { type: 'seq', actors: ['Rory', 'Hall'], msgs: [[0, 1, 'I am rajan'], [1, 0, 'Prove it'], [0, 1, 'password + code'], [1, 0, 'OK: you may read ledgers']] } },
         { t: 'Authorization: what you may DO once inside. Accounting: a record of what you did. Together: AAA. RADIUS and TACACS+ do AAA for network gear.' }
       ],
       challenge: { kind: 'order', q: 'A visitor reaches the ledger room. Put the four A\'s in the order they happen.',
-        items: ['Identification: "I am Rājan"', 'Authentication: password + one-time code', 'Authorization: role allows reading ledgers', 'Accounting: "rajan read ledger 7 at 10:02"'],
+        items: ['Identification: "I am Rory"', 'Authentication: password + one-time code', 'Authorization: role allows reading ledgers', 'Accounting: "rajan read ledger 7 at 10:02"'],
         hint: 'Claim, prove, permit, record.',
         why: 'You can\'t authorize someone you haven\'t authenticated, and accounting records what the authorized person actually did.' },
       learn: { title: 'AAA', text: 'Identification (claim an identity), Authentication (prove it), Authorization (decide what it may do), Accounting (log what it did). Passwords are stored as salted slow hashes (bcrypt, Argon2), never in plain text.' } },
@@ -78,24 +78,24 @@ GAME.registerLevel({
         why: 'A second password is still something you know, so password + password is NOT MFA. Mix kinds: password + key or app.' },
       learn: { title: 'MFA factors', text: 'Know (password, PIN), Have (phone app, FIDO2 key, smart card), Are (fingerprint, face). MFA combines different kinds. SMS codes are weakest; app codes better; FIDO2 keys and passkeys resist phishing best.' } },
 
-    { type: 'npc', id: 'rajan', model: 'elder', label: 'Rājan the Old Steward', x: -21, z: -3,
+    { type: 'npc', id: 'rajan', model: 'elder', label: 'Rory the Old Steward', x: -21, z: -3,
       talk: [
-        { s: 'Rājan', t: 'Forty years in this hall, child! Every job I ever did, I got a key. I kept them all. Listen to them jingle.' },
-        { s: 'Rājan', t: 'Armoury admin. Payment approval. The grain vault. A scribe\'s login from 2019. Handy, all of it!' },
-        { s: 'Sīlā', t: 'That is privilege creep, steward. The access review is today. The courier decides your keys.' },
-        { choice: { prompt: 'Rājan\'s role is Steward. What do you do with the extra keys?', options: [
+        { s: 'Rory', t: 'Forty years in this hall, child! Every job I ever did, I got a key. I kept them all. Listen to them jingle.' },
+        { s: 'Rory', t: 'Armoury admin. Payment approval. The grain vault. A scribe\'s login from 2019. Handy, all of it!' },
+        { s: 'Selma', t: 'That is privilege creep, steward. The access review is today. The courier decides your keys.' },
+        { choice: { prompt: 'Rory\'s role is Steward. What do you do with the extra keys?', options: [
           { text: 'Revoke every key the Steward role doesn\'t need', vigilance: 1, harmony: -1, set: { l19_revoked_rajan: true },
-            reply: [{ s: 'Rājan', t: 'Hmph! ...Fine. I haven\'t opened the grain vault since my hair was black.' },
-                    { s: 'Sīlā', t: 'Least privilege. If his seal is ever stolen, the thief gets a steward, not a king.' }] },
+            reply: [{ s: 'Rory', t: 'Hmph! ...Fine. I haven\'t opened the grain vault since my hair was black.' },
+                    { s: 'Selma', t: 'Least privilege. If his seal is ever stolen, the thief gets a steward, not a king.' }] },
           { text: 'Let him keep them. Forty years earns trust.', harmony: 1, vigilance: -1, seeds: 1, set: { l19_rajan_keeps: true },
-            reply: [{ s: 'Rājan', t: 'Splendid! A courier with sense. Have a seed, from my private store.' },
-                    { s: 'Sīlā', t: 'Trust is a feeling. An access review is a control. Noted, in ink.' }] }
+            reply: [{ s: 'Rory', t: 'Splendid! A courier with sense. Have a seed, from my private store.' },
+                    { s: 'Selma', t: 'Trust is a feeling. An access review is a control. Noted, in ink.' }] }
         ] } }
       ],
       again: [
         { if: 'l19_revoked_rajan',
-          then: [{ s: 'Rājan', t: 'If I need the armoury, I ask, and the vault lends me a key for an hour. Like a library. Odd. Fine.' }],
-          else: [{ s: 'Rājan', t: '*jingle jingle* Never know when you need the armoury!' }] }
+          then: [{ s: 'Rory', t: 'If I need the armoury, I ask, and the vault lends me a key for an hour. Like a library. Odd. Fine.' }],
+          else: [{ s: 'Rory', t: '*jingle jingle* Never know when you need the armoury!' }] }
       ] },
 
     { type: 'station', id: 'role_ledger', model: 'shelf', label: 'The Ledger of Roles', x: -15, z: -11,
@@ -123,7 +123,7 @@ GAME.registerLevel({
       text: 'The Steward role needs: Ledger (read), Granary schedule (edit), Guest list (edit). Nothing else. Payments are approved by the Treasurer.' },
 
     { type: 'courier', id: 'jml_run', model: 'scroll', label: 'Leaver\'s change order', x: -23, z: -21,
-      objective: 'Carry the leaver\'s change order to Sīlā', item: 'Change order: Scribe Vasu has left', to: 'sila',
+      objective: 'Carry the leaver\'s change order to Selma', item: 'Change order: Scribe Vic has left', to: 'sila',
       learn: { title: 'Joiner-Mover-Leaver', text: 'HR is the source of truth. Joiners get access by role; movers lose the old role\'s access (or creep sets in); leavers are disabled the same day. Tools: SailPoint, Saviynt, Okta Lifecycle, Entra ID Governance.' } },
 
     // ---------------- East: the Kerberos road ----------------
@@ -163,30 +163,30 @@ GAME.registerLevel({
         why: 'An app must verify the signature, that iss is its trusted IdP, that aud is itself, and that exp hasn\'t passed. sub names the user.' },
       learn: { title: 'SSO: SAML, OAuth, OIDC', text: 'SAML: XML assertions for enterprise SSO. OAuth 2.0: access tokens with scopes ("let this app read my calendar"), not identity. OIDC adds an ID token (JWT) with iss, sub, aud, exp. Always validate signature, aud and exp.' } },
 
-    // ---------------- Chhāyā in the shadowed alcove ----------------
+    // ---------------- Nox in the shadowed alcove ----------------
     { type: 'npc', id: 'chhaya', model: 'masked', label: 'A masked stranger', x: 21, z: 17,
       talk: [
         { if: 'chhaya_fooled>=1',
-          then: [{ s: 'Chhāyā', t: 'Little messenger! We\'ve met. You were so helpful last time. Let\'s be helpful again.' }],
-          else: [{ s: 'Chhāyā', t: 'Little messenger. You look tired. Halls of stamps are SO tiring, aren\'t they?' }] },
-        { s: 'Chhāyā', t: 'Your seal-stone keeps buzzing, doesn\'t it? "Approve sign-in?" Again. And again.' },
-        { s: 'Chhāyā', t: 'That\'s only me, trying to carry your seals for you. Tap Approve and the buzzing stops. Promise.' },
+          then: [{ s: 'Nox', t: 'Little messenger! We\'ve met. You were so helpful last time. Let\'s be helpful again.' }],
+          else: [{ s: 'Nox', t: 'Little messenger. You look tired. Halls of stamps are SO tiring, aren\'t they?' }] },
+        { s: 'Nox', t: 'Your seal-stone keeps buzzing, doesn\'t it? "Approve sign-in?" Again. And again.' },
+        { s: 'Nox', t: 'That\'s only me, trying to carry your seals for you. Tap Approve and the buzzing stops. Promise.' },
         { choice: { prompt: 'Your seal-stone glows: "Approve sign-in from Mount Vindhya?" for the 9th time.', options: [
           { text: 'Tap Approve, just to make it stop', vigilance: -1, add: { chhaya_fooled: 1 }, set: { l19_mfa_approved: true },
-            reply: [{ s: 'Chhāyā', t: 'Thank youuu. I\'ll take very good care of your seals.' },
-                    { s: 'Ānvi', t: '{name}! That was MFA fatigue. You just let a stranger in. Tell Sīlā and change your seal-word NOW.' }] },
-          { text: 'Deny, report it to Sīlā, change my seal-word', vigilance: 1, set: { l19_mfa_reported: true },
-            reply: [{ s: 'Chhāyā', t: 'Cold, little messenger. So very cold.' },
-                    { s: 'Sīlā', t: 'Reported, stamped, password reset. And we\'re turning on number matching for everyone. Thank you.' }] },
+            reply: [{ s: 'Nox', t: 'Thank youuu. I\'ll take very good care of your seals.' },
+                    { s: 'Mira', t: '{name}! That was MFA fatigue. You just let a stranger in. Tell Selma and change your seal-word NOW.' }] },
+          { text: 'Deny, report it to Selma, change my seal-word', vigilance: 1, set: { l19_mfa_reported: true },
+            reply: [{ s: 'Nox', t: 'Cold, little messenger. So very cold.' },
+                    { s: 'Selma', t: 'Reported, stamped, password reset. And we\'re turning on number matching for everyone. Thank you.' }] },
           { text: 'Deny. Then ask why they want in so badly.', harmony: 1, add: { chhaya_kind: 1 }, set: { l19_asked_chhaya: true },
-            reply: [{ s: 'Chhāyā', t: '...You are the first to ask. Most people just press Deny.' },
-                    { s: 'Chhāyā', t: 'My old seal is still in this hall\'s ledger. A leaver nobody removed, and nobody answers. Never mind. Go.' }] }
+            reply: [{ s: 'Nox', t: '...You are the first to ask. Most people just press Deny.' },
+                    { s: 'Nox', t: 'My old seal is still in this hall\'s ledger. A leaver nobody removed, and nobody answers. Never mind. Go.' }] }
         ] } }
       ],
       again: [
         { if: 'l19_mfa_approved',
-          then: [{ s: 'Chhāyā', t: 'Such lovely seals you have. Had.' }],
-          else: [{ s: 'Chhāyā', t: 'Number matching, phishing-proof keys... the Hall gets less fun every year.' }] }
+          then: [{ s: 'Nox', t: 'Such lovely seals you have. Had.' }],
+          else: [{ s: 'Nox', t: 'Number matching, phishing-proof keys... the Hall gets less fun every year.' }] }
       ] },
 
     { type: 'clue', id: 'l19_hash_dump', model: 'scroll', label: 'Sealed seal-ledger', x: 24, z: -24, hidden: 'sight',
@@ -235,10 +235,10 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -26, title: 'The Great Seal',
-    intro: [{ s: 'Sīlā', t: 'The Great Seal has four locks. Each one is a decision I make every day. Today, you make them.' }],
+    intro: [{ s: 'Selma', t: 'The Great Seal has four locks. Each one is a decision I make every day. Today, you make them.' }],
     locks: [
       { name: 'Lock of the Review', clues: ['l19_role_card'],
-        challenge: { kind: 'sort', q: 'The season\'s access review. Using the Steward role card, keep or revoke each of Rājan\'s entitlements.',
+        challenge: { kind: 'sort', q: 'The season\'s access review. Using the Steward role card, keep or revoke each of Rory\'s entitlements.',
           buckets: ['Keep', 'Revoke'],
           items: [
             ['Ledger: read', 0],
@@ -251,10 +251,10 @@ GAME.registerLevel({
           hint: 'Only what the role card lists survives. Payments belong to the Treasurer.',
           why: 'Least privilege: keep what the role needs. Payment approval also breaks separation of duties. A leaver\'s login is an orphan: disable it.' } },
       { name: 'Lock of the Twin Hashes', clues: ['l19_hash_dump'],
-        challenge: { kind: 'choice', q: 'In the sealed ledger, Rājan\'s and Vasu\'s hashes are identical. What does that tell you?',
+        challenge: { kind: 'choice', q: 'In the sealed ledger, Rory\'s and Vic\'s hashes are identical. What does that tell you?',
           options: ['They use the same password, and no salt was added', 'SHA-256 is broken', 'They are secretly the same person', 'The hashes were encrypted with AES'], answer: 0,
           hint: 'With a unique random salt each, even equal passwords give different hashes.',
-          why: 'Unsalted fast hash: same password → same hash, crackable from a lookup table (that one is SHA-256 of "password"). Sīlā\'s argon2id line is salted and slow.' } },
+          why: 'Unsalted fast hash: same password → same hash, crackable from a lookup table (that one is SHA-256 of "password"). Selma\'s argon2id line is salted and slow.' } },
       { name: 'Lock of the Bounced Tickets', clues: ['l19_skew_note'],
         challenge: { kind: 'input', q: 'The File Hall rejects every Kerberos ticket with KRB_AP_ERR_SKEW. Which protocol do you fix?',
           answers: ['NTP', 'Network Time Protocol', 'ntp', 'time sync', 'time synchronization', 'time synchronisation', 'w32time', 'Windows Time', 'SNTP', 'NTP (UDP 123)', 'Network Time Protocol (NTP)', 'chrony'],
@@ -262,7 +262,7 @@ GAME.registerLevel({
           hint: '10:14 vs 10:02. Kerberos only tolerates 5 minutes of difference.',
           why: '12 minutes apart is more than the 5-minute default skew. Sync every clock with NTP (UDP 123) and the tickets work again.' } },
       { name: 'Lock of the Strongest Seal',
-        challenge: { kind: 'order', q: 'After Chhāyā\'s push storm, Sīlā upgrades the Hall. Order these from weakest to strongest against phishing.',
+        challenge: { kind: 'order', q: 'After Nox\'s push storm, Selma upgrades the Hall. Order these from weakest to strongest against phishing.',
           items: ['Password alone', 'Password + SMS code', 'Password + app push with number matching', 'FIDO2 security key / passkey'],
           hint: 'Which can be guessed, which can be redirected, which can be tapped blindly, which is bound to the real site?',
           why: 'SMS can be SIM-swapped or phished; number matching stops blind push approvals; FIDO2 keys and passkeys are bound to the real site, so phishing fails.' } }

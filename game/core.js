@@ -4,7 +4,7 @@
 
   // ---------- text ----------
   function fmt(t, S) {
-    return String(t == null ? '' : t).replace(/\{name\}/g, (S && S.name) || 'Dūta');
+    return String(t == null ? '' : t).replace(/\{name\}/g, (S && S.name) || 'Kai');
   }
   function norm(s) {
     return String(s == null ? '' : s).toLowerCase().replace(/\s+/g, '').replace(/[“”"']/g, '');

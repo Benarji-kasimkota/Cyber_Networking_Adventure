@@ -10,32 +10,32 @@ GAME.registerLevel({
   start: [0, 25],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Library of Names. Every jewel in the realm has a name here, and every name an address.' },
-    { s: 'Ānvi', t: 'You\'d never remember 198.51.100.10. You remember example.com. This library translates. It is called DNS.' },
-    { s: 'Ānvi', t: 'Tonight the lamps are out and some answers come back wrong. Find out why, {name}.' },
-    { s: 'Ānvi', t: 'Torn pages hide between the shelves. Press Q to Echo near dark corners.' }
+    { s: 'Mira', t: 'The Library of Names. Every jewel in the realm has a name here, and every name an address.' },
+    { s: 'Mira', t: 'You\'d never remember 198.51.100.10. You remember example.com. This library translates. It is called DNS.' },
+    { s: 'Mira', t: 'Tonight the lamps are out and some answers come back wrong. Find out why, {name}.' },
+    { s: 'Mira', t: 'Torn pages hide between the shelves. Press Q to Echo near dark corners.' }
   ],
   outro: [
-    { s: 'Mahima', t: 'Lamps lit, cache fresh, records straight. You\'d make a fine resolver. Faster than me, even.' },
-    { s: 'Ānvi', t: 'Name to address, alias to name, domain to mail server, address back to name. You read DNS now.' },
-    { if: 'l09_kept_secret', then: [{ s: 'Ānvi', t: 'And watch for that masked stranger. Notebook pages don\'t poison themselves.' }],
-      else: [{ s: 'Ānvi', t: 'Two other poisoned notebooks, one masked hand. I think we will meet that hand soon.' }] },
-    { s: 'Ānvi', t: 'Next, the Monastery of Gifts, where newcomers get everything they need to join a network.' }
+    { s: 'Maya', t: 'Lamps lit, cache fresh, records straight. You\'d make a fine resolver. Faster than me, even.' },
+    { s: 'Mira', t: 'Name to address, alias to name, domain to mail server, address back to name. You read DNS now.' },
+    { if: 'l09_kept_secret', then: [{ s: 'Mira', t: 'And watch for that masked stranger. Notebook pages don\'t poison themselves.' }],
+      else: [{ s: 'Mira', t: 'Two other poisoned notebooks, one masked hand. I think we will meet that hand soon.' }] },
+    { s: 'Mira', t: 'Next, the Monastery of Gifts, where newcomers get everything they need to join a network.' }
   ],
   entities: [
     // ---------- the resolver's desk (south) ----------
-    { type: 'npc', id: 'mahima', model: 'scribe', label: 'Mahima the Resolver', x: -5, z: 19,
+    { type: 'npc', id: 'mahima', model: 'scribe', label: 'Maya the Resolver', x: -5, z: 19,
       talk: [
-        { s: 'Mahima', t: 'I\'m Mahima, the resolver. You ask me ONE question; I run the whole library for you. That\'s "recursive".' },
-        { s: 'Mahima', t: 'I own no answers myself. I know who to ask, and I remember what they told me.' },
-        { s: 'Mahima', t: 'Every answer comes with a sand-timer: its TTL, in seconds. When the sand runs out, I ask again.' },
-        { if: 'l07_inspected', then: [{ s: 'Mahima', t: 'You checked inner seals at the Tower? Good. Libraries need people who check.' }] },
-        { s: 'Mahima', t: 'Walk a question through the library with me. Light my desk lamp first, then follow where each keeper points.' }
+        { s: 'Maya', t: 'I\'m Maya, the resolver. You ask me ONE question; I run the whole library for you. That\'s "recursive".' },
+        { s: 'Maya', t: 'I own no answers myself. I know who to ask, and I remember what they told me.' },
+        { s: 'Maya', t: 'Every answer comes with a sand-timer: its TTL, in seconds. When the sand runs out, I ask again.' },
+        { if: 'l07_inspected', then: [{ s: 'Maya', t: 'You checked inner seals at the Tower? Good. Libraries need people who check.' }] },
+        { s: 'Maya', t: 'Walk a question through the library with me. Light my desk lamp first, then follow where each keeper points.' }
       ],
-      again: [{ s: 'Mahima', t: 'Real resolvers: your ISP\'s, or public ones like 1.1.1.1 and 8.8.8.8. Same job as mine, more coffee.' }] },
+      again: [{ s: 'Maya', t: 'Real resolvers: your ISP\'s, or public ones like 1.1.1.1 and 8.8.8.8. Same job as mine, more coffee.' }] },
     { type: 'beacons', id: 'lookup_lamps', label: 'Lamps of the Lookup', points: [[4, 19], [-21, -9], [21, -11], [0, -17]],
       ordered: true, shape: 'chain',
-      prompt: 'Follow one question: light Mahima\'s desk, then the Root Hall, then the .com wing, then example.com\'s own shelf.',
+      prompt: 'Follow one question: light Maya\'s desk, then the Root Hall, then the .com wing, then example.com\'s own shelf.',
       objective: 'Walk a lookup through the library',
       learn: { title: 'How a name is found', text: 'Your device asks a recursive resolver. It asks a root server → pointed to the .com TLD servers → pointed to example.com\'s authoritative servers → which give the answer. The resolver caches it and replies.' } },
     { type: 'sign', id: 'desk_sign', model: 'banner', label: 'Resolver\'s Desk', x: 9, z: 23,
@@ -61,7 +61,7 @@ GAME.registerLevel({
         { t: 'Short TTL: changes spread fast, more lookups. Long TTL: fewer lookups, slow to update. Moving a site? Lower the TTL first.' },
         { t: 'Your own computer caches too. Windows: `ipconfig /displaydns` to look, `ipconfig /flushdns` to forget.' }
       ],
-      challenge: { kind: 'choice', q: 'The A record for well.example.com has TTL 300. Mahima cached it at 10:00:00. Which question can she NOT answer from her cache?',
+      challenge: { kind: 'choice', q: 'The A record for well.example.com has TTL 300. Maya cached it at 10:00:00. Which question can she NOT answer from her cache?',
         options: ['At 10:03:00', 'At 10:04:59', 'At 10:06:00'], answer: 2,
         hint: '300 seconds is five minutes. Until then she can answer from memory.',
         why: 'TTL 300 = 5 minutes. Until 10:05:00 she answers from cache; a question at 10:06:00 sends her back to the authoritative shelf.' },
@@ -78,14 +78,14 @@ GAME.registerLevel({
     { type: 'wall', from: [-30, -22], to: [-12, -22], h: 2.5 },
     { type: 'sign', id: 'root_sign', model: 'banner', label: 'The Root Hall', x: -20, z: 3,
       text: 'THE ROOT HALL ( . ). We do not know your name. We know who runs every ending: .com, .org, .in and the rest.' },
-    { type: 'npc', id: 'akshar', model: 'elder', label: 'Dadaji Akshar', x: -16, z: -16,
+    { type: 'npc', id: 'akshar', model: 'elder', label: 'Grandpa Abe', x: -16, z: -16,
       talk: [
-        { s: 'Akshar', t: 'Welcome to the Root Hall. I know nothing about your name. Gloriously little!' },
-        { s: 'Akshar', t: 'But I know who runs every ending: .com, .org, .in. I point you down the right aisle. That\'s a referral.' },
-        { s: 'Akshar', t: 'There are thirteen root names, a to m. Together they have well over a thousand copies around the world.' },
-        { s: 'Akshar', t: 'All answering as one, from the nearest copy. Anycast, the young ones call it. So: no single root under this floor.' }
+        { s: 'Abe', t: 'Welcome to the Root Hall. I know nothing about your name. Gloriously little!' },
+        { s: 'Abe', t: 'But I know who runs every ending: .com, .org, .in. I point you down the right aisle. That\'s a referral.' },
+        { s: 'Abe', t: 'There are thirteen root names, a to m. Together they have well over a thousand copies around the world.' },
+        { s: 'Abe', t: 'All answering as one, from the nearest copy. Anycast, the young ones call it. So: no single root under this floor.' }
       ],
-      again: [{ s: 'Akshar', t: 'Every full name secretly ends with a dot. That dot is me. example.com. See?' }] },
+      again: [{ s: 'Abe', t: 'Every full name secretly ends with a dot. That dot is me. example.com. See?' }] },
     { type: 'clue', id: 'zone_page', model: 'scroll', label: 'Torn zone page', x: -26, z: -19, hidden: 'echo',
       title: 'example.com zone file', text: '@ A 198.51.100.10 · www CNAME example.com. · @ MX 10 mail.example.com. · mail A 198.51.100.25 · bank A 198.51.100.40   (@ = example.com)' },
     { type: 'hazard', id: 'moths', kind: 'noise', path: [[-27, -5], [-15, -5]], speed: 3, radius: 0.8 },
@@ -121,32 +121,32 @@ GAME.registerLevel({
     // ---------- the example.com aisle (centre) ----------
     { type: 'wall', from: [-8, -2], to: [-8, -13], h: 2.5 },
     { type: 'wall', from: [8, -2], to: [8, -13], h: 2.5 },
-    { type: 'npc', id: 'zubin', model: 'child', label: 'Zubin the Apprentice', x: 3, z: -6,
-      objective: 'Find out why Zubin reaches a fake bank',
+    { type: 'npc', id: 'zubin', model: 'child', label: 'Zeke the Apprentice', x: 3, z: -6,
+      objective: 'Find out why Zeke reaches a fake bank',
       talk: [
-        { s: 'Zubin', t: 'Zubin, apprentice! I don\'t wait for Mahima. I have my OWN notebook. My machine reads it first!' },
-        { s: 'Ānvi', t: 'His hosts file. Every computer checks it before asking DNS. Whatever it says, wins.' },
-        { s: 'Zubin', t: 'A masked stranger gave me a new page. Now bank.example.com opens a bank that looks... a bit off.' },
-        { s: 'Ānvi', t: '203.0.113.66 isn\'t the bank. Someone poisoned his notebook. Malware does this to real hosts files.' },
+        { s: 'Zeke', t: 'Zeke, apprentice! I don\'t wait for Maya. I have my OWN notebook. My machine reads it first!' },
+        { s: 'Mira', t: 'His hosts file. Every computer checks it before asking DNS. Whatever it says, wins.' },
+        { s: 'Zeke', t: 'A masked stranger gave me a new page. Now bank.example.com opens a bank that looks... a bit off.' },
+        { s: 'Mira', t: '203.0.113.66 isn\'t the bank. Someone poisoned his notebook. Malware does this to real hosts files.' },
         { give: 'zubin_notebook' },
         { solve: 'zubin' },
-        { choice: { prompt: 'Zubin begs: "Don\'t tell Mahima! She\'ll send me home to the goat farm."', options: [
+        { choice: { prompt: 'Zeke begs: "Don\'t tell Maya! She\'ll send me home to the goat farm."', options: [
           { text: 'Fix his page together, and keep his secret.', harmony: 1, seeds: 1, set: { l09_kept_secret: true },
             reply: [
-              { s: 'Zubin', t: 'You\'re the BEST. I\'ll never take pages from masks again. Probably. Have my lucky seed.' },
-              { s: 'Ānvi', t: 'Kind. But if the stranger handed out other pages, nobody is checking those.' }] },
-          { text: 'Tell Mahima, so every notebook gets checked.', vigilance: 1, set: { l09_reported: true }, clue: 'poisoned_pages',
+              { s: 'Zeke', t: 'You\'re the BEST. I\'ll never take pages from masks again. Probably. Have my lucky seed.' },
+              { s: 'Mira', t: 'Kind. But if the stranger handed out other pages, nobody is checking those.' }] },
+          { text: 'Tell Maya, so every notebook gets checked.', vigilance: 1, set: { l09_reported: true }, clue: 'poisoned_pages',
             reply: [
-              { s: 'Zubin', t: '...Fine. FINE.' },
-              { s: 'Mahima', t: 'Two more apprentices had the same page. Same masked hand. Zubin stays; we check notebooks now.' }] }
+              { s: 'Zeke', t: '...Fine. FINE.' },
+              { s: 'Maya', t: 'Two more apprentices had the same page. Same masked hand. Zeke stays; we check notebooks now.' }] }
         ] } }
       ],
       again: [
-        { if: 'l09_reported', then: [{ s: 'Zubin', t: 'Mahima says I\'m still an apprentice. Just a checked one. That\'s fair. I guess.' }],
-          else: [{ s: 'Zubin', t: 'Shhh. Our secret. Hosts file is clean now. Look: /etc/hosts on Linux, drivers\\etc\\hosts on Windows.' }] }
+        { if: 'l09_reported', then: [{ s: 'Zeke', t: 'Maya says I\'m still an apprentice. Just a checked one. That\'s fair. I guess.' }],
+          else: [{ s: 'Zeke', t: 'Shhh. Our secret. Hosts file is clean now. Look: /etc/hosts on Linux, drivers\\etc\\hosts on Windows.' }] }
       ] },
-    { type: 'clue', id: 'zubin_notebook', virtual: true, title: 'Zubin\'s notebook (hosts file)', text: '203.0.113.66    bank.example.com    ← the poisoned line, in a stranger\'s neat handwriting' },
-    { type: 'clue', id: 'poisoned_pages', virtual: true, title: 'Mahima\'s finding', text: 'Two more apprentices\' notebooks send bank.example.com to 203.0.113.66. Same masked hand on every page.' },
+    { type: 'clue', id: 'zubin_notebook', virtual: true, title: 'Zeke\'s notebook (hosts file)', text: '203.0.113.66    bank.example.com    ← the poisoned line, in a stranger\'s neat handwriting' },
+    { type: 'clue', id: 'poisoned_pages', virtual: true, title: 'Maya\'s finding', text: 'Two more apprentices\' notebooks send bank.example.com to 203.0.113.66. Same masked hand on every page.' },
     { type: 'hazard', id: 'forged_answers', kind: 'spoof', path: [[-6, 7], [6, 7], [6, 1], [-6, 1]], speed: 2.5, radius: 0.8 },
 
     // ---------- deco ----------
@@ -184,8 +184,8 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -26, title: 'The Index of All Names',
     intro: [
-      { s: 'Mahima', t: 'The Index. It opens only for someone who can chase a name to its end.' },
-      { s: 'Ānvi', t: 'The torn zone page will do a lot of work here. Echo found it? Good. Check your satchel.' }
+      { s: 'Maya', t: 'The Index. It opens only for someone who can chase a name to its end.' },
+      { s: 'Mira', t: 'The torn zone page will do a lot of work here. Echo found it? Good. Check your satchel.' }
     ],
     locks: [
       { name: 'The Mail Chain', clues: ['zone_page'],
@@ -202,8 +202,8 @@ GAME.registerLevel({
           ],
           hint: '@ means example.com itself.',
           why: 'www is an alias (CNAME) for example.com, whose A record is 198.51.100.10. The resolver follows the alias for you.' } },
-      { name: 'Zubin\'s Notebook', clues: ['zubin_notebook', 'zone_page'],
-        challenge: { kind: 'choice', q: 'Before the fix, Zubin\'s laptop opened bank.example.com. Which address did it actually reach?',
+      { name: 'Zeke\'s Notebook', clues: ['zubin_notebook', 'zone_page'],
+        challenge: { kind: 'choice', q: 'Before the fix, Zeke\'s laptop opened bank.example.com. Which address did it actually reach?',
           options: ['198.51.100.40: DNS is the truth', '203.0.113.66: the hosts file is checked first', 'Neither: the browser refused'], answer: 1,
           hint: 'Which does a computer read first: its own notebook, or the library?',
           why: 'The hosts file wins over DNS, so a poisoned line sends you to 203.0.113.66, a fake. Defenders watch hosts files for unexpected changes.' } },

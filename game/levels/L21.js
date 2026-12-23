@@ -9,15 +9,15 @@ GAME.registerLevel({
   start: [0, 28],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: '{name}, welcome to the High Net. Down below, Vritra hid in the noise. Up here he strikes in the open.' },
-    { s: 'Ānvi', t: 'This is the Hall of Mirrors. Every mirror carries messages. Tonight, some of them lie.' },
-    { s: 'Ānvi', t: 'To defend the Net you must first know how it gets wounded. Name the wound, then you can heal it.' },
-    { s: 'Ānvi', t: 'Start at the altar of three flames. Q sends an Echo, R lifts Cipher Sight, E raises your Ward.' }
+    { s: 'Mira', t: '{name}, welcome to the High Net. Down below, Hush hid in the noise. Up here he strikes in the open.' },
+    { s: 'Mira', t: 'This is the Hall of Mirrors. Every mirror carries messages. Tonight, some of them lie.' },
+    { s: 'Mira', t: 'To defend the Net you must first know how it gets wounded. Name the wound, then you can heal it.' },
+    { s: 'Mira', t: 'Start at the altar of three flames. Q sends an Echo, R lifts Cipher Sight, E raises your Ward.' }
   ],
   outro: [
-    { s: 'Ānvi', t: 'Phishing, spoofing, floods, plagues, stolen keys. You can name every wound now. That is half of defence.' },
-    { s: 'Ānvi', t: 'The Sky Council watched you tonight. They want you on the Scouts\' Ridge, testing their walls the way Vritra would.' },
-    { s: 'Ānvi', t: 'With their written permission, {name}. Always. That is the whole difference between a thief and a tester.' }
+    { s: 'Mira', t: 'Phishing, spoofing, floods, plagues, stolen keys. You can name every wound now. That is half of defence.' },
+    { s: 'Mira', t: 'The Sky Council watched you tonight. They want you on the Scouts\' Ridge, testing their walls the way Hush would.' },
+    { s: 'Mira', t: 'With their written permission, {name}. Always. That is the whole difference between a thief and a tester.' }
   ],
   entities: [
     // ---------- architecture: the hall, two wings, the north gate ----------
@@ -33,73 +33,73 @@ GAME.registerLevel({
     { type: 'wall', from: [4, -22], to: [30, -22], h: 2.5 },
 
     // ---------- people ----------
-    { type: 'npc', id: 'darpana', model: 'elder', label: 'Darpana, Mirror-Keeper', x: -5, z: 20,
+    { type: 'npc', id: 'darpana', model: 'elder', label: 'Dora, Mirror-Keeper', x: -5, z: 20,
       talk: [
-        { s: 'Darpana', t: 'Ah, a messenger. Messenger. Forgive me, I have polished mirrors so long that I echo. Echo.' },
-        { s: 'Darpana', t: 'Vritra turned my mirrors. Some copy your messages, some change them, some shout until no one can hear.' },
-        { s: 'Darpana', t: 'Hear that roar from the north? A flood is coming for the hall\'s gate. Gate.' },
-        { choice: { prompt: 'The flood will drown the gate. What does Darpana do?', options: [
+        { s: 'Dora', t: 'Ah, a messenger. Messenger. Forgive me, I have polished mirrors so long that I echo. Echo.' },
+        { s: 'Dora', t: 'Hush turned my mirrors. Some copy your messages, some change them, some shout until no one can hear.' },
+        { s: 'Dora', t: 'Hear that roar from the north? A flood is coming for the hall\'s gate. Gate.' },
+        { choice: { prompt: 'The flood will drown the gate. What does Dora do?', options: [
           { text: 'Cut the hall off from the whole Net', vigilance: 1, harmony: -1, set: { l21_blackholed: true },
             reply: [
-              { s: 'Darpana', t: 'Safe. Safe. And silent. The healers below cannot reach us either.' },
-              { s: 'Ānvi', t: 'Engineers call that blackholing: drop ALL traffic to the target. It works... by finishing the attacker\'s job.' }
+              { s: 'Dora', t: 'Safe. Safe. And silent. The healers below cannot reach us either.' },
+              { s: 'Mira', t: 'Engineers call that blackholing: drop ALL traffic to the target. It works... by finishing the attacker\'s job.' }
             ] },
           { text: 'Stay open: call the scrubbers and rate-limit', harmony: 1, set: { l21_scrubbed: true },
             reply: [
-              { s: 'Darpana', t: 'Scrubbers far away soak up the flood and pass only clean drops through. Brave. Brave.' },
-              { s: 'Ānvi', t: 'Real teams use scrubbing centres and CDNs (Cloudflare, Akamai) plus rate limits. Costly, but the door stays open.' }
+              { s: 'Dora', t: 'Scrubbers far away soak up the flood and pass only clean drops through. Brave. Brave.' },
+              { s: 'Mira', t: 'Real teams use scrubbing centres and CDNs (Cloudflare, Akamai) plus rate limits. Costly, but the door stays open.' }
             ] }
         ] } }
       ],
       again: [
-        { if: 'l21_scrubbed', then: [{ s: 'Darpana', t: 'The scrubbers hold. Mind the mirrors. Mirrors.' }],
-          else: [{ s: 'Darpana', t: 'Quiet hall. Too quiet. Mind the mirrors. Mirrors.' }] }
+        { if: 'l21_scrubbed', then: [{ s: 'Dora', t: 'The scrubbers hold. Mind the mirrors. Mirrors.' }],
+          else: [{ s: 'Dora', t: 'Quiet hall. Too quiet. Mind the mirrors. Mirrors.' }] }
       ] },
 
-    { type: 'npc', id: 'kira', model: 'child', label: 'Gintī, who counts', x: 6, z: 9,
+    { type: 'npc', id: 'kira', model: 'child', label: 'Gina, who counts', x: 6, z: 9,
       talk: [
-        { s: 'Gintī', t: 'Forty-one! That is how many lamps blinked at the same time. I count things. Forty-two!' },
-        { s: 'Gintī', t: 'Grandma\'s lamp joined the blinking. It still has the maker\'s password. Admin, admin. I read the tag.' },
-        { s: 'Gintī', t: 'Far away a herder whistles, and every lamp flashes at the gate together. Is that bad? I think it is bad.' },
-        { s: 'Ānvi', t: 'It is a botnet, little one. Touch each blinking lamp north of here, {name}, and its tie to the herder will show.' }
+        { s: 'Gina', t: 'Forty-one! That is how many lamps blinked at the same time. I count things. Forty-two!' },
+        { s: 'Gina', t: 'Grandma\'s lamp joined the blinking. It still has the maker\'s password. Admin, admin. I read the tag.' },
+        { s: 'Gina', t: 'Far away a herder whistles, and every lamp flashes at the gate together. Is that bad? I think it is bad.' },
+        { s: 'Mira', t: 'It is a botnet, little one. Touch each blinking lamp north of here, {name}, and its tie to the herder will show.' }
       ],
-      again: [{ s: 'Gintī', t: 'Two hundred and six mirrors. I counted twice. One of them winked at me.' }] },
+      again: [{ s: 'Gina', t: 'Two hundred and six mirrors. I counted twice. One of them winked at me.' }] },
 
-    { type: 'npc', id: 'torana', model: 'guard', label: 'Toraṇa, the Gateway', x: 20, z: -6,
+    { type: 'npc', id: 'torana', model: 'guard', label: 'Tor, the Gateway', x: 20, z: -6,
       talk: [
-        { s: 'Toraṇa', t: 'Halt. I am the gateway. Every message leaving this hall passes me. My address: 10.0.0.1.' },
-        { s: 'Toraṇa', t: 'My true-name, my MAC, is 00:1a:2b:3c:4d:5e. It is written in the gatehouse register. Take a copy.' },
+        { s: 'Tor', t: 'Halt. I am the gateway. Every message leaving this hall passes me. My address: 10.0.0.1.' },
+        { s: 'Tor', t: 'My true-name, my MAC, is 00:1a:2b:3c:4d:5e. It is written in the gatehouse register. Take a copy.' },
         { give: 'gate_register' },
-        { s: 'Toraṇa', t: 'A mirror in this wing shouts that IT is 10.0.0.1. Hand your parcel to a mirror and it reads every word.' }
+        { s: 'Tor', t: 'A mirror in this wing shouts that IT is 10.0.0.1. Hand your parcel to a mirror and it reads every word.' }
       ],
-      again: [{ s: 'Toraṇa', t: 'Parcel for the gateway? Hand it to me. Not to a reflection.' }] },
+      again: [{ s: 'Tor', t: 'Parcel for the gateway? Hand it to me. Not to a reflection.' }] },
 
     { type: 'npc', id: 'chhaya', model: 'masked', label: 'Masked Stranger', x: -24, z: 2,
       talk: [
         { if: 'chhaya_fooled>=1',
-          then: [{ s: 'Chhāyā', t: 'Little messenger! You trusted me once before, remember? Let us be friends again.' }],
-          else: [{ s: 'Chhāyā', t: 'Little messenger. Always running, never thanked. I know that feeling.' }] },
-        { s: 'Chhāyā', t: 'A letter from the Sky Council came for you. I caught it before Vritra could. Such luck!' },
-        { s: 'Chhāyā', t: 'It says your seal expires within the hour. Type your seal-word on my slate and I will renew it for you.' },
-        { choice: { prompt: 'Chhāyā holds out a glowing slate. "Your seal-word, quickly!"', options: [
+          then: [{ s: 'Nox', t: 'Little messenger! You trusted me once before, remember? Let us be friends again.' }],
+          else: [{ s: 'Nox', t: 'Little messenger. Always running, never thanked. I know that feeling.' }] },
+        { s: 'Nox', t: 'A letter from the Sky Council came for you. I caught it before Hush could. Such luck!' },
+        { s: 'Nox', t: 'It says your seal expires within the hour. Type your seal-word on my slate and I will renew it for you.' },
+        { choice: { prompt: 'Nox holds out a glowing slate. "Your seal-word, quickly!"', options: [
           { text: 'Type the seal-word into the slate', vigilance: -1, add: { chhaya_fooled: 1 }, set: { l21_phished: true }, clue: 'lure_letter',
             reply: [
-              { s: 'Chhāyā', t: 'Mm. Thank you. I will take very good care of it.' },
-              { s: 'Ānvi', t: '{name}! A real council never asks for your secret. We change that seal-word. Now.' }
+              { s: 'Nox', t: 'Mm. Thank you. I will take very good care of it.' },
+              { s: 'Mira', t: '{name}! A real council never asks for your secret. We change that seal-word. Now.' }
             ] },
-          { text: 'Refuse, and report the letter to Ānvi', vigilance: 1, set: { l21_reported: true }, clue: 'lure_letter',
+          { text: 'Refuse, and report the letter to Mira', vigilance: 1, set: { l21_reported: true }, clue: 'lure_letter',
             reply: [
-              { s: 'Chhāyā', t: 'Reported? How... diligent.' },
-              { s: 'Ānvi', t: 'Good. A report lets us warn everyone else who got one. Keep the letter as evidence.' }
+              { s: 'Nox', t: 'Reported? How... diligent.' },
+              { s: 'Mira', t: 'Good. A report lets us warn everyone else who got one. Keep the letter as evidence.' }
             ] },
           { text: 'Refuse, then ask why they hide behind a mask', harmony: 1, add: { chhaya_kind: 1 }, set: { l21_asked_mask: true }, clue: 'lure_letter',
             reply: [
-              { s: 'Chhāyā', t: 'A mask is what is left of a face when nobody answers your messages for a hundred years.' },
-              { s: 'Chhāyā', t: 'Keep the letter, then. Read it closely. You might learn something.' }
+              { s: 'Nox', t: 'A mask is what is left of a face when nobody answers your messages for a hundred years.' },
+              { s: 'Nox', t: 'Keep the letter, then. Read it closely. You might learn something.' }
             ] }
         ] } }
       ],
-      again: [{ s: 'Chhāyā', t: 'Mirrors, mirrors. Which one is the real you, messenger?' }] },
+      again: [{ s: 'Nox', t: 'Mirrors, mirrors. Which one is the real you, messenger?' }] },
 
     // ---------- trial 1: the CIA triad ----------
     { type: 'station', id: 'triad', model: 'altar', label: 'Altar of Three Flames', x: 0, z: 15,
@@ -180,7 +180,7 @@ GAME.registerLevel({
       learn: { title: 'Password attacks', text: 'Brute force (many guesses, one user), spraying (one guess, many users), credential stuffing (reused leaked pairs). MFA blunts all three; lockouts slow brute force; unique passwords stop stuffing.' } },
 
     // ---------- clues ----------
-    { type: 'clue', id: 'gate_register', virtual: true, title: 'Gatehouse register', text: 'Static entry, sealed by Toraṇa: 10.0.0.1 is-at 00:1a:2b:3c:4d:5e' },
+    { type: 'clue', id: 'gate_register', virtual: true, title: 'Gatehouse register', text: 'Static entry, sealed by Tor: 10.0.0.1 is-at 00:1a:2b:3c:4d:5e' },
     { type: 'clue', id: 'lure_letter', virtual: true, title: 'The glowing letter', text: 'From: seal@skycounci1.example · "Renew your seal within 1 hour" · The link SHOWS skycouncil.example/seal but leads to skycounci1.example/seal' },
     { type: 'clue', id: 'cracked_shard', model: 'crystal', label: 'Cracked shard', x: 27, z: -1, hidden: 'echo',
       title: 'Cracked mirror shard', text: 'Scratched inside: "Shout as de:ad:be:ef:66:06. Real gate is 00:1a:2b:3c:4d:5e. Keep shouting so the caches stay poisoned." No signature, just a mask drawn in ink.' },
@@ -216,14 +216,14 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -28, title: 'The Mirror of Truth',
-    intro: [{ s: 'Ānvi', t: 'The true mirror opens only for one who can tell a reflection from the real thing. Four locks.' }],
+    intro: [{ s: 'Mira', t: 'The true mirror opens only for one who can tell a reflection from the real thing. Four locks.' }],
     locks: [
       { name: 'The Cache Lock', clues: ['gate_register', 'cracked_shard'],
         challenge: { kind: 'choice', q: 'The hall\'s ARP cache holds two answers for 10.0.0.1. Which entry should Dynamic ARP Inspection drop?',
           d: { type: 'table', rows: [['IP', 'MAC'], ['10.0.0.1', '00:1a:2b:3c:4d:5e'], ['10.0.0.1', 'de:ad:be:ef:66:06']] },
           options: ['00:1a:2b:3c:4d:5e', 'de:ad:be:ef:66:06', 'Both: wipe the whole cache', 'Neither: ARP cannot lie'],
           answer: 1,
-          hint: 'Compare Toraṇa\'s register with the shard your Echo found in the east wing.',
+          hint: 'Compare Tor\'s register with the shard your Echo found in the east wing.',
           why: 'Register and shard agree: the gateway is 00:1a:2b:3c:4d:5e. DAI checks ARP replies against trusted bindings (from DHCP snooping) and drops forgeries.' } },
       { name: 'The Letter Lock', clues: ['lure_letter'],
         challenge: { kind: 'input', q: 'Block the phishing domain at the mail gateway. Type the exact sender domain from the glowing letter.',

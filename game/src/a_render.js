@@ -29,13 +29,23 @@ const PALETTES = {
   river: { dark: 1, bg: 0x061a2b, sky2: 0x0f3b5a, fog: 0x0a2740, ground: 0x0e2f47, grid: 0x1f6f8b, ink: 0x8ff7d0, faint: 0x1d4c66,
     tones: [0x103a55, 0x14506e, 0x1f8a70, 0x3ddc97, 0xff6b6b, 0xffd23f], glow: 0x3ddc97, hemi: [0x7fd6ff, 0x0e2f47] },
   ember: { dark: 1, bg: 0x1a0b10, sky2: 0x4a1622, fog: 0x2a1016, ground: 0x2e1414, grid: 0x7a2e22, ink: 0xffc39a, faint: 0x5a2420,
-    tones: [0x3a1a14, 0x5c2418, 0xb8451f, 0xff8c42, 0xffd166, 0xfff1c1], glow: 0xff8c42, hemi: [0xffb38a, 0x3a1a14] }
+    tones: [0x3a1a14, 0x5c2418, 0xb8451f, 0xff8c42, 0xffd166, 0xfff1c1], glow: 0xff8c42, hemi: [0xffb38a, 0x3a1a14] },
+  // dark-mode worlds: night skies with glowing jewels
+  aurora: { dark: 1, bg: 0x071a24, sky2: 0x0d3a3f, fog: 0x0b2730, ground: 0x10303a, grid: 0x2a8f86, ink: 0xa8ffe4, faint: 0x153f47,
+    tones: [0x123642, 0x1a4b58, 0x2a9d8f, 0x7cf5c4, 0xff7ab8, 0xf4fff8], glow: 0x7cf5c4, hemi: [0x9ff2ff, 0x10303a] },
+  midnight: { dark: 1, bg: 0x0a0f2c, sky2: 0x1b2a6b, fog: 0x121a45, ground: 0x18204f, grid: 0x3c4fb0, ink: 0xffe08a, faint: 0x252f66,
+    tones: [0x1d2659, 0x2a3578, 0x4a5ee0, 0x8fb3ff, 0xffc94d, 0xfff6d8], glow: 0xffc94d, hemi: [0xaab8ff, 0x18204f] },
+  plum: { dark: 1, bg: 0x1c0d26, sky2: 0x4a1d55, fog: 0x2b1338, ground: 0x2d1840, grid: 0x8a3fa0, ink: 0xffd0e6, faint: 0x3c2150,
+    tones: [0x35204a, 0x4a2b63, 0x9b4dca, 0xff8fab, 0xffcf7a, 0xfff0f6], glow: 0xff8fab, hemi: [0xffb3d9, 0x2d1840] }
 };
 PALETTES.light = PALETTES.saffron; PALETTES.dark = PALETTES.firefly;
 const LIGHT_SET = ['saffron', 'lotus', 'peacock', 'sunset', 'monsoon'], DARK_SET = ['firefly', 'river', 'ember'];
+const NIGHT_SET = ['aurora', 'midnight', 'plum', 'firefly', 'river', 'ember'];
+let UI_DARK = false; // set by the Theme setting: dark mode gives every level a night palette
 function paletteFor(L) {
-  if (L && L.palette && PALETTES[L.palette]) return L.palette;
   const id = (L && L.id) || 1;
+  if (UI_DARK) return NIGHT_SET[id % NIGHT_SET.length];
+  if (L && L.palette && PALETTES[L.palette]) return L.palette;
   return (L && L.theme === 'dark') ? DARK_SET[id % DARK_SET.length] : LIGHT_SET[id % LIGHT_SET.length];
 }
 const SKIN = 0xe8b07a;

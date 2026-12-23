@@ -4,6 +4,12 @@ A 3D browser adventure that teaches networking and cyber security from zero, in 
 
 **Play:** open `dist/index.html` in a recent Chrome, Edge, Firefox or Safari (needs WebGL and an internet connection for three.js and fonts).
 
+**Saves:** progress saves by itself, on this device and, when played on claude.ai, in a private save for your account. Continue on the title screen drops you back on the same level, at the spot where you stood.
+
+**Theme:** Settings has Light, Dark and Match my device. Dark mode gives every level a night sky with glowing jewels.
+
+**Characters:** short, friendly names from many places (Mira the mentor, Nox the masked stranger, Hush the serpent of silence, Pip, Rosa, Kenzo, Noor, Kofi and more).
+
 **Controls:** arrow keys or WASD to walk, Space to interact, Z/X or drag to turn the camera, Tab for satchel and Codex, C for the avatar studio, M to mute, H for help, Esc for the menu. Abilities unlock as you go: Shift Dash (L1), Q Echo (L2), T Trace (L6), R Cipher Sight (L15), E Ward (L16).
 
 ## Build and test

@@ -9,31 +9,31 @@ GAME.registerLevel({
   start: [0, 27],
   unlock: null,
   intro: [
-    {s:'Ānvi', t:'Smoke, {name}. The Great Archive is burning. Vritra’s fire-worms are turning every scroll into ash-script.'},
-    {s:'Ānvi', t:'Ash-script is encryption. The scrolls are still there, locked, and a ransom note wants gold for the key.'},
-    {s:'Ānvi', t:'This is incident response. Panic is the enemy’s best friend. Find the fire-warden and do exactly as asked.'},
-    {s:'Ānvi', t:'Dash (Shift) past the flames. Ward (E) bounces a fire-worm. And touch nothing you can’t explain in court.'}
+    {s:'Mira', t:'Smoke, {name}. The Great Archive is burning. Hush’s fire-worms are turning every scroll into ash-script.'},
+    {s:'Mira', t:'Ash-script is encryption. The scrolls are still there, locked, and a ransom note wants gold for the key.'},
+    {s:'Mira', t:'This is incident response. Panic is the enemy’s best friend. Find the fire-warden and do exactly as asked.'},
+    {s:'Mira', t:'Dash (Shift) past the flames. Ward (E) bounces a fire-worm. And touch nothing you can’t explain in court.'}
   ],
   outro: [
-    {if:'l29_paid', then:[{s:'Smṛti', t:'The key unlocked half the scrolls. Half! And the worms left a note: “See you next month.”'}],
-      else:[{s:'Smṛti', t:'The cold copy held. Three days of scrolls lost; nine hundred years saved. Bless whoever kept it offline.'}]},
-    {s:'Agnidhra', t:'Lessons-learned meeting tomorrow. Blameless. We fix the process, not the person who clicked.'},
-    {s:'Ānvi', t:'Prepare, detect, contain, eradicate, recover, learn. And around again, a little wiser each time.'},
-    {s:'Ānvi', t:'One climb left, {name}. The Heart of the Net. Vritra is waiting there, and so is Chhāyā.'}
+    {if:'l29_paid', then:[{s:'Sami', t:'The key unlocked half the scrolls. Half! And the worms left a note: “See you next month.”'}],
+      else:[{s:'Sami', t:'The cold copy held. Three days of scrolls lost; nine hundred years saved. Bless whoever kept it offline.'}]},
+    {s:'Ash', t:'Lessons-learned meeting tomorrow. Blameless. We fix the process, not the person who clicked.'},
+    {s:'Mira', t:'Prepare, detect, contain, eradicate, recover, learn. And around again, a little wiser each time.'},
+    {s:'Mira', t:'One climb left, {name}. The Heart of the Net. Hush is waiting there, and so is Nox.'}
   ],
   entities: [
     // ---------- Foyer: command post ----------
-    { type:'npc', id:'agni', model:'guard', label:'Agnidhra, Fire-Warden', x:-4, z:22,
+    { type:'npc', id:'agni', model:'guard', label:'Ash, Fire-Warden', x:-4, z:22,
       talk:[
-        {s:'Agnidhra', t:'Agnidhra. I am incident commander tonight. I ask, you act, and I always tell you why. Deal?'},
-        {s:'Agnidhra', t:'Fire-worms are encrypting every scroll they touch. Severity: critical. The whole Council is awake.'},
-        {s:'Agnidhra', t:'Our mail-birds may be Vritra’s now. Never discuss the fire on a channel the fire can read.'},
-        {s:'Agnidhra', t:'Take my sealed notice from the lectern to Smṛti in the east stacks. By hand. That is out-of-band.'},
-        {s:'Agnidhra', t:'Then: work the board, save the fading evidence, read the memory mirror, keep the custody chain unbroken.'}
+        {s:'Ash', t:'Ash. I am incident commander tonight. I ask, you act, and I always tell you why. Deal?'},
+        {s:'Ash', t:'Fire-worms are encrypting every scroll they touch. Severity: critical. The whole Council is awake.'},
+        {s:'Ash', t:'Our mail-birds may be Hush’s now. Never discuss the fire on a channel the fire can read.'},
+        {s:'Ash', t:'Take my sealed notice from the lectern to Sami in the east stacks. By hand. That is out-of-band.'},
+        {s:'Ash', t:'Then: work the board, save the fading evidence, read the memory mirror, keep the custody chain unbroken.'}
       ],
-      again:[{s:'Agnidhra', t:'Contain first, then eradicate, then recover. And write everything down, with the time.'}] },
+      again:[{s:'Ash', t:'Contain first, then eradicate, then recover. And write everything down, with the time.'}] },
     { type:'courier', id:'oob', model:'scroll', label:'Sealed notice', x:5, z:22,
-      objective:'Carry the notice to Smṛti by hand', item:'Out-of-band incident notice', to:'smrti',
+      objective:'Carry the notice to Sami by hand', item:'Out-of-band incident notice', to:'smrti',
       learn:{title:'IR communication', text:'Assume the attacker reads your email and chat: use out-of-band channels (phone bridge, separate chat). One incident commander, one source of truth. Bring in leadership, legal, PR; maybe regulators, customers, law enforcement.'} },
     { type:'clue', id:'c29_note', model:'scroll', label:'Ransom note', x:15, z:25,
       title:'Ransom note', text:'“Your scrolls are ash-script. Pay 900 gold to the masked broker within 3 days. Do not restore. Do not tell the Council.” — the Coil' },
@@ -59,7 +59,7 @@ GAME.registerLevel({
              links:[['p','d'],['d','c','loop'],['c','l'],['l','p']], pulse:['p','d','c','l','p']}},
         {t:'Rev. 3 (2025) maps the same work onto NIST CSF 2.0: Govern, Identify, Protect, Detect, Respond, Recover. The four phases are still how teams talk.'}
       ],
-      challenge:{ kind:'sort', q:'Agnidhra’s board is a mess. Pin each task to its phase.',
+      challenge:{ kind:'sort', q:'Ash’s board is a mess. Pin each task to its phase.',
         buckets:['Preparation','Detection & Analysis','Contain, Eradicate, Recover','Post-Incident'],
         items:[['Write playbooks and test the backups',0],['Run a tabletop fire drill',0],['Triage the alert and set a severity',1],['Build a timeline from logs',1],
                ['Pull infected shelves off the network',2],['Rebuild hosts, restore clean backups',2],['Hold a blameless lessons-learned meeting',3],['Write the final incident report',3]],
@@ -99,15 +99,15 @@ GAME.registerLevel({
       text:'FTK Imager: image disks, capture RAM. KAPE: grab key artefacts fast. Autopsy: explore disk images. Volatility: read memory. plaso: build a super-timeline.' },
 
     // ---------- East stacks ----------
-    { type:'npc', id:'smrti', model:'scribe', label:'Smṛti, Keeper of Scrolls', x:22, z:5,
+    { type:'npc', id:'smrti', model:'scribe', label:'Sami, Keeper of Scrolls', x:22, z:5,
       talk:[
-        {s:'Smṛti', t:'My scrolls! Nine hundred years of them, turning to ash-script before my eyes!'},
-        {s:'Smṛti', t:'The note says pay 900 gold to a masked broker for the key. Should we? Should we?!'},
-        {s:'Smṛti', t:'We DO have copies. One sits on the shelf beside the originals... which is burning. Hmm.'},
-        {s:'Smṛti', t:'Here is the backup inventory. Tell me one of them is alive.'},
+        {s:'Sami', t:'My scrolls! Nine hundred years of them, turning to ash-script before my eyes!'},
+        {s:'Sami', t:'The note says pay 900 gold to a masked broker for the key. Should we? Should we?!'},
+        {s:'Sami', t:'We DO have copies. One sits on the shelf beside the originals... which is burning. Hmm.'},
+        {s:'Sami', t:'Here is the backup inventory. Tell me one of them is alive.'},
         {give:'c29_backups'}
       ],
-      again:[{s:'Smṛti', t:'Ash-script is “just encryption”, they tell me. That does not make me feel better.'}] },
+      again:[{s:'Sami', t:'Ash-script is “just encryption”, they tell me. That does not make me feel better.'}] },
     { type:'clue', id:'c29_backups', virtual:true, title:'Backup inventory',
       text:'Copy A: on the shelf beside the originals (burning). Copy B: NAS share Z:, always mounted (encrypted). Copy C: offline, off-site cold vault, immutable, 3 days old.' },
 
@@ -124,21 +124,21 @@ GAME.registerLevel({
     { type:'sign', id:'cc5', model:'banner', label:'5 · Report', x:-24.5, z:-16, text:'Findings written up, with the custody log attached. Ready for council or court.' },
 
     // ---------- North: the cold vault ----------
-    { type:'npc', id:'chhaya', model:'masked', label:'Chhāyā, the Broker', x:15, z:-23,
+    { type:'npc', id:'chhaya', model:'masked', label:'Nox, the Broker', x:15, z:-23,
       talk:[
-        {if:'l26_heard_chhaya', then:[{s:'Chhāyā', t:'You again. The one who said “I hear you”. I have not stopped thinking about that. It is very annoying.'}],
-          else:[{s:'Chhāyā', t:'Ah, the weaver. I broker for the fire now. Business is... warm.'}]},
-        {s:'Chhāyā', t:'900 gold and I bring you the key. Maybe it works. Maybe half the scrolls come back. Fire is honest like that.'},
-        {choice:{ prompt:'Chhāyā offers the ransom key for 900 gold. Smṛti is begging you to pay.', options:[
+        {if:'l26_heard_chhaya', then:[{s:'Nox', t:'You again. The one who said “I hear you”. I have not stopped thinking about that. It is very annoying.'}],
+          else:[{s:'Nox', t:'Ah, the weaver. I broker for the fire now. Business is... warm.'}]},
+        {s:'Nox', t:'900 gold and I bring you the key. Maybe it works. Maybe half the scrolls come back. Fire is honest like that.'},
+        {choice:{ prompt:'Nox offers the ransom key for 900 gold. Sami is begging you to pay.', options:[
           {text:'Pay. The scrolls matter more than the gold', harmony:1, vigilance:-1, add:{chhaya_fooled:1}, set:{l29_paid:true},
-            reply:[{s:'Chhāyā', t:'Pleasure doing business. The key opens... some of them. And now the fire knows you pay.'}]},
+            reply:[{s:'Nox', t:'Pleasure doing business. The key opens... some of them. And now the fire knows you pay.'}]},
           {text:'Refuse. We restore from the offline backup', vigilance:1, set:{l29_refused:true},
-            reply:[{s:'Chhāyā', t:'Three days of scrolls lost, then. Brave. Expensive bravery.'}]},
-          {text:'Refuse, but ask Chhāyā why they still serve the fire', harmony:1, add:{chhaya_kind:1}, set:{l29_asked_why:true},
-            reply:[{s:'Chhāyā', t:'Why? Because the fire was the only one who ever answered me.'},
-                   {s:'Chhāyā', t:'...The worms’ own watch log is sealed in the far north-east corner. I did not tell you that.'}]} ]}}
+            reply:[{s:'Nox', t:'Three days of scrolls lost, then. Brave. Expensive bravery.'}]},
+          {text:'Refuse, but ask Nox why they still serve the fire', harmony:1, add:{chhaya_kind:1}, set:{l29_asked_why:true},
+            reply:[{s:'Nox', t:'Why? Because the fire was the only one who ever answered me.'},
+                   {s:'Nox', t:'...The worms’ own watch log is sealed in the far north-east corner. I did not tell you that.'}]} ]}}
       ],
-      again:[{s:'Chhāyā', t:'The fire and I will meet you at the summit, weaver.'}] },
+      again:[{s:'Nox', t:'The fire and I will meet you at the summit, weaver.'}] },
 
     { type:'clue', id:'c29_hashes', model:'scroll', label:'Charred evidence log', x:-15, z:-26, hidden:'echo',
       title:'Evidence log', text:'Disk image: at seizure SHA-256 7c4a…9e21, in the lab 7c4a…9e21. Memory image: at seizure 5b1f…02aa, in the lab 5b1f…02ab.' },
@@ -173,7 +173,7 @@ GAME.registerLevel({
     { type:'deco', model:'server', x:8, z:5 }
   ],
   vault: { x:0, z:-27, title:'The Cold Vault of the Archive',
-    intro:[{s:'Agnidhra', t:'The cold vault opens only for someone who can prove the whole story. Four seals. Use the evidence.'}],
+    intro:[{s:'Ash', t:'The cold vault opens only for someone who can prove the whole story. Four seals. Use the evidence.'}],
     locks:[
       { name:'Seal of Time', clues:['c29_hand','c29_timeline'],
         challenge:{ kind:'order', q:'Build the super-timeline from Kiri’s hand and the sealed watch log. Oldest first.',

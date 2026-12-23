@@ -12,38 +12,38 @@ GAME.registerLevel({
   start: [0, 28],
   unlock: 'ward',
   intro: [
-    { s: 'Ānvi', t: 'The Fortress of Walls, {name}. Every message entering the Middle Net is weighed at these gates.' },
-    { s: 'Ānvi', t: 'Vritra\'s noise hammers the walls each night. The stones hold. The RULES on them are rotting.' },
-    { s: 'Ratnā', t: 'Halt! Source, destination, port. ...A courier? Fine. Wipe your feet.' },
-    { s: 'Ānvi', t: 'A gift first: Ward. Press E and a wall of light surrounds you for 3 seconds. Noise bounces off.' },
-    { s: 'Ānvi', t: 'In real networks that wall is a firewall: it stands between, and it decides. Go and re-tie the rules.' }
+    { s: 'Mira', t: 'The Fortress of Walls, {name}. Every message entering the Middle Net is weighed at these gates.' },
+    { s: 'Mira', t: 'Hush\'s noise hammers the walls each night. The stones hold. The RULES on them are rotting.' },
+    { s: 'Ruby', t: 'Halt! Source, destination, port. ...A courier? Fine. Wipe your feet.' },
+    { s: 'Mira', t: 'A gift first: Ward. Press E and a wall of light surrounds you for 3 seconds. Noise bounces off.' },
+    { s: 'Mira', t: 'In real networks that wall is a firewall: it stands between, and it decides. Go and re-tie the rules.' }
   ],
   outro: [
-    { s: 'Ratnā', t: 'Rules in order. Walls in place. Guests in the DMZ. I may actually sleep tonight.' },
-    { s: 'Ānvi', t: 'A wall is only as good as its rule list, {name}. Read it top to bottom, like the firewall does.' },
-    { s: 'Ānvi', t: 'Keep Ward close. Next comes the Toolsmiths\' Forge, where you learn to question the Net yourself.' }
+    { s: 'Ruby', t: 'Rules in order. Walls in place. Guests in the DMZ. I may actually sleep tonight.' },
+    { s: 'Mira', t: 'A wall is only as good as its rule list, {name}. Read it top to bottom, like the firewall does.' },
+    { s: 'Mira', t: 'Keep Ward close. Next comes the Toolsmiths\' Forge, where you learn to question the Net yourself.' }
   ],
   entities: [
     // ---------------- Outside the gate (the "Internet" side) ----------------
-    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Ānvi (in a jewel)', x: -5, z: 26,
+    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Mira (in a jewel)', x: -5, z: 26,
       talk: [
-        { s: 'Ānvi', t: 'Ward is yours now: press E. Three seconds of wall. Spoof-hounds and floods bounce right off.' },
-        { s: 'Ānvi', t: 'The fortress has two walls. Between them lies the bailey: a DMZ, where public guests are served.' },
-        { s: 'Ānvi', t: 'If a DMZ server falls, the inner wall still guards the keep. That idea is called segmentation.' },
-        { s: 'Ānvi', t: 'And brands? pfSense, Palo Alto, Fortinet, Cisco. Different paint, same ideas. Learn the ideas.' }
+        { s: 'Mira', t: 'Ward is yours now: press E. Three seconds of wall. Spoof-hounds and floods bounce right off.' },
+        { s: 'Mira', t: 'The fortress has two walls. Between them lies the bailey: a DMZ, where public guests are served.' },
+        { s: 'Mira', t: 'If a DMZ server falls, the inner wall still guards the keep. That idea is called segmentation.' },
+        { s: 'Mira', t: 'And brands? pfSense, Palo Alto, Fortinet, Cisco. Different paint, same ideas. Learn the ideas.' }
       ],
-      again: [{ s: 'Ānvi', t: 'Press E when the hounds come. A firewall that never says no is just a doorway.' }] },
+      again: [{ s: 'Mira', t: 'Press E when the hounds come. A firewall that never says no is just a doorway.' }] },
 
-    { type: 'npc', id: 'ratna', model: 'guard', label: 'Ratnā, Gate-Captain', x: 6, z: 21,
+    { type: 'npc', id: 'ratna', model: 'guard', label: 'Ruby, Gate-Captain', x: 6, z: 21,
       talk: [
-        { s: 'Ratnā', t: 'Gate rule one: name your source, destination and port. Rule two: if no rule says yes, the answer is NO.' },
-        { s: 'Ratnā', t: 'That second rule has a name, courier: implicit deny. It has saved this fortress a thousand nights.' },
-        { s: 'Ratnā', t: 'Learn the kinds of wall at the gate stone. Then fix my rule board inside, before the hounds learn to read.' }
+        { s: 'Ruby', t: 'Gate rule one: name your source, destination and port. Rule two: if no rule says yes, the answer is NO.' },
+        { s: 'Ruby', t: 'That second rule has a name, courier: implicit deny. It has saved this fortress a thousand nights.' },
+        { s: 'Ruby', t: 'Learn the kinds of wall at the gate stone. Then fix my rule board inside, before the hounds learn to read.' }
       ],
       again: [
         { if: 'l16_any_any',
-          then: [{ s: 'Ratnā', t: '"Permit any any." I wrote that in the log, courier. In red ink.' }],
-          else: [{ s: 'Ratnā', t: 'First match wins. Specific rules on top. Say it back to me in your sleep.' }] }
+          then: [{ s: 'Ruby', t: '"Permit any any." I wrote that in the log, courier. In red ink.' }],
+          else: [{ s: 'Ruby', t: 'First match wins. Specific rules on top. Say it back to me in your sleep.' }] }
       ] },
 
     { type: 'station', id: 'wall_kinds', model: 'altar', label: 'Gate Stone of Walls', x: -7, z: 21,
@@ -68,29 +68,29 @@ GAME.registerLevel({
         why: 'Each wall sees deeper: L3/L4 headers, then connection state, then the application. Real networks stack several kinds.' },
       learn: { title: 'Firewall', text: 'A firewall allows or blocks traffic by rules. Packet filters read headers; stateful firewalls track connections; NGFWs identify apps and users; WAFs inspect HTTP for web attacks. Default stance: deny.' } },
 
-    { type: 'npc', id: 'dhanvi', model: 'merchant', label: 'Dhanvi the Caravaneer', x: -18, z: 24,
+    { type: 'npc', id: 'dhanvi', model: 'merchant', label: 'Dani the Caravaneer', x: -18, z: 24,
       talk: [
-        { s: 'Dhanvi', t: 'Forty travellers, burnt out of the eastern valley. The gate says "no rule, no entry".' },
-        { s: 'Dhanvi', t: 'Write us a rule, courier. Just tonight. "Permit any any." What harm can one night do?' },
-        { s: 'Ratnā', t: 'Every spy in the valley would also love one night, courier. Choose carefully.' },
+        { s: 'Dani', t: 'Forty travellers, burnt out of the eastern valley. The gate says "no rule, no entry".' },
+        { s: 'Dani', t: 'Write us a rule, courier. Just tonight. "Permit any any." What harm can one night do?' },
+        { s: 'Ruby', t: 'Every spy in the valley would also love one night, courier. Choose carefully.' },
         { choice: { prompt: 'What rule do you write for the caravan?', options: [
           { text: 'permit ip any any, just for tonight', harmony: 1, vigilance: -1, seeds: 1, set: { l16_any_any: true },
-            reply: [{ s: 'Dhanvi', t: 'Bless you! Take a lotus seed from the caravan stores.' },
-                    { s: 'Ratnā', t: 'Any any. The hounds thank you too. I will be awake all night.' }] },
+            reply: [{ s: 'Dani', t: 'Bless you! Take a lotus seed from the caravan stores.' },
+                    { s: 'Ruby', t: 'Any any. The hounds thank you too. I will be awake all night.' }] },
           { text: 'Shelter them in the DMZ guesthouse; keep the keep shut', harmony: 1, vigilance: 1, seeds: -1, set: { l16_dmz_guests: true },
-            reply: [{ s: 'Dhanvi', t: 'A roof, and a wall between us and your treasures. Fair.' },
-                    { s: 'Ratnā', t: 'Tents and inspection cost you a seed. Worth it: that is what a DMZ is for.' }] },
+            reply: [{ s: 'Dani', t: 'A roof, and a wall between us and your treasures. Fair.' },
+                    { s: 'Ruby', t: 'Tents and inspection cost you a seed. Worth it: that is what a DMZ is for.' }] },
           { text: 'No rule, no entry. They camp outside.', vigilance: 1, harmony: -1, set: { l16_turned_away: true },
-            reply: [{ s: 'Dhanvi', t: 'Then we camp by the wall tonight. We have done it before. Safe roads, courier.' },
-                    { s: 'Ratnā', t: 'Correct. Cold, but correct.' }] }
+            reply: [{ s: 'Dani', t: 'Then we camp by the wall tonight. We have done it before. Safe roads, courier.' },
+                    { s: 'Ruby', t: 'Correct. Cold, but correct.' }] }
         ] } }
       ],
       again: [
         { if: 'l16_dmz_guests',
-          then: [{ s: 'Dhanvi', t: 'The guesthouse is warm, and we can buy bread in the bailey. The keep? We never needed it.' }],
+          then: [{ s: 'Dani', t: 'The guesthouse is warm, and we can buy bread in the bailey. The keep? We never needed it.' }],
           else: [{ if: 'l16_any_any',
-            then: [{ s: 'Dhanvi', t: 'We are in! Though I saw masked folk slip in behind us...' }],
-            else: [{ s: 'Dhanvi', t: 'The fire is small, but we are together. Go on, courier.' }] }] }
+            then: [{ s: 'Dani', t: 'We are in! Though I saw masked folk slip in behind us...' }],
+            else: [{ s: 'Dani', t: 'The fire is small, but we are together. Go on, courier.' }] }] }
       ] },
 
     { type: 'clue', id: 'l16_logscrap', model: 'scroll', label: 'Gate log scrap', x: 17, z: 25,
@@ -134,14 +134,14 @@ GAME.registerLevel({
         why: '.66 always hits line 10 first, whatever it wants. SSH (22) matches no line, so the implicit deny drops it.' },
       learn: { title: 'ACL order & implicit deny', text: 'Rules are checked top-down; first match wins. Put specific rules above broad ones. Anything unmatched hits the implicit deny. Many teams add an explicit "deny ip any any log" at the end so drops get logged.' } },
 
-    { type: 'npc', id: 'sarika', model: 'scribe', label: 'Sārikā the Proxy', x: 9, z: 0,
+    { type: 'npc', id: 'sarika', model: 'scribe', label: 'Polly the Proxy', x: 9, z: 0,
       talk: [
-        { s: 'Sārikā', t: 'I am the fortress proxy. Folk in the keep never touch the market. They ask me, and I fetch for them.' },
-        { s: 'Sārikā', t: 'The market only ever sees MY face, so the keep stays hidden. And I write down every fetch.' },
-        { s: 'Sārikā', t: 'A scribe in the keep wants the market price list. Bring me the request and I\'ll go get it.' },
-        { s: 'Sārikā', t: 'Real ones: Squid or Zscaler fetch for users. nginx and HAProxy stand in front of servers instead.' }
+        { s: 'Polly', t: 'I am the fortress proxy. Folk in the keep never touch the market. They ask me, and I fetch for them.' },
+        { s: 'Polly', t: 'The market only ever sees MY face, so the keep stays hidden. And I write down every fetch.' },
+        { s: 'Polly', t: 'A scribe in the keep wants the market price list. Bring me the request and I\'ll go get it.' },
+        { s: 'Polly', t: 'Real ones: Squid or Zscaler fetch for users. nginx and HAProxy stand in front of servers instead.' }
       ],
-      again: [{ s: 'Sārikā', t: 'Forward proxy: I speak for the people inside. Reverse proxy: I speak for the servers.' }] },
+      again: [{ s: 'Polly', t: 'Forward proxy: I speak for the people inside. Reverse proxy: I speak for the servers.' }] },
 
     { type: 'clue', id: 'l16_hexseal', model: 'scroll', label: 'Seal in the stones', x: 26, z: -1, hidden: 'echo',
       title: 'A turncoat\'s seal (hex)',
@@ -242,7 +242,7 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -27, title: 'The Keep Seal',
-    intro: [{ s: 'Ratnā', t: 'The keep seal. Four locks, each a rule these walls forgot. Get one wrong and you re-read the ACL. Aloud.' }],
+    intro: [{ s: 'Ruby', t: 'The keep seal. Four locks, each a rule these walls forgot. Get one wrong and you re-read the ACL. Aloud.' }],
     locks: [
       { name: 'Lock of the New Rule', clues: ['l16_policy'],
         challenge: { kind: 'fields', q: 'Build the one ACL line the captain\'s order allows. Action, protocol, source, destination, port.',

@@ -9,14 +9,14 @@ GAME.registerLevel({
   start: [0, 28],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Breach Labyrinth: the Sky Fort\'s web halls. The writ still holds: 10.20.0.0/24, 01:00 to 05:00, no DoS.' },
-    { s: 'Ānvi', t: 'Today a tester proves that a weakness is real. Prove it once, gently, write it down, and help them fix it.' },
-    { s: 'Ānvi', t: 'Every trick you see here, a defender must recognise in the logs. Learn both faces of the coin.' }
+    { s: 'Mira', t: 'The Breach Labyrinth: the Sky Fort\'s web halls. The writ still holds: 10.20.0.0/24, 01:00 to 05:00, no DoS.' },
+    { s: 'Mira', t: 'Today a tester proves that a weakness is real. Prove it once, gently, write it down, and help them fix it.' },
+    { s: 'Mira', t: 'Every trick you see here, a defender must recognise in the logs. Learn both faces of the coin.' }
   ],
   outro: [
-    { s: 'Dhruva', t: 'Prepared statements, a real access check, slow salted hashes. My halls have never felt so solid.' },
-    { s: 'Kṣamā', t: 'And my sensors now know what your test looked like. Next time a real attacker tries it, we see them.' },
-    { s: 'Ānvi', t: 'Hm. The gardens below just raised an alarm: a strange seed on a laptop. Real, this time. Down you go.' }
+    { s: 'Drew', t: 'Prepared statements, a real access check, slow salted hashes. My halls have never felt so solid.' },
+    { s: 'Kim', t: 'And my sensors now know what your test looked like. Next time a real attacker tries it, we see them.' },
+    { s: 'Mira', t: 'Hm. The gardens below just raised an alarm: a strange seed on a laptop. Real, this time. Down you go.' }
   ],
   entities: [
     // ---------- the labyrinth: four halls joined by gaps that zig-zag ----------
@@ -27,53 +27,53 @@ GAME.registerLevel({
     { type: 'wall', from: [4, -22], to: [32, -22], h: 2.4 },
 
     // ---------- people ----------
-    { type: 'npc', id: 'dhruva', model: 'scribe', label: 'Dhruva, Web-Keeper', x: -8, z: 25,
+    { type: 'npc', id: 'dhruva', model: 'scribe', label: 'Drew, Web-Keeper', x: -8, z: 25,
       talk: [
-        { s: 'Dhruva', t: 'You are the testers? I built these halls. Every door, every form. I am very proud and very nervous.' },
-        { s: 'Dhruva', t: 'The login form takes your name and drops it straight into my question to the ledger. That is fine, yes?' },
-        { s: 'Ānvi', t: 'Hold that thought, Dhruva. The Hall of Ten will explain why it is not fine.' }
+        { s: 'Drew', t: 'You are the testers? I built these halls. Every door, every form. I am very proud and very nervous.' },
+        { s: 'Drew', t: 'The login form takes your name and drops it straight into my question to the ledger. That is fine, yes?' },
+        { s: 'Mira', t: 'Hold that thought, Drew. The Hall of Ten will explain why it is not fine.' }
       ],
       again: [
-        { if: 'l23_silent_fix', then: [{ s: 'Dhruva', t: 'Someone changed my ledger code last night and left no note. I cannot trust my own halls now.' }],
-          else: [{ s: 'Dhruva', t: 'Whatever you find, tell me plainly. I would rather blush now than weep later.' }] }
+        { if: 'l23_silent_fix', then: [{ s: 'Drew', t: 'Someone changed my ledger code last night and left no note. I cannot trust my own halls now.' }],
+          else: [{ s: 'Drew', t: 'Whatever you find, tell me plainly. I would rather blush now than weep later.' }] }
       ] },
 
-    { type: 'npc', id: 'bhringa', model: 'guard', label: 'Bhṛṅga, Scout', x: 2, z: 11,
+    { type: 'npc', id: 'bhringa', model: 'guard', label: 'Bex, Scout', x: 2, z: 11,
       talk: [
-        { s: 'Bhṛṅga', t: 'PSST. Found it. The login hole opens straight into the fort\'s citizen ledger. Names, homes, everything!' },
-        { s: 'Bhṛṅga', t: 'The writ says prove impact. So how much proof do we take? I vote ALL of it. For science.' },
+        { s: 'Bex', t: 'PSST. Found it. The login hole opens straight into the fort\'s citizen ledger. Names, homes, everything!' },
+        { s: 'Bex', t: 'The writ says prove impact. So how much proof do we take? I vote ALL of it. For science.' },
         { choice: { prompt: 'The flaw reaches real people\'s data. How do you prove it?', options: [
           { text: 'Copy the whole ledger as proof', vigilance: -1, harmony: -1, set: { l23_took_data: true },
             reply: [
-              { s: 'Bhṛṅga', t: 'Ooh, it is a big ledger.' },
-              { s: 'Ānvi', t: 'Now a copy of every citizen\'s life sits on our slate. If we are breached, we leak them. Proof needs one row, not all.' }
+              { s: 'Bex', t: 'Ooh, it is a big ledger.' },
+              { s: 'Mira', t: 'Now a copy of every citizen\'s life sits on our slate. If we are breached, we leak them. Proof needs one row, not all.' }
             ] },
           { text: 'Show one masked row, then stop and report', vigilance: 1, harmony: 1, set: { l23_minimal_proof: true },
             reply: [
-              { s: 'Bhṛṅga', t: 'One row, name masked. Boring! ...Also, fine. Very professional.' },
-              { s: 'Ānvi', t: 'Minimal proof. The Council believes you, and nobody\'s secrets leave the fort.' }
+              { s: 'Bex', t: 'One row, name masked. Boring! ...Also, fine. Very professional.' },
+              { s: 'Mira', t: 'Minimal proof. The Council believes you, and nobody\'s secrets leave the fort.' }
             ] },
           { text: 'Quietly patch the hole yourself, tell nobody', harmony: 1, vigilance: -1, set: { l23_silent_fix: true },
             reply: [
-              { s: 'Bhṛṅga', t: 'A secret good deed! Like a ghost carpenter.' },
-              { s: 'Ānvi', t: 'Kind, but the writ lets us test, not change their systems. And they never learn the bug, so it comes back.' }
+              { s: 'Bex', t: 'A secret good deed! Like a ghost carpenter.' },
+              { s: 'Mira', t: 'Kind, but the writ lets us test, not change their systems. And they never learn the bug, so it comes back.' }
             ] }
         ] } }
       ],
       again: [
-        { if: 'l23_minimal_proof', then: [{ s: 'Bhṛṅga', t: 'One masked row. I am telling everyone how restrained I was. LOUDLY.' }],
-          else: [{ s: 'Bhṛṅga', t: 'Prove it, write it, leave. Ānvi says that a lot. I am starting to hear it in my sleep.' }] }
+        { if: 'l23_minimal_proof', then: [{ s: 'Bex', t: 'One masked row. I am telling everyone how restrained I was. LOUDLY.' }],
+          else: [{ s: 'Bex', t: 'Prove it, write it, leave. Mira says that a lot. I am starting to hear it in my sleep.' }] }
       ] },
 
-    { type: 'npc', id: 'kshama', model: 'monk', label: 'Kṣamā of the Watch', x: 12, z: -16,
+    { type: 'npc', id: 'kshama', model: 'monk', label: 'Kim of the Watch', x: 12, z: -16,
       talk: [
-        { s: 'Kṣamā', t: 'I lead the fort\'s blue team. You attack, I watch. Together that is called purple teaming.' },
-        { s: 'Kṣamā', t: 'Every test you run should leave a trace in my logs. If it does not, I have a blind spot. Tell me.' },
-        { s: 'Kṣamā', t: 'Bring me your signed finding when you have one. A finding I can detect is worth twice as much.' }
+        { s: 'Kim', t: 'I lead the fort\'s blue team. You attack, I watch. Together that is called purple teaming.' },
+        { s: 'Kim', t: 'Every test you run should leave a trace in my logs. If it does not, I have a blind spot. Tell me.' },
+        { s: 'Kim', t: 'Bring me your signed finding when you have one. A finding I can detect is worth twice as much.' }
       ],
       again: [
-        { if: 'l23_took_data', then: [{ s: 'Kṣamā', t: 'My logs show a whole ledger leaving the fort. Your test looks exactly like a breach. Please, never again.' }],
-          else: [{ s: 'Kṣamā', t: 'Red finds the hole, blue learns to see it, the builders close it. That is the whole dance.' }] }
+        { if: 'l23_took_data', then: [{ s: 'Kim', t: 'My logs show a whole ledger leaving the fort. Your test looks exactly like a breach. Please, never again.' }],
+          else: [{ s: 'Kim', t: 'Red finds the hole, blue learns to see it, the builders close it. That is the whole dance.' }] }
       ] },
 
     // ---------- trial 1: the Hall of Ten (OWASP Top 10) ----------
@@ -162,11 +162,11 @@ GAME.registerLevel({
     { type: 'clue', id: 'web_log', virtual: true, title: 'Three lines from the web log',
       text: 'L1: GET /login?user=admin\'-- · L2: GET /profile?name=<script>steal()</script> · L3: GET /invoice/13 by user 12: 200 OK' },
     { type: 'clue', id: 'dev_note', model: 'scroll', label: 'Crumpled note', x: 29, z: 8, hidden: 'echo',
-      title: 'Dhruva\'s crumpled note', text: '"TODO: stop gluing the user name into the ledger query. Use PREPARED STATEMENTS (the parameterised kind). Soon. Really."' },
+      title: 'Drew\'s crumpled note', text: '"TODO: stop gluing the user name into the ledger query. Use PREPARED STATEMENTS (the parameterised kind). Soon. Really."' },
     { type: 'clue', id: 'hash_slip', model: 'scroll', label: 'Faint slip', x: -28, z: -13, hidden: 'sight',
-      title: 'Cipher-ink on a slip', text: 'Under the cellar dust: "Fort passwords stored as MD5, no salt. Dhruva says it is fine because MD5 sounds clever."' },
+      title: 'Cipher-ink on a slip', text: 'Under the cellar dust: "Fort passwords stored as MD5, no salt. Drew says it is fine because MD5 sounds clever."' },
     { type: 'clue', id: 'cleanup_list', model: 'scroll', label: 'Tester\'s checklist', x: -28, z: 28,
-      title: 'Bhṛṅga\'s checklist', text: 'Leave it as we found it: remove test accounts and uploaded test files, record every change, hand over the report, retest after fixes.' },
+      title: 'Bex\'s checklist', text: 'Leave it as we found it: remove test accounts and uploaded test files, record every change, hand over the report, retest after fixes.' },
 
     // ---------- hazards ----------
     { type: 'hazard', id: 'probe1', kind: 'spoof', path: [[-28, 8], [14, 8]], speed: 3, radius: 1 },
@@ -189,10 +189,10 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -28, title: 'The Labyrinth\'s Heart',
-    intro: [{ s: 'Ānvi', t: 'The heart of the labyrinth opens for a tester who can read an attack, name its fix, and leave cleanly. Four locks.' }],
+    intro: [{ s: 'Mira', t: 'The heart of the labyrinth opens for a tester who can read an attack, name its fix, and leave cleanly. Four locks.' }],
     locks: [
       { name: 'The Log Lock', clues: ['web_log'],
-        challenge: { kind: 'fields', q: 'Kṣamā hands you three web log lines (in your satchel). Name what each one is.',
+        challenge: { kind: 'fields', q: 'Kim hands you three web log lines (in your satchel). Name what each one is.',
           fields: [
             { label: 'L1: user=admin\'--', options: ['SQL injection', 'Cross-site scripting', 'Normal login'], answer: 0 },
             { label: 'L2: name=<script>…', options: ['SSRF', 'Cross-site scripting', 'Misconfiguration'], answer: 1 },
@@ -201,19 +201,19 @@ GAME.registerLevel({
           hint: 'A quote and two dashes talk to the database. A script tag talks to the browser. Invoice 13 is not user 12\'s.',
           why: 'L1 tries to end the ledger question early, L2 plants code for other visitors, L3 skips the ownership check. Logs tell the story.' } },
       { name: 'The Keeper\'s Lock', clues: ['dev_note'],
-        challenge: { kind: 'input', q: 'Dhruva\'s crumpled note (Echo finds it in the east hall) names the fix for SQL injection. Type it.',
+        challenge: { kind: 'input', q: 'Drew\'s crumpled note (Echo finds it in the east hall) names the fix for SQL injection. Type it.',
           answers: ['prepared statements', 'prepared statement', 'parameterised queries', 'parameterized queries', 'parameterised query', 'parameterized query', 'parameterised statements', 'parameterized statements', 'parametrised queries', 'parametrized queries', 'prepared statements (parameterised queries)', 'prepared statements (parameterized queries)'],
           placeholder: 'the fix...',
           hint: 'Two words, in capitals on the note. The query is written first; the user\'s input travels separately.',
           why: 'Prepared statements send the query and the user\'s input separately, so input can never become code. It fixes SQLi at the root.' } },
       { name: 'The Salt Lock', clues: ['hash_slip'],
-        challenge: { kind: 'choice', q: 'Cipher Sight shows how the fort keeps passwords. What should Dhruva switch to?',
+        challenge: { kind: 'choice', q: 'Cipher Sight shows how the fort keeps passwords. What should Drew switch to?',
           options: ['SHA-256 with no salt', 'A slow, salted hash such as bcrypt or Argon2id', 'Encrypt them all with one shared key', 'Keep MD5 but hide the file better'],
           answer: 1,
           hint: 'The slip is in the far west of the cellar hall. Fast and unsalted is the problem.',
           why: 'Unsalted MD5 falls fast to hashcat. A per-user salt and a slow hash make each guess expensive. Hiding files is not a defence.' } },
       { name: 'The Clean-Exit Lock', clues: ['cleanup_list'],
-        challenge: { kind: 'order', q: 'The test is over. Put the clean exit in order, as Bhṛṅga\'s checklist says.',
+        challenge: { kind: 'order', q: 'The test is over. Put the clean exit in order, as Bex\'s checklist says.',
           items: ['Stop once impact is proven', 'Remove test accounts and files', 'Hand over the report with fixes', 'Retest after the fixes land'],
           hint: 'Stop first, tidy up, then paperwork, then come back to check.',
           why: 'A good tester leaves no trace but the report. The report (summary, scope, ranked findings, evidence, fixes) is what the client pays for.' } }

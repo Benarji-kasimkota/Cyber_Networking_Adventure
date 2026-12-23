@@ -12,59 +12,59 @@ GAME.registerLevel({
   unlock: null,
 
   intro: [
-    { s: 'Ānvi', t: 'The Weavers\' Bazaar! Every stall is tied to others by thread. HOW you tie them matters more than you\'d think.' },
-    { s: 'Ānvi', t: 'The shape of a network is its TOPOLOGY. Some shapes shrug off a cut thread. Others collapse like wet paper.' },
-    { s: 'Ānvi', t: 'This bazaar has three rows, each tied a different way. South, East and North. Go and look.' },
-    { s: 'Ānvi', t: 'Vritra\'s wisps love crowds. And the bazaar hides things in plain noise: press Q to Echo now and then.' },
-    { s: 'Ānvi', t: 'Madam Jaali runs this place. Be polite. Be VERY polite.' }
+    { s: 'Mira', t: 'The Weavers\' Bazaar! Every stall is tied to others by thread. HOW you tie them matters more than you\'d think.' },
+    { s: 'Mira', t: 'The shape of a network is its TOPOLOGY. Some shapes shrug off a cut thread. Others collapse like wet paper.' },
+    { s: 'Mira', t: 'This bazaar has three rows, each tied a different way. South, East and North. Go and look.' },
+    { s: 'Mira', t: 'Hush\'s wisps love crowds. And the bazaar hides things in plain noise: press Q to Echo now and then.' },
+    { s: 'Mira', t: 'Madam Jade runs this place. Be polite. Be VERY polite.' }
   ],
 
   outro: [
-    { s: 'Jaali', t: 'Threads humming, stalls selling. Tolerable work, messenger. I may even stop charging you for air.' },
+    { s: 'Jade', t: 'Threads humming, stalls selling. Tolerable work, messenger. I may even stop charging you for air.' },
     { if: 'l03_backup',
-      then: [{ s: 'Jaali', t: 'And the Dye House backup thread already saved me from one cut. Don\'t tell anyone I said that.' }],
-      else: [{ s: 'Jaali', t: 'The dyers ride my star for free now. They sent me a scarf. Hmph. It is a very nice scarf.' }] },
-    { s: 'Ānvi', t: 'Bus, star, ring, mesh. PAN to WAN. You\'ve seen the shapes of the Net. Next: the jewels\' true-names.' },
-    { s: 'Ānvi', t: 'The Gatehouse is ahead. Someone there has been asking about you, {name}. I don\'t like it.' }
+      then: [{ s: 'Jade', t: 'And the Dye House backup thread already saved me from one cut. Don\'t tell anyone I said that.' }],
+      else: [{ s: 'Jade', t: 'The dyers ride my star for free now. They sent me a scarf. Hmph. It is a very nice scarf.' }] },
+    { s: 'Mira', t: 'Bus, star, ring, mesh. PAN to WAN. You\'ve seen the shapes of the Net. Next: the jewels\' true-names.' },
+    { s: 'Mira', t: 'The Gatehouse is ahead. Someone there has been asking about you, {name}. I don\'t like it.' }
   ],
 
   entities: [
     // ---------- people ----------
-    { type: 'npc', id: 'jaali', model: 'merchant', label: 'Madam Jaali', x: -4, z: 8,
+    { type: 'npc', id: 'jaali', model: 'merchant', label: 'Madam Jade', x: -4, z: 8,
       talk: [
-        { s: 'Jaali', t: 'Madam Jaali, head of the Weavers\' Guild. Every thread in this bazaar passes through my ledger. Every one.' },
-        { s: 'Jaali', t: 'Vritra\'s silence is bad for business. Silent stalls sell nothing. You will fix it. I will... supervise.' },
-        { s: 'Jaali', t: 'Now, coin. Mesh threads are expensive. I want to cut the Dye House\'s extra threads and run it through my centre.' },
-        { choice: { prompt: 'Jaali: "Cheaper! One thread, through my loom. Agreed?"', options: [
+        { s: 'Jade', t: 'Madam Jade, head of the Weavers\' Guild. Every thread in this bazaar passes through my ledger. Every one.' },
+        { s: 'Jade', t: 'Hush\'s silence is bad for business. Silent stalls sell nothing. You will fix it. I will... supervise.' },
+        { s: 'Jade', t: 'Now, coin. Mesh threads are expensive. I want to cut the Dye House\'s extra threads and run it through my centre.' },
+        { choice: { prompt: 'Jade: "Cheaper! One thread, through my loom. Agreed?"', options: [
           { text: 'Keep one backup thread to the Dye House.', vigilance: 1, set: { l03_backup: true },
-            reply: [{ s: 'Jaali', t: 'Redundancy costs coin... but a dead Dye House costs more. Fine. One backup.' }] },
+            reply: [{ s: 'Jade', t: 'Redundancy costs coin... but a dead Dye House costs more. Fine. One backup.' }] },
           { text: 'Cut it, but let the dyers use your centre free.', harmony: 1, seeds: 1, set: { l03_free_dyers: true },
-            reply: [{ s: 'Jaali', t: 'Free? You\'ll bankrupt me with kindness. Very well. The dyers ride my star for nothing.' },
-                    { s: 'Ānvi', t: 'Generous. Just remember: everything now hangs on Jaali\'s loom. One centre, one weakness.' }] }
+            reply: [{ s: 'Jade', t: 'Free? You\'ll bankrupt me with kindness. Very well. The dyers ride my star for nothing.' },
+                    { s: 'Mira', t: 'Generous. Just remember: everything now hangs on Jade\'s loom. One centre, one weakness.' }] }
         ] } },
-        { s: 'Jaali', t: 'Here. My ledger page for the North Row. Don\'t lose it, it\'s worth more than you are.' },
+        { s: 'Jade', t: 'Here. My ledger page for the North Row. Don\'t lose it, it\'s worth more than you are.' },
         { give: 'bazaar_ledger' }
       ],
-      again: [{ s: 'Jaali', t: 'Shapes, messenger. Learn the shapes on my pattern board and you\'ll understand my bazaar.' }] },
+      again: [{ s: 'Jade', t: 'Shapes, messenger. Learn the shapes on my pattern board and you\'ll understand my bazaar.' }] },
 
-    { type: 'npc', id: 'rangu', model: 'child', label: 'Rangu the thread-runner', x: -6, z: 19,
+    { type: 'npc', id: 'rangu', model: 'child', label: 'Remy the thread-runner', x: -6, z: 19,
       talk: [
-        { s: 'Rangu', t: 'I\'m Rangu! I run threads between stalls. Fastest runner in the bazaar. Well. Second fastest, since you came.' },
-        { s: 'Rangu', t: 'Take my kite pattern to old Taana in the North Row? He sends me his, I send him mine. Straight swap!' },
-        { s: 'Rangu', t: 'No warehouse in the middle, no Jaali taking a cut. Grown-ups call that "peer-to-peer". I call it "free".' }
+        { s: 'Remy', t: 'I\'m Remy! I run threads between stalls. Fastest runner in the bazaar. Well. Second fastest, since you came.' },
+        { s: 'Remy', t: 'Take my kite pattern to old Tilda in the North Row? He sends me his, I send him mine. Straight swap!' },
+        { s: 'Remy', t: 'No warehouse in the middle, no Jade taking a cut. Grown-ups call that "peer-to-peer". I call it "free".' }
       ],
-      again: [{ s: 'Rangu', t: 'Taana\'s up in the North Row, by his ring of lamps. Dash! Mind the noisy crowd.' }] },
+      again: [{ s: 'Remy', t: 'Tilda\'s up in the North Row, by his ring of lamps. Dash! Mind the noisy crowd.' }] },
 
-    { type: 'npc', id: 'taana', model: 'elder', label: 'Old Taana, ring-weaver', x: -9, z: -15,
+    { type: 'npc', id: 'taana', model: 'elder', label: 'Old Tilda, ring-weaver', x: -9, z: -15,
       talk: [
-        { s: 'Taana', t: 'Ah. A thread that walks. As my grandmother said: a ring is only as strong as its laziest knot.' },
-        { s: 'Taana', t: 'My lamps make a ring. Each passes the light to the next, round and round. Skip one and the ring forgets.' },
-        { s: 'Taana', t: 'Light them in order, if your legs are young. And if young Rangu sent a pattern, I\'ll take it. We swap, he and I.' }
+        { s: 'Tilda', t: 'Ah. A thread that walks. As my grandmother said: a ring is only as strong as its laziest knot.' },
+        { s: 'Tilda', t: 'My lamps make a ring. Each passes the light to the next, round and round. Skip one and the ring forgets.' },
+        { s: 'Tilda', t: 'Light them in order, if your legs are young. And if young Remy sent a pattern, I\'ll take it. We swap, he and I.' }
       ],
-      again: [{ s: 'Taana', t: 'As my grandmother also said: two who share directly need no middle-man. She disliked Jaali\'s mother.' }] },
+      again: [{ s: 'Tilda', t: 'As my grandmother also said: two who share directly need no middle-man. She disliked Jade\'s mother.' }] },
 
     // ---------- trials ----------
-    { type: 'station', id: 'topology_board', model: 'loom', label: 'Jaali\'s pattern board', x: 3, z: 4,
+    { type: 'station', id: 'topology_board', model: 'loom', label: 'Jade\'s pattern board', x: 3, z: 4,
       objective: 'Learn the four shapes on the pattern board',
       teach: [
         { t: 'BUS: one shared cable, every stall taps in. Cheap! But one break splits everybody, and they all share the line.',
@@ -95,15 +95,15 @@ GAME.registerLevel({
       objective: 'Tie the South Row stalls in a star',
       learn: { title: 'Star topology', text: 'In a star, every device has its own cable to a central switch. One cut cable silences only one stall. But if the centre fails, everyone goes quiet: a single point of failure (SPOF). Fix: a second switch.' } },
 
-    { type: 'beacons', id: 'ring_row', label: 'Taana\'s ring of lamps', shape: 'ring', ordered: true, required: false,
+    { type: 'beacons', id: 'ring_row', label: 'Tilda\'s ring of lamps', shape: 'ring', ordered: true, required: false,
       points: [[-20, -10], [-15, -15], [-20, -20], [-25, -15]],
-      prompt: 'Light Taana\'s lamps in order around the circle. Touch one out of turn and the ring resets.',
-      objective: 'Optional: close Taana\'s ring',
+      prompt: 'Light Tilda\'s lamps in order around the circle. Touch one out of turn and the ring resets.',
+      objective: 'Optional: close Tilda\'s ring',
       learn: { title: 'Ring topology', text: 'In a ring, each node passes data to its neighbour until it comes back round. Simple, but one broken node can break the loop, so real rings (like old Token Ring or metro fibre rings) often run two loops.' } },
 
-    { type: 'courier', id: 'pattern_card', model: 'scroll', label: 'Rangu\'s kite pattern', x: -10, z: 23,
-      objective: 'Swap Rangu\'s pattern with old Taana', item: 'Rangu\'s kite pattern', to: 'taana',
-      learn: { title: 'Client-server vs peer-to-peer', text: 'Client-server: many clients ask one central server (a website, Jaali\'s warehouse). Peer-to-peer: every node is client AND server and they swap directly (BitTorrent, Rangu and Taana). No centre to fail, but harder to control.' } },
+    { type: 'courier', id: 'pattern_card', model: 'scroll', label: 'Remy\'s kite pattern', x: -10, z: 23,
+      objective: 'Swap Remy\'s pattern with old Tilda', item: 'Remy\'s kite pattern', to: 'taana',
+      learn: { title: 'Client-server vs peer-to-peer', text: 'Client-server: many clients ask one central server (a website, Jade\'s warehouse). Peer-to-peer: every node is client AND server and they swap directly (BitTorrent, Remy and Tilda). No centre to fail, but harder to control.' } },
 
     { type: 'station', id: 'thread_seller', model: 'cart', label: 'Thread-seller\'s cart', x: -15, z: 10,
       objective: 'Sell the right thread for each job',
@@ -145,19 +145,19 @@ GAME.registerLevel({
         { t: 'In a MESH, messages have many roads. Cut one thread and traffic simply flows around it. That\'s REDUNDANCY.' },
         { t: 'The direct thread from Silk Hall to the Dye House has snapped. Find another road. Fewer paces is better.' }
       ],
-      challenge: { kind: 'path', q: 'Route a message from Jaali\'s stall to the Dye House over the cheapest working threads (numbers = paces).',
+      challenge: { kind: 'path', q: 'Route a message from Jade\'s stall to the Dye House over the cheapest working threads (numbers = paces).',
         nodes: [
-          { id: 'J', label: 'Jaali', x: 8, y: 50 }, { id: 'S', label: 'Silk Hall', x: 35, y: 18 },
+          { id: 'J', label: 'Jade', x: 8, y: 50 }, { id: 'S', label: 'Silk Hall', x: 35, y: 18 },
           { id: 'T', label: 'Tea Tent', x: 35, y: 82 }, { id: 'L', label: 'Lamp stall', x: 65, y: 18 },
           { id: 'B', label: 'Bell stall', x: 65, y: 82 }, { id: 'D', label: 'Dye House', x: 92, y: 50 } ],
         edges: [['J', 'S', 3], ['J', 'T', 2], ['S', 'T', 2], ['S', 'L', 2], ['T', 'B', 5], ['L', 'B', 2], ['L', 'D', 3], ['B', 'D', 2]],
         from: 'J', to: 'D',
         hint: 'Add up the paces along each road. The Tea Tent looks close, but what comes after it?',
-        why: 'Jaali → Silk → Lamp → Dye = 8 paces. With redundant links, one cut can\'t silence a mesh. Routers run this same search (meet OSPF later).' },
+        why: 'Jade → Silk → Lamp → Dye = 8 paces. With redundant links, one cut can\'t silence a mesh. Routers run this same search (meet OSPF later).' },
       learn: { title: 'Redundancy', text: 'Extra links mean extra paths. When one link fails, traffic re-routes around it. Mesh designs trade cost (more cables) for resilience. Removing single points of failure is a core goal of network design.' } },
 
     // ---------- clues ----------
-    { type: 'clue', id: 'bazaar_ledger', virtual: true, title: 'Jaali\'s ledger: North Row',
+    { type: 'clue', id: 'bazaar_ledger', virtual: true, title: 'Jade\'s ledger: North Row',
       text: 'North Row threads: Bell↔Spice, Spice↔Silk, Silk↔Lamp, Lamp↔Bell. No other threads. — J.' },
     { type: 'clue', id: 'south_row_note', model: 'scroll', label: 'Note pinned to the Tea Tent', x: 22, z: 23,
       title: 'Tea Tent notice', text: 'South Row: every stall has its own thread to the Tea Tent, and to nothing else. If the Tea Tent closes, so does the South Row.' },
@@ -172,7 +172,7 @@ GAME.registerLevel({
 
     // ---------- signs ----------
     { type: 'sign', id: 'sign_rows', model: 'banner', label: 'Bazaar map', x: 4, z: 21,
-      text: 'SOUTH ROW: the star stalls, east of here. EAST ROW: the long-rope stalls. NORTH ROW: Taana\'s ring. Warehouse: Madam Jaali (no haggling).' },
+      text: 'SOUTH ROW: the star stalls, east of here. EAST ROW: the long-rope stalls. NORTH ROW: Tilda\'s ring. Warehouse: Madam Jade (no haggling).' },
 
     // ---------- walls ----------
     { type: 'wall', from: [-30, -24], to: [-4, -24], h: 2 },
@@ -205,17 +205,17 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -26.5, title: 'The Guild Vault',
     intro: [
-      { s: 'Jaali', t: 'My vault. Four locks. I designed them myself, so naturally they are brilliant.' },
-      { s: 'Ānvi', t: 'Each row of the bazaar left a note somewhere. Did you Echo the East Row, {name}?' }
+      { s: 'Jade', t: 'My vault. Four locks. I designed them myself, so naturally they are brilliant.' },
+      { s: 'Mira', t: 'Each row of the bazaar left a note somewhere. Did you Echo the East Row, {name}?' }
     ],
     locks: [
       { name: 'The Row Lock', clues: ['bazaar_ledger', 'south_row_note', 'old_rope'],
-        challenge: { kind: 'match', q: 'Jaali\'s first lock wants each row\'s topology. Read your notes and match them.',
+        challenge: { kind: 'match', q: 'Jade\'s first lock wants each row\'s topology. Read your notes and match them.',
           pairs: [['North Row', 'Ring'], ['South Row', 'Star'], ['East Row', 'Bus']],
           hint: 'North: each stall tied to two neighbours in a loop. South: all to one centre. East: one long rope.',
           why: 'A loop of neighbours is a ring, everyone-to-one-centre is a star, one shared rope is a bus. You can read topology from a wiring list.' } },
       { name: 'The Weak Knot', clues: ['south_row_note'],
-        challenge: { kind: 'choice', q: 'Jaali tugs a thread: "If ONE thing fails in the South Row, every stall there goes silent. Which thing?"',
+        challenge: { kind: 'choice', q: 'Jade tugs a thread: "If ONE thing fails in the South Row, every stall there goes silent. Which thing?"',
           options: ['Any one stall', 'The Tea Tent at the centre', 'The longest thread', 'Nothing: stars never fail'], answer: 1,
           why: 'In a star, the centre (in real life, the switch) is a single point of failure. Real networks add a second switch or uplink.' } },
       { name: 'The Forge Line', clues: ['distance_tag'],
@@ -228,8 +228,8 @@ GAME.registerLevel({
       { name: 'The Swap Lock',
         challenge: { kind: 'sort', q: 'Last lock. Is each one client-server, or peer-to-peer?',
           buckets: ['Client-server', 'Peer-to-peer'],
-          items: [['Streaming a film from a video website', 0], ['Rangu and Taana swapping patterns', 1],
-                  ['BitTorrent file sharing', 1], ['Buying cloth from Jaali\'s warehouse', 0],
+          items: [['Streaming a film from a video website', 0], ['Remy and Tilda swapping patterns', 1],
+                  ['BitTorrent file sharing', 1], ['Buying cloth from Jade\'s warehouse', 0],
                   ['Logging in to your bank\'s website', 0], ['Two phones sharing a photo directly', 1]],
           why: 'One central server answering many clients = client-server. Equals swapping directly = peer-to-peer.' } }
     ]

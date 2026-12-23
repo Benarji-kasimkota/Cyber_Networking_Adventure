@@ -9,32 +9,32 @@ GAME.registerLevel({
   start: [0, 26],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'Welcome to the Middle Net, {name}. Louder, busier. This is the Masked Market, open only at night.' },
-    { s: 'Ānvi', t: 'Inside these walls every stall has a private name. Out past the north gate, they all wear ONE mask.' },
-    { s: 'Ānvi', t: 'Kesar, the harbourmaster from the river, keeps that gate by night. His ledger is the whole trick.' },
-    { s: 'Ānvi', t: 'Vritra loves crowds: easy to hide in. Keep your Echo (Q) ready. Things hide under masks here.' },
-    { s: 'Ānvi', t: 'Learn the market, and Kesar\'s strongbox in the north will open the road onward.' }
+    { s: 'Mira', t: 'Welcome to the Middle Net, {name}. Louder, busier. This is the Masked Market, open only at night.' },
+    { s: 'Mira', t: 'Inside these walls every stall has a private name. Out past the north gate, they all wear ONE mask.' },
+    { s: 'Mira', t: 'Kenzo, the harbourmaster from the river, keeps that gate by night. His ledger is the whole trick.' },
+    { s: 'Mira', t: 'Hush loves crowds: easy to hide in. Keep your Echo (Q) ready. Things hide under masks here.' },
+    { s: 'Mira', t: 'Learn the market, and Kenzo\'s strongbox in the north will open the road onward.' }
   ],
   outro: [
-    { s: 'Kesar', t: 'Ha! You read my ledger better than I do. Keep the mask, it suits you.' },
-    { if: 'l11_rdp_open', then: [{ s: 'Kesar', t: 'And Noor\'s 3389 door? Bots knocked on it twice already. Close it when you can.' }] },
-    { s: 'Ānvi', t: 'Private inside, public outside, NAT in between. And IPv6 waiting on the new road, with room for everyone.' },
-    { s: 'Ānvi', t: 'Next the air itself sings. Mind whose songs you join, {name}.' }
+    { s: 'Kenzo', t: 'Ha! You read my ledger better than I do. Keep the mask, it suits you.' },
+    { if: 'l11_rdp_open', then: [{ s: 'Kenzo', t: 'And Noor\'s 3389 door? Bots knocked on it twice already. Close it when you can.' }] },
+    { s: 'Mira', t: 'Private inside, public outside, NAT in between. And IPv6 waiting on the new road, with room for everyone.' },
+    { s: 'Mira', t: 'Next the air itself sings. Mind whose songs you join, {name}.' }
   ],
   entities: [
     // ---------- inside the market (south) ----------
     { type: 'sign', id: 'market_sign', model: 'banner', label: 'Market notice', x: 5, z: 23,
-      text: 'THE MASKED MARKET. Inside: private names, reused in every market. North gate: one public mask for all. Kesar keeps the ledger. No haggling with the mask.' },
+      text: 'THE MASKED MARKET. Inside: private names, reused in every market. North gate: one public mask for all. Kenzo keeps the ledger. No haggling with the mask.' },
 
-    { type: 'npc', id: 'tara', model: 'child', label: 'Tara, lamp-runner', x: -12, z: 13,
+    { type: 'npc', id: 'tara', model: 'child', label: 'Tia, lamp-runner', x: -12, z: 13,
       talk: [
-        { s: 'Tara', t: 'Psst! I posted a letter to 127.0.0.1 and it came straight back to ME. Is the Net broken?' },
-        { s: 'Ānvi', t: 'Not broken, little one. 127.0.0.1 means "myself". A letter to it never leaves your own house.' },
-        { s: 'Ānvi', t: 'Real computers use it to test their own services: the loopback address. In IPv6 it is just ::1.' },
-        { s: 'Tara', t: 'A boomerang address! I\'m writing that on my lamp. Here, take my note.' },
+        { s: 'Tia', t: 'Psst! I posted a letter to 127.0.0.1 and it came straight back to ME. Is the Net broken?' },
+        { s: 'Mira', t: 'Not broken, little one. 127.0.0.1 means "myself". A letter to it never leaves your own house.' },
+        { s: 'Mira', t: 'Real computers use it to test their own services: the loopback address. In IPv6 it is just ::1.' },
+        { s: 'Tia', t: 'A boomerang address! I\'m writing that on my lamp. Here, take my note.' },
         { give: 'clue_tara' }
       ],
-      again: [{ s: 'Tara', t: 'I sent a hundred letters to myself today. I\'m very popular.' }] },
+      again: [{ s: 'Tia', t: 'I sent a hundred letters to myself today. I\'m very popular.' }] },
 
     { type: 'station', id: 'stall_tags', model: 'terminal', label: 'Tag-Sorter\'s Desk', x: 13, z: 15,
       objective: 'Sort the stall tags: private or public',
@@ -62,42 +62,42 @@ GAME.registerLevel({
     { type: 'npc', id: 'noor', model: 'scribe', label: 'Noor, cloth-weaver', x: -16, z: -1,
       talk: [
         { s: 'Noor', t: 'I am Noor. My stall is 192.168.1.66, and my ledger-box runs my whole cloth trade.' },
-        { s: 'Noor', t: 'At home I\'d love to finish the accounts at night. Kesar says I need a port forward: outside 3389 to my box.' },
-        { s: 'Ānvi', t: '3389 is RDP, remote desktop. Bots sweep the whole Internet for open 3389 every hour of every day.' },
+        { s: 'Noor', t: 'At home I\'d love to finish the accounts at night. Kenzo says I need a port forward: outside 3389 to my box.' },
+        { s: 'Mira', t: '3389 is RDP, remote desktop. Bots sweep the whole Internet for open 3389 every hour of every day.' },
         { choice: { prompt: 'Noor asks you to forward port 3389 straight to her ledger-box. What do you do?', options: [
           { text: 'Forward it. She needs her accounts.', harmony: 1, vigilance: -1, seeds: 1, set: { l11_rdp_open: true },
-            reply: [{ s: 'Noor', t: 'Bless you! A seed for your trouble.' }, { s: 'Ānvi', t: 'Watch that door, {name}. Open doors get visitors.' }] },
+            reply: [{ s: 'Noor', t: 'Bless you! A seed for your trouble.' }, { s: 'Mira', t: 'Watch that door, {name}. Open doors get visitors.' }] },
           { text: 'Refuse. An open RDP door invites every bot.', vigilance: 1, harmony: -1, set: { l11_rdp_closed: true },
-            reply: [{ s: 'Noor', t: 'Hmph. Accounts by lamplight, then.' }, { s: 'Ānvi', t: 'Hard, but right. Later you\'ll learn tunnels (VPNs) for exactly this.' }] },
+            reply: [{ s: 'Noor', t: 'Hmph. Accounts by lamplight, then.' }, { s: 'Mira', t: 'Hard, but right. Later you\'ll learn tunnels (VPNs) for exactly this.' }] },
           { text: 'Allow only her home\'s public IP (costs a seed)', harmony: 1, vigilance: 1, seeds: -1, set: { l11_rdp_limited: true },
-            reply: [{ s: 'Noor', t: 'A door that only opens for my own face? Clever.' }, { s: 'Ānvi', t: 'Better. Still a door, though. Keep it locked with a strong password.' }] }
+            reply: [{ s: 'Noor', t: 'A door that only opens for my own face? Clever.' }, { s: 'Mira', t: 'Better. Still a door, though. Keep it locked with a strong password.' }] }
         ] } }
       ],
       again: [
         { if: 'l11_rdp_open', then: [{ s: 'Noor', t: 'Strange... my ledger-box shows logins from places I\'ve never been.' }],
-          else: [{ s: 'Noor', t: 'Did a reply come for me? Kesar\'s ledger knows my port.' }] }
+          else: [{ s: 'Noor', t: 'Did a reply come for me? Kenzo\'s ledger knows my port.' }] }
       ] },
 
-    { type: 'npc', id: 'kesar', model: 'merchant', label: 'Kesar, mask-maker', x: 6, z: -4,
+    { type: 'npc', id: 'kesar', model: 'merchant', label: 'Kenzo, mask-maker', x: 6, z: -4,
       talk: [
-        { s: 'Kesar', t: 'Kesar, from the river crossing! New hat, same trade: by night I keep this gate. Masks! One face fits all!' },
-        { s: 'Kesar', t: 'Inside, every stall has its own name. Outside, they all wear mine: 203.0.113.7. I swap names and write a ledger row.' },
-        { s: 'Kesar', t: 'Inside name and port on the left. The public port I gave it on the right. Many stalls, ONE public face.' },
-        { s: 'Kesar', t: 'Replies come back to my mask and a port. I check the ledger and hand them to the right stall.' },
-        { s: 'Ānvi', t: 'That\'s NAT, Network Address Translation. Using ports to share one IP is PAT. Your home router does it right now.' },
-        { s: 'Kesar', t: 'Strangers knocking first? No ledger row, no entry. Unless I write a permanent row: a port forward.' }
+        { s: 'Kenzo', t: 'Kenzo, from the river crossing! New hat, same trade: by night I keep this gate. Masks! One face fits all!' },
+        { s: 'Kenzo', t: 'Inside, every stall has its own name. Outside, they all wear mine: 203.0.113.7. I swap names and write a ledger row.' },
+        { s: 'Kenzo', t: 'Inside name and port on the left. The public port I gave it on the right. Many stalls, ONE public face.' },
+        { s: 'Kenzo', t: 'Replies come back to my mask and a port. I check the ledger and hand them to the right stall.' },
+        { s: 'Mira', t: 'That\'s NAT, Network Address Translation. Using ports to share one IP is PAT. Your home router does it right now.' },
+        { s: 'Kenzo', t: 'Strangers knocking first? No ledger row, no entry. Unless I write a permanent row: a port forward.' }
       ],
-      again: [{ s: 'Kesar', t: 'No row in the ledger, no way in. That\'s my whole religion.' }] },
+      again: [{ s: 'Kenzo', t: 'No row in the ledger, no way in. That\'s my whole religion.' }] },
 
-    { type: 'station', id: 'pat_ledger', model: 'chest', label: 'Kesar\'s Ledger', x: -6, z: -4,
+    { type: 'station', id: 'pat_ledger', model: 'chest', label: 'Kenzo\'s Ledger', x: -6, z: -4,
       objective: 'Read the ledger: route a reply home',
       teach: [
-        { t: 'Kesar wears one public mask, 203.0.113.7. Every outgoing letter gets a ledger row: inside IP:port ⇄ public port.',
-          d: { type: 'net', nodes: [{ id: 'a', label: 'Stall .23', x: 12, y: 25, kind: 'pc' }, { id: 'b', label: 'Stall .42', x: 12, y: 75, kind: 'pc' }, { id: 'r', label: 'Kesar (NAT)', x: 52, y: 50, kind: 'router' }, { id: 'c', label: 'The Net', x: 88, y: 50, kind: 'cloud' }], links: [['a', 'r', '192.168.1.23'], ['b', 'r', '192.168.1.42'], ['r', 'c', '203.0.113.7']], pulse: ['a', 'r', 'c'] } },
+        { t: 'Kenzo wears one public mask, 203.0.113.7. Every outgoing letter gets a ledger row: inside IP:port ⇄ public port.',
+          d: { type: 'net', nodes: [{ id: 'a', label: 'Stall .23', x: 12, y: 25, kind: 'pc' }, { id: 'b', label: 'Stall .42', x: 12, y: 75, kind: 'pc' }, { id: 'r', label: 'Kenzo (NAT)', x: 52, y: 50, kind: 'router' }, { id: 'c', label: 'The Net', x: 88, y: 50, kind: 'cloud' }], links: [['a', 'r', '192.168.1.23'], ['b', 'r', '192.168.1.42'], ['r', 'c', '203.0.113.7']], pulse: ['a', 'r', 'c'] } },
         { t: 'This is PAT (NAT overload): many inside hosts share one public IP, told apart by port number.',
           d: { type: 'table', rows: [['Inside IP:port', 'Outside IP:port'], ['192.168.1.23:50001', '203.0.113.7:40001'], ['192.168.1.42:50777', '203.0.113.7:40002'], ['192.168.1.42:50778', '203.0.113.7:40003']] } }
       ],
-      challenge: { kind: 'fields', q: 'A reply arrives for 203.0.113.7:40002. Use the ledger: how does Kesar rewrite the destination?',
+      challenge: { kind: 'fields', q: 'A reply arrives for 203.0.113.7:40002. Use the ledger: how does Kenzo rewrite the destination?',
         d: { type: 'table', rows: [['Inside IP:port', 'Outside IP:port'], ['192.168.1.23:50001', '203.0.113.7:40001'], ['192.168.1.42:50777', '203.0.113.7:40002'], ['192.168.1.42:50778', '203.0.113.7:40003']] },
         fields: [
           { label: 'New destination IP', options: ['203.0.113.7', '192.168.1.23', '192.168.1.42'], answer: 2 },
@@ -117,22 +117,22 @@ GAME.registerLevel({
       learn: { title: 'Replies come home', text: 'Outside, a reply is addressed to the public mask and a port. The NAT router looks that port up, rewrites it to the private IP:port (here Noor\'s 192.168.1.66) and forwards it. No ledger row? Dropped.' } },
 
     { type: 'clue', id: 'clue_ledger', model: 'scroll', label: 'Torn page', x: -14, z: -12, hidden: 'echo',
-      title: 'Torn ledger page', text: 'Kesar\'s PAT ledger, row 17: inside 192.168.1.66:51515 ⇄ outside 203.0.113.7:40017 (TCP). Ink still wet.' },
+      title: 'Torn ledger page', text: 'Kenzo\'s PAT ledger, row 17: inside 192.168.1.66:51515 ⇄ outside 203.0.113.7:40017 (TCP). Ink still wet.' },
 
     { type: 'beacons', id: 'port_forward', label: 'Port-forward lamps', points: [[22, -21], [10, -13], [17, 7]], ordered: true, shape: 'chain',
-      prompt: 'A pilgrim outside wants Tara\'s game stall. Light the path: caller outside → mask port 8080 → stall 192.168.1.50:80.',
+      prompt: 'A pilgrim outside wants Tia\'s game stall. Light the path: caller outside → mask port 8080 → stall 192.168.1.50:80.',
       objective: 'Forward a port to the game stall',
       learn: { title: 'Port forwarding', text: 'Visitors who knock first have no ledger row, so NAT drops them. A port forward is a fixed rule: public port 8080 → 192.168.1.50:80. Each forward is a door to the whole Internet: open few, and watch them.' } },
 
-    { type: 'npc', id: 'dhruv', model: 'elder', label: 'Anant, the address-elder', x: 14, z: -19,
+    { type: 'npc', id: 'dhruv', model: 'elder', label: 'Arlo, the address-elder', x: 14, z: -19,
       talk: [
-        { s: 'Anant', t: 'When I was young, IPv4 gave us 2^32 names: 4,294,967,296. "Plenty!" we said.' },
-        { s: 'Anant', t: 'Then every pot, lamp and phone wanted one. The central free pool ran dry in 2011.' },
-        { s: 'Anant', t: 'NAT was our patch: one public mask for a whole market. It worked. Mostly.' },
-        { s: 'Anant', t: 'The young ones built IPv6 instead: 128 bits. 2^128 names, about 3.4 × 10^38. Grains of sand weep.' },
-        { s: 'Anant', t: 'They write it in hex, eight groups. Long! So there are rules for shortening. See my lantern.' }
+        { s: 'Arlo', t: 'When I was young, IPv4 gave us 2^32 names: 4,294,967,296. "Plenty!" we said.' },
+        { s: 'Arlo', t: 'Then every pot, lamp and phone wanted one. The central free pool ran dry in 2011.' },
+        { s: 'Arlo', t: 'NAT was our patch: one public mask for a whole market. It worked. Mostly.' },
+        { s: 'Arlo', t: 'The young ones built IPv6 instead: 128 bits. 2^128 names, about 3.4 × 10^38. Grains of sand weep.' },
+        { s: 'Arlo', t: 'They write it in hex, eight groups. Long! So there are rules for shortening. See my lantern.' }
       ],
-      again: [{ s: 'Anant', t: 'Leading zeros go. One run of zero groups becomes ::. Only once! Twice and nobody knows how many.' }] },
+      again: [{ s: 'Arlo', t: 'Leading zeros go. One run of zero groups becomes ::. Only once! Twice and nobody knows how many.' }] },
 
     { type: 'station', id: 'v6_lantern', model: 'lamp', scale: 2, label: 'The IPv6 Lantern', x: -15, z: -20,
       objective: 'Shorten an IPv6 address',
@@ -152,7 +152,7 @@ GAME.registerLevel({
     { type: 'clue', id: 'clue_v6', model: 'lamp', label: 'Scratched lantern', x: 25, z: -13, hidden: 'echo',
       title: 'Scratched lantern', text: 'Scratched on the brass: fe80:0000:0000:0000:0a1b:00ff:fe2c:0003' },
 
-    { type: 'clue', id: 'clue_tara', virtual: true, title: 'Tara\'s boomerang note', text: '127.0.0.1 = me (IPv4). ::1 = me (IPv6). Letters to these never leave home. - Tara' },
+    { type: 'clue', id: 'clue_tara', virtual: true, title: 'Tia\'s boomerang note', text: '127.0.0.1 = me (IPv4). ::1 = me (IPv6). Letters to these never leave home. - Tia' },
 
     // ---------- hazards ----------
     { type: 'hazard', id: 'pickpocket1', kind: 'spoof', path: [[-24, 9], [-5, 9], [-5, 3], [-24, 3]], speed: 2.5, radius: 0.8 },
@@ -196,10 +196,10 @@ GAME.registerLevel({
     { type: 'deco', model: 'pillar', x: 4, z: -23 }
   ],
   vault: {
-    x: 0, z: -26, title: 'Kesar\'s Strongbox of Masks',
+    x: 0, z: -26, title: 'Kenzo\'s Strongbox of Masks',
     intro: [
-      { s: 'Kesar', t: 'My strongbox! Four locks, four masks. Only someone who reads the market can open it.' },
-      { s: 'Ānvi', t: 'Check your Satchel (Tab). The torn page, the tag list, the lantern, Tara\'s note.' }
+      { s: 'Kenzo', t: 'My strongbox! Four locks, four masks. Only someone who reads the market can open it.' },
+      { s: 'Mira', t: 'Check your Satchel (Tab). The torn page, the tag list, the lantern, Tia\'s note.' }
     ],
     locks: [
       { name: 'The Ledger Lock', clues: ['clue_ledger'],

@@ -155,3 +155,36 @@ body.touch #hud-abil{bottom:auto;top:auto;bottom:160px}
 @keyframes bob{50%{transform:translateY(3px)}}@keyframes flash{0%{opacity:1}100%{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 @media (max-width:640px){#hud-level{width:58vw;font-size:12px;padding:8px 10px}#hud-level ul{font-size:12px}h1.game{font-size:2.4rem}.pin{padding:18px 16px}}
+
+/* ===== Dark mode: a night sky of glowing jewels ===== */
+body.dark{--paper:#1b1733;--ink:#f3ecff;--soft:#b9acd6;--line:#3b3363;--fill:#262046;--glow:#7cf5c4;background:#0b0a1c}
+body.dark .panel{background:linear-gradient(180deg,rgba(36,30,70,.97),rgba(22,18,46,.97));box-shadow:0 20px 70px rgba(0,0,0,.6),0 0 0 1px rgba(160,140,255,.18),0 0 40px -10px var(--accent)}
+body.dark .ov{background:rgba(5,4,18,.62)}
+body.dark #dlg{background:rgba(27,23,51,.97);box-shadow:0 14px 50px rgba(0,0,0,.6),0 0 30px -8px var(--accent)}
+body.dark #hud-level,body.dark #hud-stats>div{background:rgba(24,20,48,.86);box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(160,140,255,.14);backdrop-filter:blur(6px)}
+body.dark .toast{background:rgba(30,25,58,.96);color:var(--ink)}
+body.dark .toast.streak{background:linear-gradient(90deg,#3d2a55,#4a2440)}
+body.dark .toast.big{background:#3a2c1c}
+body.dark .toast.calm{background:#123a36}
+body.dark .opt,body.dark .btn,body.dark .lock,body.dark .clue,body.dark .chip,body.dark .lv,body.dark .tab{background:var(--fill);color:var(--ink)}
+body.dark .btn{color:#fff;border-color:var(--accent)}
+body.dark .btn.ghost{background:transparent;border-color:var(--line);color:var(--ink)}
+body.dark .btn.ghost:hover{border-color:var(--accent)}
+body.dark .btn.primary{box-shadow:0 5px 0 rgba(0,0,0,.35),0 0 22px -4px var(--accent)}
+body.dark .chip.sel,body.dark .tab.sel{background:var(--accent);color:#fff}
+body.dark .lock.open,body.dark .unlock{background:#103b37}
+body.dark .satchel,body.dark .cluetxt{background:#221c44}
+body.dark .name input,body.dark .find{background:#120f2a;color:var(--ink)}
+body.dark .sw{border-color:#1b1733}
+body.dark #prompt kbd,body.dark kbd{background:#120f2a;color:var(--ink);border-color:var(--soft)}
+body.dark #hud-level li.vault.ready{color:#ffc46b}
+body.dark #hud-level .carry{color:#6fd8ff}
+body.dark h1.game{background:linear-gradient(90deg,#ff7ab8,#ffcf7a,#7cf5c4,#a98bff);-webkit-background-clip:text;background-clip:text;filter:drop-shadow(0 0 18px rgba(169,139,255,.45))}
+body.dark .endt{background:linear-gradient(90deg,#ffcf7a,#ff7ab8,#a98bff);-webkit-background-clip:text;background-clip:text}
+body.dark .stars span{color:#3b3363}
+body.dark .ui-pf{fill:var(--paper)}body.dark .ui-ff{fill:var(--fill)}body.dark .ui-halo{stroke:var(--paper)}
+body.dark ::-webkit-scrollbar{width:10px}body.dark ::-webkit-scrollbar-thumb{background:#3b3363;border-radius:9px}
+.btn .btn-sub{display:block;font:600 13px var(--font-body);opacity:.85;margin-top:2px}
+.theme-pick .chip{min-width:7.2em}
+body.dark .ui-primary,body.dark .ui-sel,body.dark .ui-ch [aria-pressed="true"],body.dark .ui-bit.ui-on{color:#fff!important}
+body.dark .ui-diag .ui-tp,body.dark .ui-graph .ui-tp{fill:#fff}

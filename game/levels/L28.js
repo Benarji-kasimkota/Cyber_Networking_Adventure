@@ -9,28 +9,28 @@ GAME.registerLevel({
   start: [0, 27],
   unlock: null,
   intro: [
-    {s:'Ānvi', t:'Look down, {name}. Clouds. Above them, terraces, and every terrace is rented from the same landlady.'},
-    {s:'Ānvi', t:'This is the cloud: someone else’s computers, rented by the hour. Fast, huge, and easy to misconfigure.'},
-    {s:'Ānvi', t:'Vritra loves the cloud. He rarely breaks the walls. He just walks through doors that tenants left open.'},
-    {s:'Ānvi', t:'Three terraces, climbing north. Watch for worms in the gardens, and read the leases.'}
+    {s:'Mira', t:'Look down, {name}. Clouds. Above them, terraces, and every terrace is rented from the same landlady.'},
+    {s:'Mira', t:'This is the cloud: someone else’s computers, rented by the hour. Fast, huge, and easy to misconfigure.'},
+    {s:'Mira', t:'Hush loves the cloud. He rarely breaks the walls. He just walks through doors that tenants left open.'},
+    {s:'Mira', t:'Three terraces, climbing north. Watch for worms in the gardens, and read the leases.'}
   ],
   outro: [
-    {if:'l28_reported', then:[{s:'Megha', t:'CloudTrail shows one download of the ledger before the fix. The customers have been warned. Well done.'}],
-      else:[{s:'Kuber', t:'Nobody needs to know... right? Though CloudTrail says someone downloaded the ledger first. Hm.'}]},
-    {s:'Megha', t:'The bucket is private, the key lives in the vault, the role reads only what it needs. A model tenant.'},
-    {s:'Ānvi', t:'Remember: the cloud provider guards the building. You guard your doors, your keys and your data.'},
-    {s:'Ānvi', t:'Now hurry. Smoke is rising from the Great Archive. Vritra has lit a fire.'}
+    {if:'l28_reported', then:[{s:'Meg', t:'CloudTrail shows one download of the ledger before the fix. The customers have been warned. Well done.'}],
+      else:[{s:'Cory', t:'Nobody needs to know... right? Though CloudTrail says someone downloaded the ledger first. Hm.'}]},
+    {s:'Meg', t:'The bucket is private, the key lives in the vault, the role reads only what it needs. A model tenant.'},
+    {s:'Mira', t:'Remember: the cloud provider guards the building. You guard your doors, your keys and your data.'},
+    {s:'Mira', t:'Now hurry. Smoke is rising from the Great Archive. Hush has lit a fire.'}
   ],
   entities: [
     // ---------- Terrace 1: the Landlady ----------
-    { type:'npc', id:'megha', model:'merchant', label:'Megha, Landlady of the Sky', x:-6, z:22,
+    { type:'npc', id:'megha', model:'merchant', label:'Meg, Landlady of the Sky', x:-6, z:22,
       talk:[
-        {s:'Megha', t:'Welcome to the Cloud Terraces. I own the stone, the water and the walls. You rent a plot.'},
-        {s:'Megha', t:'I guard the building. You guard what you plant and who holds your keys. That is the shared responsibility model.'},
-        {s:'Megha', t:'Rent a bare plot and do the gardening yourself: IaaS. Rent a planted bed: PaaS. Rent the whole harvest: SaaS.'},
-        {s:'Megha', t:'And my watchtowers see everything. Read the stone by the steps before you go up.'}
+        {s:'Meg', t:'Welcome to the Cloud Terraces. I own the stone, the water and the walls. You rent a plot.'},
+        {s:'Meg', t:'I guard the building. You guard what you plant and who holds your keys. That is the shared responsibility model.'},
+        {s:'Meg', t:'Rent a bare plot and do the gardening yourself: IaaS. Rent a planted bed: PaaS. Rent the whole harvest: SaaS.'},
+        {s:'Meg', t:'And my watchtowers see everything. Read the stone by the steps before you go up.'}
       ],
-      again:[{s:'Megha', t:'Read the lease, tenant. Most cloud breaches are tenants’ misconfigurations, not my walls.'}] },
+      again:[{s:'Meg', t:'Read the lease, tenant. Most cloud breaches are tenants’ misconfigurations, not my walls.'}] },
 
     { type:'station', id:'shared', model:'altar', label:'The Lease Stone', x:8, z:22,
       objective:'Read the lease: who guards what?',
@@ -39,8 +39,8 @@ GAME.registerLevel({
           d:{type:'table', rows:[['Model','You rent','Example'],['IaaS','Virtual machines, networks','EC2, Azure VMs'],['PaaS','A platform for your code','App Service, App Engine'],['SaaS','A finished app','Microsoft 365, Salesforce']]}},
         {t:'Shared responsibility: the provider secures OF the cloud (buildings, hardware, hypervisor). You secure IN the cloud (data, identities, settings).'}
       ],
-      challenge:{ kind:'sort', q:'Kuber rents a bare plot: an IaaS virtual machine. Who is responsible for each?',
-        buckets:['Provider (Megha)','Customer (Kuber)'],
+      challenge:{ kind:'sort', q:'Cory rents a bare plot: an IaaS virtual machine. Who is responsible for each?',
+        buckets:['Provider (Meg)','Customer (Cory)'],
         items:[['Guards and locks on the data centre',0],['Physical servers and the hypervisor',0],['Cables between regions',0],
                ['Patching the VM’s operating system',1],['Security group rules',1],['Who has IAM access, with MFA',1],['Encrypting the customer ledger',1]],
         hint:'In IaaS the provider’s job stops at the hypervisor. Everything you build on top is yours.',
@@ -78,22 +78,22 @@ GAME.registerLevel({
     { type:'clue', id:'c28_trail', model:'scroll', label:'Torn log page', x:-28, z:-5, hidden:'echo',
       title:'CloudTrail record', text:'eventName: PutBucketPolicy · userIdentity: ankur-ci · sourceIPAddress: 203.0.113.77 · eventTime: 2026-12-20T02:14:09Z · bucket: kuber-seeds' },
 
-    { type:'npc', id:'kuber', model:'fisher', label:'Kuber, Seed-Gardener', x:20, z:7,
+    { type:'npc', id:'kuber', model:'fisher', label:'Cory, Seed-Gardener', x:20, z:7,
       talk:[
-        {s:'Kuber', t:'Ahoy! Kuber, grower of the finest sky-seeds. My seed-vault is public so customers can grab the catalogue. Easy!'},
-        {s:'Kuber', t:'Er. A stranger says the same vault also holds my customer ledger. And my access key is pasted in my garden script.'},
-        {s:'Kuber', t:'New vaults start locked these days. All four Block Public Access switches ON. I switched them off. For convenience.'},
-        {s:'Kuber', t:'Please don’t tell the Landlady. She fines tenants who leak. Help me fix it quietly?'},
-        {choice:{ prompt:'Kuber’s public bucket leaked customer data. What do you do?', options:[
-          {text:'Help Kuber fix it quietly: lock the bucket, rotate the key', harmony:1, vigilance:-1, set:{l28_quiet_fix:true},
-            reply:[{s:'Kuber', t:'A true friend! Nobody needs to know. ...Unless someone already downloaded it, I suppose.'}]},
-          {text:'Report it to Megha’s security desk, then help Kuber fix it', vigilance:1, harmony:-1, set:{l28_reported:true},
-            reply:[{s:'Kuber', t:'Traitor! ...Fine. She says CloudTrail will show who downloaded what. That is useful, I admit.'}]} ]}},
-        {s:'Kuber', t:'Carry my key from the crate to Guhā the Keykeeper, up top. Keys belong in a vault, not in scripts.'}
+        {s:'Cory', t:'Ahoy! Cory, grower of the finest sky-seeds. My seed-vault is public so customers can grab the catalogue. Easy!'},
+        {s:'Cory', t:'Er. A stranger says the same vault also holds my customer ledger. And my access key is pasted in my garden script.'},
+        {s:'Cory', t:'New vaults start locked these days. All four Block Public Access switches ON. I switched them off. For convenience.'},
+        {s:'Cory', t:'Please don’t tell the Landlady. She fines tenants who leak. Help me fix it quietly?'},
+        {choice:{ prompt:'Cory’s public bucket leaked customer data. What do you do?', options:[
+          {text:'Help Cory fix it quietly: lock the bucket, rotate the key', harmony:1, vigilance:-1, set:{l28_quiet_fix:true},
+            reply:[{s:'Cory', t:'A true friend! Nobody needs to know. ...Unless someone already downloaded it, I suppose.'}]},
+          {text:'Report it to Meg’s security desk, then help Cory fix it', vigilance:1, harmony:-1, set:{l28_reported:true},
+            reply:[{s:'Cory', t:'Traitor! ...Fine. She says CloudTrail will show who downloaded what. That is useful, I admit.'}]} ]}},
+        {s:'Cory', t:'Carry my key from the crate to Hugo the Keykeeper, up top. Keys belong in a vault, not in scripts.'}
       ],
-      again:[{s:'Kuber', t:'Block Public Access: four switches, all ON. Presigned links for the catalogue. I see that now.'}] },
-    { type:'courier', id:'secret', model:'chest', label:'Kuber’s script crate', x:25, z:1,
-      objective:'Move Kuber’s key into the Secrets Vault', item:'An access key, hard-coded in a script', to:'guha',
+      again:[{s:'Cory', t:'Block Public Access: four switches, all ON. Presigned links for the catalogue. I see that now.'}] },
+    { type:'courier', id:'secret', model:'chest', label:'Cory’s script crate', x:25, z:1,
+      objective:'Move Cory’s key into the Secrets Vault', item:'An access key, hard-coded in a script', to:'guha',
       learn:{title:'Secrets managers', text:'Keep passwords, API keys and certificates in a secrets manager (AWS Secrets Manager, Azure Key Vault, HashiCorp Vault). Apps fetch them at run time, every read is logged, keys rotate. Never commit secrets to code or Git.'} },
     { type:'clue', id:'c28_sg', model:'scroll', label:'Seed-shop gate notice', x:27, z:10,
       title:'Security group sg-seedshop', text:'Linux web server, inbound: 443/tcp from 0.0.0.0/0 · 22/tcp from 0.0.0.0/0 · 3389/tcp from 0.0.0.0/0 · 5432/tcp from 0.0.0.0/0 · 22/tcp from 10.0.9.0/24 (admins)' },
@@ -105,25 +105,25 @@ GAME.registerLevel({
           d:{type:'table', rows:[['{'],['  "Effect": "Allow",'],['  "Action": "s3:ListBucket",'],['  "Resource": "arn:aws:s3:::kuber-seeds"'],['}']]}},
         {t:'Roles are hats, not people: apps and services assume a role and get temporary credentials. Least privilege: only the actions and resources needed.'}
       ],
-      challenge:{ kind:'fields', q:'Kuber’s catalogue app only needs to READ the files inside the kuber-seeds bucket. Build its least-privilege policy.',
+      challenge:{ kind:'fields', q:'Cory’s catalogue app only needs to READ the files inside the kuber-seeds bucket. Build its least-privilege policy.',
         fields:[
           {label:'Effect', options:['Deny','Allow'], answer:1},
           {label:'Action', options:['s3:*','*','s3:GetObject','s3:DeleteObject'], answer:2},
           {label:'Resource', options:['*','arn:aws:s3:::kuber-seeds/*','arn:aws:s3:::*'], answer:1} ],
         hint:'Reading one object is “Get”. Objects inside a bucket are the bucket ARN followed by /*.',
-        why:'Read objects = s3:GetObject; objects in one bucket = arn:aws:s3:::kuber-seeds/*. Wildcards (* or s3:*) would hand Vritra every vault.' },
+        why:'Read objects = s3:GetObject; objects in one bucket = arn:aws:s3:::kuber-seeds/*. Wildcards (* or s3:*) would hand Hush every vault.' },
       learn:{title:'IAM least privilege', text:'Policies say Effect + Action + Resource (+ optional Condition). Anything not allowed is denied; an explicit Deny beats any Allow. Prefer roles with short-lived credentials over long-lived keys, scoped to exactly what each workload needs.'} },
 
     // ---------- Terrace 3: blueprints and the Keykeeper ----------
-    { type:'npc', id:'ankur', model:'child', label:'Ankur, Terrace-Builder', x:-18, z:-15,
+    { type:'npc', id:'ankur', model:'child', label:'Andy, Terrace-Builder', x:-18, z:-15,
       talk:[
-        {s:'Ankur', t:'I build terraces from blueprints! Terraform files. Same blueprint, same terrace, every time.'},
-        {s:'Ankur', t:'Last week I copied a blueprint from the market. It made the whole seed-vault public. Oops.'},
-        {s:'Ankur', t:'And my builder role, ankur-ci... I gave it every permission, so the builds would stop failing. Here, look.'},
+        {s:'Andy', t:'I build terraces from blueprints! Terraform files. Same blueprint, same terrace, every time.'},
+        {s:'Andy', t:'Last week I copied a blueprint from the market. It made the whole seed-vault public. Oops.'},
+        {s:'Andy', t:'And my builder role, ankur-ci... I gave it every permission, so the builds would stop failing. Here, look.'},
         {give:'c28_ci'},
-        {s:'Ankur', t:'Now a scanner reads every blueprint before I build: Checkov, tfsec, Trivy. It caught three mistakes yesterday!'}
+        {s:'Andy', t:'Now a scanner reads every blueprint before I build: Checkov, tfsec, Trivy. It caught three mistakes yesterday!'}
       ],
-      again:[{s:'Ankur', t:'Shift left! That means catching the mistake in the blueprint, not in the sky.'}] },
+      again:[{s:'Andy', t:'Shift left! That means catching the mistake in the blueprint, not in the sky.'}] },
     { type:'clue', id:'c28_ci', virtual:true, title:'Policy of role ankur-ci',
       text:'"Effect": "Allow", "Action": "*", "Resource": "*". Its only real job: upload build files into the kuber-seeds bucket.' },
 
@@ -134,20 +134,20 @@ GAME.registerLevel({
           d:{type:'table', rows:[['ankur.tf (excerpt)'],['resource "aws_s3_bucket_acl" "seeds" {'],['  bucket = "kuber-seeds"'],['  acl    = "public-read"'],['}']]}},
         {t:'Containers pack an app with its libraries; Kubernetes runs them as pods on nodes in a cluster. Scan images, never run them privileged.'}
       ],
-      challenge:{ kind:'input', q:'Ankur’s blueprint (shown) makes the bucket readable by anyone on the internet. Type the exact value that does it.',
+      challenge:{ kind:'input', q:'Andy’s blueprint (shown) makes the bucket readable by anyone on the internet. Type the exact value that does it.',
         answers:['public-read'], placeholder:'the value after acl =',
         hint:'Look at the line that starts with acl.',
         why:'acl = "public-read" lets everyone read. Make it private (or drop ACLs and keep Block Public Access on). A scanner flags this before deploy.' },
       learn:{title:'IaC scanning & CSPM', text:'Scan Terraform and CloudFormation in the pipeline (Checkov, tfsec, Trivy, KICS) to catch misconfigurations before deploy. CSPM tools (Wiz, Prisma Cloud, Defender for Cloud) keep checking what is already running.'} },
 
-    { type:'npc', id:'guha', model:'monk', label:'Guhā the Keykeeper', x:18, z:-18,
+    { type:'npc', id:'guha', model:'monk', label:'Hugo the Keykeeper', x:18, z:-18,
       talk:[
-        {s:'Guhā', t:'Shh. Secrets sleep here. Passwords, API keys, certificates: never in code, never on a public shelf.'},
-        {s:'Guhā', t:'Apps ask me at run time. AWS Secrets Manager, Azure Key Vault, HashiCorp Vault: same idea, different robes.'},
-        {s:'Guhā', t:'I rotate them on a schedule, and I write down who asked. A leaked key that has already rotated is a dead word.'},
-        {s:'Guhā', t:'Better still, a role. Roles hand out short-lived keys that expire by themselves. Nothing to leak for long.'}
+        {s:'Hugo', t:'Shh. Secrets sleep here. Passwords, API keys, certificates: never in code, never on a public shelf.'},
+        {s:'Hugo', t:'Apps ask me at run time. AWS Secrets Manager, Azure Key Vault, HashiCorp Vault: same idea, different robes.'},
+        {s:'Hugo', t:'I rotate them on a schedule, and I write down who asked. A leaked key that has already rotated is a dead word.'},
+        {s:'Hugo', t:'Better still, a role. Roles hand out short-lived keys that expire by themselves. Nothing to leak for long.'}
       ],
-      again:[{s:'Guhā', t:'Shh. Rotate, audit, never hard-code.'}] },
+      again:[{s:'Hugo', t:'Shh. Rotate, audit, never hard-code.'}] },
     { type:'clue', id:'c28_pod', model:'scroll', label:'Sealed manifest', x:28, z:-26, hidden:'sight',
       title:'Pod manifest: seed-sorter', text:'image: seeds:latest · securityContext: privileged: true · runAsUser: 0 · resources: none set' },
 
@@ -179,7 +179,7 @@ GAME.registerLevel({
     { type:'deco', model:'lamp', x:-10, z:28 }, { type:'deco', model:'lamp', x:10, z:28 }
   ],
   vault: { x:0, z:-27, title:'The Landlady’s Ledger',
-    intro:[{s:'Megha', t:'Five seals on my ledger. Prove you could run a terrace without leaving a single door open.'}],
+    intro:[{s:'Meg', t:'Five seals on my ledger. Prove you could run a terrace without leaving a single door open.'}],
     locks:[
       { name:'Seal of the Trail', clues:['c28_trail'],
         challenge:{ kind:'fields', q:'Read the CloudTrail record in your satchel. Who changed the bucket policy, from where, with which API call?',

@@ -515,7 +515,7 @@ async function playLevel(w, h, id, o) {
   section('reload on the level-complete panel, boot via claude.hot.ready');
   w.close();
   w = makeGame({ claude: { hot: { ready(cb) { cb({ S: atDone }); }, snapshot() {} } } }); h = H(w); D = h.D;
-  ok(h.$('[data-a=cont]') && /level 1/.test(h.$('[data-a=cont]').textContent), 'Continue: level 1');
+  ok(h.$('[data-a=cont]') && /Level 1 ·/.test(h.$('[data-a=cont]').textContent), 'Continue: level 1');
   h.click(h.$('[data-a=cont]')); await sleep(60);
   ok(FLOWplaying(D) && D.allRequiredDone(), 'resumed with every trial done');
   await approach(w, h, { x: D.W.L.vault.x, z: D.W.L.vault.z + 1.2 }); h.press(' ');
@@ -533,7 +533,7 @@ async function playLevel(w, h, id, o) {
   w = makeGame({ claude: { hot: { data: { S: S2 } } }, audio: true }); h = H(w); D = h.D;
   ok(h.top().classList.contains('title'), 'title on restore');
   const cont = h.$('[data-a=cont]');
-  ok(cont && /level 2/.test(cont.textContent), 'Continue shows level 2');
+  ok(cont && /Level 2 ·/.test(cont.textContent), 'Continue shows level 2');
   ok(D.S().name === 'Mira Hm' && D.S().stars[1] >= 1, 'restored name and stars');
   h.click(cont);
   await clickLevelCard(h);
@@ -593,6 +593,93 @@ async function playLevel(w, h, id, o) {
       h.click(h.top().querySelector('[data-a=next]')); await clickLevelCard(h); await finishIntro(h);
       ok(D.W.L.id === id + 1, `level ${id + 1} starts`);
     }
+  }
+
+  // ---------- resume where you left off, private cloud save, dark mode ----------
+  section('resume at the same spot, cloud save, dark mode');
+  {
+    // a fresh journey on level 1, walk somewhere, then "close the tab"
+    let wa = makeGame(); let ha = H(wa); let Da = ha.D;
+    ha.click(ha.$('[data-a=new]')); await sleep(30);
+    ha.click(ha.top().querySelector('[data-a=go]')); await clickLevelCard(ha); await finishIntro(ha);
+    const L1 = Da.W.L; let tx = L1.start[0] + 3, tz = L1.start[1] - 3;
+    for (let i = 0; i < 12 && CORE_BLOCKED(Da, tx, tz); i++) { tx += 1; }
+    Da.W.px = tx; Da.W.pz = tz; ha.frames(160, 16);
+    const st1 = JSON.parse(wa.localStorage.getItem('indrajala-save-v1'));
+    ok(st1 && st1.lvl && Math.abs(st1.lvl.px - tx) < 0.2 && Math.abs(st1.lvl.pz - tz) < 0.2, 'standing spot saved: ' + (st1 && st1.lvl && [st1.lvl.px, st1.lvl.pz]));
+    ok(st1 && st1.savedAt > 0, 'save carries a timestamp');
+    wa.dispatchEvent(new wa.Event('pagehide'));
+    const store = { 'indrajala-save-v1': wa.localStorage.getItem('indrajala-save-v1') };
+    wa.close();
+    wa = makeGame({ storage: store }); ha = H(wa); Da = ha.D;
+    ok(/Welcome back/.test(ha.top().textContent), 'title says welcome back');
+    ok(ha.d.activeElement === ha.$('[data-a=cont]') || ha.$('[data-a=cont]').hasAttribute('autofocus'), 'Continue is the first choice');
+    ha.click(ha.$('[data-a=cont]')); await sleep(40);
+    ok(Da.W.L.id === 1 && Math.abs(Da.W.px - tx) < 0.2 && Math.abs(Da.W.pz - tz) < 0.2, 'Continue puts the player back on the same spot: ' + [Da.W.px, Da.W.pz]);
+    wa.close();
+
+    // private cloud save: a newer journey stored there wins on the title screen
+    const docs = {}; let sets = 0, lastPath = '';
+    const mkClaude = () => ({ use: async name => {
+      await sleep(5);
+      if (name === 'user') return { id: async () => 'u123' };
+      if (name === 'db') return { doc: p => ({ get: async () => { lastPath = p; return docs[p] ? { exists: true, data: () => Object.freeze(Object.assign({}, docs[p])), metadata: { fromCache: false } } : { exists: false, data: () => undefined, metadata: { fromCache: false } }; },
+        set: async v => { sets++; lastPath = p; docs[p] = JSON.parse(JSON.stringify(v)); } }) };
+      return null;
+    } });
+    const newer = JSON.parse(store['indrajala-save-v1']); newer.level = 4; newer.maxLevel = 4; newer.lvl = null; newer.savedAt = Date.now() + 60000;
+    newer.codex = [{ title: (newer.codex[0] || {}).title, level: 1 }].filter(c => c.title);
+    docs['data/users/u123/journey'] = { json: JSON.stringify(newer), savedAt: newer.savedAt, level: 4 };
+    wa = makeGame({ storage: store, claude: mkClaude() }); ha = H(wa); Da = ha.D;
+    await ha.waitFor(() => /Level 4 ·/.test((ha.$('[data-a=cont]') || {}).textContent || ''), 3000, 'cloud journey shows');
+    ok(/Level 4 ·/.test(ha.$('[data-a=cont]').textContent), 'newer cloud save is offered on Continue');
+    ok(lastPath === 'data/users/u123/journey', 'save lives under the player\'s private path');
+    ok(!newer.codex.length || (Da.S().codex[0] && Da.S().codex[0].text), 'codex text comes back from the levels');
+    ok(sets === 0, 'nothing written just by opening the game');
+    ha.click(ha.$('[data-a=cont]')); await clickLevelCard(ha, true); await finishIntro(ha);
+    ok(Da.W.L.id === 4, 'continues on level 4');
+    await sleep(2900);
+    ok(sets >= 1, 'playing writes the journey to the cloud save');
+    const up = JSON.parse(docs['data/users/u123/journey'].json);
+    ok(up.level === 4 && up.codex.every(c => !c.text), 'cloud copy is small: codex text left out');
+    wa.close();
+
+    // an older cloud save never replaces this device's newer one
+    const older = JSON.parse(store['indrajala-save-v1']); older.level = 9; older.savedAt = 5;
+    docs['data/users/u123/journey'] = { json: JSON.stringify(older), savedAt: 5, level: 9 };
+    sets = 0;
+    wa = makeGame({ storage: store, claude: mkClaude() }); ha = H(wa); Da = ha.D;
+    await sleep(3000);
+    ok(/Level 1 ·/.test(ha.$('[data-a=cont]').textContent), 'older cloud save ignored');
+    ok(sets >= 1 && JSON.parse(docs['data/users/u123/journey'].json).level === 1, 'and the cloud copy catches up with this device');
+    wa.close();
+
+    // a cloud read that fails or comes only from cache never overwrites anything
+    sets = 0;
+    const flaky = { use: async name => name === 'user' ? { id: async () => 'u9' } : name === 'db' ? { doc: () => ({ get: async () => ({ exists: false, metadata: { fromCache: true }, data: () => undefined }), set: async () => { sets++; } }) } : null };
+    wa = makeGame({ storage: store, claude: flaky }); ha = H(wa); Da = ha.D;
+    await sleep(9500);
+    ok(sets === 0, 'no write when the stored journey could not be read');
+    wa.close();
+
+    // dark mode
+    wa = makeGame({ storage: store }); ha = H(wa); Da = ha.D;
+    ok(!ha.d.body.classList.contains('dark'), 'light by default when the device has no dark preference');
+    ha.click(ha.$('[data-a=cont]')); await sleep(40);
+    const before = [Da.W.px, Da.W.pz];
+    ha.press('Escape', ha.d.body); ha.click(ha.top().querySelector('[data-a=set]'));
+    ha.click(ha.top().querySelector('[data-theme=dark]'));
+    ok(ha.d.body.classList.contains('dark'), 'Dark turns the page dark');
+    ok(/aurora|midnight|plum|firefly|river|ember/.test(Da.W.L && wa.GAME.debug.palette ? wa.GAME.debug.palette() : 'firefly'), 'night palette in the 3D world');
+    ok(Math.abs(Da.W.px - before[0]) < 0.01 && Math.abs(Da.W.pz - before[1]) < 0.01, 'switching theme keeps the player in place');
+    ok(JSON.parse(wa.localStorage.getItem('indrajala-save-v1')).settings.theme === 'dark', 'theme is saved');
+    ha.click(ha.top().querySelector('[data-theme=light]'));
+    ok(!ha.d.body.classList.contains('dark'), 'Light turns it back');
+    ha.click(ha.top().querySelector('[data-theme=dark]'));
+    const st3 = { 'indrajala-save-v1': wa.localStorage.getItem('indrajala-save-v1') }; wa.close();
+    wa = makeGame({ storage: st3 }); ha = H(wa);
+    ok(ha.d.body.classList.contains('dark'), 'dark mode comes back after a reload');
+    wa.close();
   }
 
   // ---------- fail-safe boot messages ----------

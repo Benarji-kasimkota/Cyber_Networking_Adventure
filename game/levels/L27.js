@@ -9,28 +9,28 @@ GAME.registerLevel({
   start: [0, 25],
   unlock: null,
   intro: [
-    {s:'Ānvi', t:'The Clockwork Courts, {name}. Brass judges, bronze bells, ten thousand gears. And one very tired watchman.'},
-    {s:'Ānvi', t:'Now that the herald is unmasked, Vritra has changed tactics: he drowns our watchtowers in alerts.'},
-    {s:'Ānvi', t:'A watchman can read fifty alerts a night with care. Not ten thousand. So we teach the clocks to help.'},
-    {s:'Ānvi', t:'In your world this is SOAR: Security Orchestration, Automation and Response. Mind the alert floods on the avenue.'}
+    {s:'Mira', t:'The Clockwork Courts, {name}. Brass judges, bronze bells, ten thousand gears. And one very tired watchman.'},
+    {s:'Mira', t:'Now that the herald is unmasked, Hush has changed tactics: he drowns our watchtowers in alerts.'},
+    {s:'Mira', t:'A watchman can read fifty alerts a night with care. Not ten thousand. So we teach the clocks to help.'},
+    {s:'Mira', t:'In your world this is SOAR: Security Orchestration, Automation and Response. Mind the alert floods on the avenue.'}
   ],
   outro: [
     {s:'Brass Judge', t:'COURT ADJOURNED. ENRICHMENT: SECONDS. CONTAINMENT: APPROVED BY A HUMAN. MTTR: FALLING.'},
-    {if:'l27_autoclose_low', then:[{s:'Ṭik', t:'I slept! ...And one of the “Low” alerts the clocks closed was Vritra’s scout. We caught it the next night.'}],
-      else:[{s:'Ṭik', t:'The loud rule is tuned. Forty real alerts tonight instead of two thousand. I can SEE again.'}]},
-    {s:'Ānvi', t:'Automation is a lever, {name}. It makes good judgement faster. It also makes bad judgement faster.'},
-    {s:'Ānvi', t:'Next, the Cloud Terraces, where everyone rents their sky from someone else.'}
+    {if:'l27_autoclose_low', then:[{s:'Tik', t:'I slept! ...And one of the “Low” alerts the clocks closed was Hush’s scout. We caught it the next night.'}],
+      else:[{s:'Tik', t:'The loud rule is tuned. Forty real alerts tonight instead of two thousand. I can SEE again.'}]},
+    {s:'Mira', t:'Automation is a lever, {name}. It makes good judgement faster. It also makes bad judgement faster.'},
+    {s:'Mira', t:'Next, the Cloud Terraces, where everyone rents their sky from someone else.'}
   ],
   entities: [
-    // ---------- South gate: Kalā the clockmaker ----------
-    { type:'npc', id:'kala', model:'merchant', label:'Kalā the Clockmaker', x:-5, z:20,
+    // ---------- South gate: Clara the clockmaker ----------
+    { type:'npc', id:'kala', model:'merchant', label:'Clara the Clockmaker', x:-5, z:20,
       talk:[
-        {s:'Kalā', t:'Welcome to the Clockwork Courts! Every gear here is a playbook. Every bell is a webhook. Mind your fingers.'},
-        {s:'Kalā', t:'The trick of automation is not speed. It is doing the same correct thing at 3 a.m. as at noon.'},
-        {s:'Kalā', t:'Each incident gets one case in a ticket book: TheHive, ServiceNow, Jira. Every action written down.'},
-        {s:'Kalā', t:'The engines have names in your world too: Splunk SOAR, Cortex XSOAR, Sentinel playbooks, Tines, Shuffle.'}
+        {s:'Clara', t:'Welcome to the Clockwork Courts! Every gear here is a playbook. Every bell is a webhook. Mind your fingers.'},
+        {s:'Clara', t:'The trick of automation is not speed. It is doing the same correct thing at 3 a.m. as at noon.'},
+        {s:'Clara', t:'Each incident gets one case in a ticket book: TheHive, ServiceNow, Jira. Every action written down.'},
+        {s:'Clara', t:'The engines have names in your world too: Splunk SOAR, Cortex XSOAR, Sentinel playbooks, Tines, Shuffle.'}
       ],
-      again:[{s:'Kalā', t:'Tick, tock. The Brass Judge rules on whatever the bells bring it. Carry it one!'}] },
+      again:[{s:'Clara', t:'Tick, tock. The Brass Judge rules on whatever the bells bring it. Carry it one!'}] },
 
     { type:'station', id:'enrich', model:'wheel', label:'Gear of Enrichment', x:12, z:18,
       objective:'Teach the gear to enrich an alert',
@@ -73,21 +73,21 @@ GAME.registerLevel({
       learn:{title:'Playbook', text:'A documented, repeatable response workflow. In SOAR it becomes code: trigger, enrichment, decision, actions, case updates. Humans write and improve playbooks; machines run them.'} },
 
     // ---------- East: the watch desk ----------
-    { type:'npc', id:'tik', model:'scribe', label:'Ṭik, the Night Sentry', x:19, z:9,
+    { type:'npc', id:'tik', model:'scribe', label:'Tik, the Night Sentry', x:19, z:9,
       talk:[
-        {s:'Ṭik', t:'Two thousand alerts a night, Dūta. Two thousand! I have not blinked since the last full moon.'},
-        {s:'Ṭik', t:'Ninety-eight in every hundred are nothing. The other two hide among them. That is alert fatigue.'},
-        {s:'Ṭik', t:'And when tired eyes reach alert two thousand and one, they click “close” without looking.'},
-        {choice:{ prompt:'Ṭik begs you to let the clockwork auto-close every Low alert tonight. Do you?', options:[
-          {text:'Yes. Let the clocks close Low alerts, and let Ṭik sleep', harmony:1, vigilance:-1, set:{l27_autoclose_low:true},
-            reply:[{s:'Ṭik', t:'Bless you! I will dream of empty queues. If one of them was real, we will find out in the morning.'}]},
+        {s:'Tik', t:'Two thousand alerts a night, Runner. Two thousand! I have not blinked since the last full moon.'},
+        {s:'Tik', t:'Ninety-eight in every hundred are nothing. The other two hide among them. That is alert fatigue.'},
+        {s:'Tik', t:'And when tired eyes reach alert two thousand and one, they click “close” without looking.'},
+        {choice:{ prompt:'Tik begs you to let the clockwork auto-close every Low alert tonight. Do you?', options:[
+          {text:'Yes. Let the clocks close Low alerts, and let Tik sleep', harmony:1, vigilance:-1, set:{l27_autoclose_low:true},
+            reply:[{s:'Tik', t:'Bless you! I will dream of empty queues. If one of them was real, we will find out in the morning.'}]},
           {text:'No. Tune the noisiest rule first; a human keeps the rest', vigilance:1, harmony:-1, set:{l27_tuned:true},
-            reply:[{s:'Ṭik', t:'Tune it? Tonight? *yawn* Fine. My tally shows which rule is the loudest. You do the tuning.'}]} ]}},
-        {s:'Ṭik', t:'Here is my tally of what fired last night. The vault’s clocks want it.'},
+            reply:[{s:'Tik', t:'Tune it? Tonight? *yawn* Fine. My tally shows which rule is the loudest. You do the tuning.'}]} ]}},
+        {s:'Tik', t:'Here is my tally of what fired last night. The vault’s clocks want it.'},
         {give:'c27_tally'}
       ],
-      again:[{s:'Ṭik', t:'MTTD, MTTR... my numbers are terrible. Fix the courts and they will be beautiful.'}] },
-    { type:'clue', id:'c27_tally', virtual:true, title:'Ṭik’s tally',
+      again:[{s:'Tik', t:'MTTD, MTTR... my numbers are terrible. Fix the courts and they will be beautiful.'}] },
+    { type:'clue', id:'c27_tally', virtual:true, title:'Tik’s tally',
       text:'Last night: “Any PowerShell” fired 1,912 times, 0 real. “Login from new country” 61 times, 2 real. “Ransom note file created” once, 1 real.' },
 
     { type:'station', id:'approval', model:'altar', label:'Gate of Approval', x:15, z:-3,
@@ -123,7 +123,7 @@ GAME.registerLevel({
         why:'4625 = an account failed to log on. Scripts like this feed SOAR playbooks and threat hunts.' },
       learn:{title:'Security scripting', text:'Python (requests, json) and PowerShell (Get-WinEvent, Invoke-RestMethod) glue tools together: call APIs, parse JSON, pull logs, open tickets. API keys belong in a secrets vault, never in the script.'} },
     { type:'clue', id:'c27_script', model:'scroll', label:'Sealed script', x:24, z:-24, hidden:'sight',
-      title:'Kalā’s enrich.py (line 3)', text:'KEY = "vt-9a8b7c6d5e4f"   # TODO: move this somewhere safer one day' },
+      title:'Clara’s enrich.py (line 3)', text:'KEY = "vt-9a8b7c6d5e4f"   # TODO: move this somewhere safer one day' },
 
     // ---------- North-east: the Brass Judge ----------
     { type:'npc', id:'judge', model:'guard', label:'The Brass Judge', x:16, z:-14,
@@ -166,7 +166,7 @@ GAME.registerLevel({
     { type:'deco', model:'cable', x:-18, z:9 }
   ],
   vault: { x:0, z:-25, title:'The Grand Escapement',
-    intro:[{s:'Kalā', t:'My masterpiece! Five gears, five locks. Each one needs a scrap from your satchel or a rule from the courts.'}],
+    intro:[{s:'Clara', t:'My masterpiece! Five gears, five locks. Each one needs a scrap from your satchel or a rule from the courts.'}],
     locks:[
       { name:'Lock of the Bell', clues:['c27_payload'],
         challenge:{ kind:'input', q:'Finish the playbook line so it looks up the attacker’s address from the webhook payload: reputation = lookup_ip(alert["____"])',
@@ -187,11 +187,11 @@ GAME.registerLevel({
                  ['Isolate the domain controller',1],['Disable the chief elder’s account',1],['Block every IP of a partner realm',1]],
           why:'Low-risk, reversible steps run alone. High-impact or business-breaking steps get a human in the loop.' } },
       { name:'Lock of Fatigue', clues:['c27_tally'],
-        challenge:{ kind:'choice', q:'From Ṭik’s tally: which rule should be tuned first to cure the courts’ alert fatigue?',
+        challenge:{ kind:'choice', q:'From Tik’s tally: which rule should be tuned first to cure the courts’ alert fatigue?',
           options:['“Ransom note file created”','“Login from new country”','“Any PowerShell”','None: hire more watchmen'], answer:2,
           why:'1,912 alerts, zero real: pure noise. Tune it (exclude known-good scripts, add context) and the real alerts become visible again.' } },
       { name:'Lock of Secrets', clues:['c27_script'],
-        challenge:{ kind:'choice', q:'Kalā’s sealed script holds a mistake Vritra loves. What is it?',
+        challenge:{ kind:'choice', q:'Clara’s sealed script holds a mistake Hush loves. What is it?',
           options:['It is written in Python','The API key is hard-coded in the source','It calls VirusTotal','It has a comment in it'], answer:1,
           hint:'Read the sealed script with Cipher Sight (R), north-east beyond the wall.',
           why:'A key in source code ends up in Git, in backups, in screenshots. Load it from a secrets manager or vault at run time, and rotate it.' } }

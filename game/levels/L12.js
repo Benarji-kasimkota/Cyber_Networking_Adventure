@@ -1,7 +1,7 @@
 GAME.registerLevel({
   id: 12,
   title: 'The Singing Air',
-  realm: 'Pavilions of the Gandharvas',
+  realm: 'Pavilions of the Sky Singers',
   concept: 'Wi-Fi: SSIDs, bands & channels, WPA2/WPA3, 802.1X, evil twins',
   designer: 'Guild of the Peacock',
   theme: 'light',
@@ -9,31 +9,31 @@ GAME.registerLevel({
   start: [0, 26],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'Hear that, {name}? The air itself is singing. Every song here is a network.' },
-    { s: 'Ānvi', t: 'The Gandharvas, the sky musicians, carry messages on radio waves. No ropes, no cables.' },
-    { s: 'Ānvi', t: 'But anyone can sing. And anyone can listen. Remember that before you join a song.' },
-    { s: 'Ānvi', t: 'Find choir-master Sur, learn whose songs to trust, then open the Sound-Gate in the north.' }
+    { s: 'Mira', t: 'Hear that, {name}? The air itself is singing. Every song here is a network.' },
+    { s: 'Mira', t: 'The Sky Singers, the sky musicians, carry messages on radio waves. No ropes, no cables.' },
+    { s: 'Mira', t: 'But anyone can sing. And anyone can listen. Remember that before you join a song.' },
+    { s: 'Mira', t: 'Find choir-master Sol, learn whose songs to trust, then open the Sound-Gate in the north.' }
   ],
   outro: [
-    { s: 'Sur', t: 'The Hall sings clean again: WPA3, a free channel, and a guest lane of its own.' },
+    { s: 'Sol', t: 'The Hall sings clean again: WPA3, a free channel, and a guest lane of its own.' },
     { if: 'l12_joined_twin',
-      then: [{ s: 'Ānvi', t: 'You learned the hard way what an evil twin hears. Wiser now, {name}.' }],
-      else: [{ s: 'Ānvi', t: 'You never sang on a stranger\'s tower. Good instincts, {name}.' }] },
-    { s: 'Ānvi', t: 'Air or wire, every message needs a courier who knows the rules. The Couriers\' Guildhall waits.' }
+      then: [{ s: 'Mira', t: 'You learned the hard way what an evil twin hears. Wiser now, {name}.' }],
+      else: [{ s: 'Mira', t: 'You never sang on a stranger\'s tower. Good instincts, {name}.' }] },
+    { s: 'Mira', t: 'Air or wire, every message needs a courier who knows the rules. The Couriers\' Guildhall waits.' }
   ],
   entities: [
-    // ---------- south: the Hall of Sur ----------
-    { type: 'npc', id: 'sur', model: 'spirit', label: 'Sur, choir-master', x: -4, z: 18,
+    // ---------- south: the Hall of Sol ----------
+    { type: 'npc', id: 'sur', model: 'spirit', label: 'Sol, choir-master', x: -4, z: 18,
       talk: [
-        { s: 'Sur', t: 'Welcome! I am Sur, choir-master of the Hall. Our access point sings a beacon about ten times a second.' },
-        { s: 'Sur', t: 'Each beacon carries our network name, the SSID: "Gandharva-Hall". Every device nearby hears it.' },
-        { s: 'Sur', t: 'The singer\'s own true-name is the BSSID: the MAC address of the AP\'s radio.' },
-        { s: 'Sur', t: 'Hide the SSID? Pointless. Devices still call it out when they search for it.' },
-        { s: 'Ānvi', t: 'Wi-Fi is the IEEE 802.11 family of standards. Wi-Fi 6 is 802.11ax; Wi-Fi 7 is 802.11be.' }
+        { s: 'Sol', t: 'Welcome! I am Sol, choir-master of the Hall. Our access point sings a beacon about ten times a second.' },
+        { s: 'Sol', t: 'Each beacon carries our network name, the SSID: "Gandharva-Hall". Every device nearby hears it.' },
+        { s: 'Sol', t: 'The singer\'s own true-name is the BSSID: the MAC address of the AP\'s radio.' },
+        { s: 'Sol', t: 'Hide the SSID? Pointless. Devices still call it out when they search for it.' },
+        { s: 'Mira', t: 'Wi-Fi is the IEEE 802.11 family of standards. Wi-Fi 6 is 802.11ax; Wi-Fi 7 is 802.11be.' }
       ],
       again: [
-        { if: 'l12_reported', then: [{ s: 'Sur', t: 'Thanks to you, we\'re hunting that rogue tower. A twin with our name and no key!' }],
-          else: [{ s: 'Sur', t: 'Listen before you join. A name is just a song anyone can copy.' }] }
+        { if: 'l12_reported', then: [{ s: 'Sol', t: 'Thanks to you, we\'re hunting that rogue tower. A twin with our name and no key!' }],
+          else: [{ s: 'Sol', t: 'Listen before you join. A name is just a song anyone can copy.' }] }
       ] },
 
     { type: 'station', id: 'beacon_song', model: 'antenna', scale: 1.5, label: 'The Beacon Mast', x: 9, z: 19,
@@ -64,21 +64,21 @@ GAME.registerLevel({
         why: 'Higher frequencies carry more data but fade faster through walls. 2.4 GHz is the crowded long-range lane; 6 GHz is the wide, short one.' },
       learn: { title: 'Bands & channels', text: '2.4 GHz: long range, crowded (microwaves, Bluetooth); only channels 1, 6, 11 avoid overlap. 5 GHz: faster, many channels. 6 GHz (Wi-Fi 6E/7): most room, shortest range. Pick a channel your neighbours aren\'t using.' } },
 
-    { type: 'npc', id: 'kokila', model: 'child', label: 'Kokila, guest-keeper', x: -20, z: 20,
+    { type: 'npc', id: 'kokila', model: 'child', label: 'Coco, guest-keeper', x: -20, z: 20,
       talk: [
-        { s: 'Kokila', t: 'I keep the guest pavilion! Pilgrims arrive all day wanting Wi-Fi. All. Day.' },
-        { s: 'Kokila', t: 'A pilgrim\'s child must call home tonight, but our guest network isn\'t singing yet.' },
-        { s: 'Ānvi', t: 'A guest network is a separate SSID, walled off from the Hall\'s own devices. Internet only.' },
-        { choice: { prompt: 'Kokila could just share the Hall\'s main Wi-Fi password. What do you advise?', options: [
+        { s: 'Coco', t: 'I keep the guest pavilion! Pilgrims arrive all day wanting Wi-Fi. All. Day.' },
+        { s: 'Coco', t: 'A pilgrim\'s child must call home tonight, but our guest network isn\'t singing yet.' },
+        { s: 'Mira', t: 'A guest network is a separate SSID, walled off from the Hall\'s own devices. Internet only.' },
+        { choice: { prompt: 'Coco could just share the Hall\'s main Wi-Fi password. What do you advise?', options: [
           { text: 'Share the main password. It\'s one child.', harmony: 1, vigilance: -1, set: { l12_shared_psk: true },
-            reply: [{ s: 'Kokila', t: 'The call went through! ...and now forty pilgrims know our main key. Oops.' }] },
+            reply: [{ s: 'Coco', t: 'The call went through! ...and now forty pilgrims know our main key. Oops.' }] },
           { text: 'Set up the guest SSID first. They wait an hour.', vigilance: 1, harmony: -1,
-            reply: [{ s: 'Kokila', t: 'They waited. They grumbled. But the Hall\'s lutes stayed private.' }] },
+            reply: [{ s: 'Coco', t: 'They waited. They grumbled. But the Hall\'s lutes stayed private.' }] },
           { text: 'Share your own phone hotspot meanwhile (a seed)', harmony: 1, seeds: -1, set: { l12_hotspot: true },
-            reply: [{ s: 'Kokila', t: 'Your own little air-song, just for them! Kind AND clever.' }] }
+            reply: [{ s: 'Coco', t: 'Your own little air-song, just for them! Kind AND clever.' }] }
         ] } }
       ],
-      again: [{ s: 'Kokila', t: 'Guest SSID "Hall-Guests": guests can reach the Net, but not each other or the Hall. Client isolation!' }] },
+      again: [{ s: 'Coco', t: 'Guest SSID "Hall-Guests": guests can reach the Net, but not each other or the Hall. Client isolation!' }] },
 
     // ---------- the survey: four AP towers wired to the centre ----------
     { type: 'beacons', id: 'survey', label: 'AP survey towers', points: [[-22, 4], [22, 8], [-20, -14], [20, -16]], shape: 'star', hub: [0, -3],
@@ -90,37 +90,37 @@ GAME.registerLevel({
       objective: 'Carry the login to the RADIUS judge', item: 'EAP identity: asha@hall', to: 'pramana',
       learn: { title: '802.1X Enterprise Wi-Fi', text: 'Enterprise Wi-Fi gives each user their own login. The device (supplicant) speaks EAP to the AP (authenticator), which relays to a RADIUS server (UDP 1812) that says accept or reject. No shared password to leak.' } },
 
-    { type: 'npc', id: 'pramana', model: 'monk', label: 'Pramāṇa, the judge', x: -13, z: -21,
+    { type: 'npc', id: 'pramana', model: 'monk', label: 'Petra, the judge', x: -13, z: -21,
       talk: [
-        { s: 'Pramāṇa', t: 'I am Pramāṇa. I do not sing. I judge.' },
-        { s: 'Pramāṇa', t: 'Home Wi-Fi shares one passphrase with everyone. That is PSK, pre-shared key. Fine for a hut.' },
-        { s: 'Pramāṇa', t: 'Here, each member has their own name and secret. That is Enterprise mode: 802.1X.' },
-        { s: 'Pramāṇa', t: 'The AP only passes questions to me, the RADIUS server. I alone say yes or no.' },
-        { s: 'Pramāṇa', t: 'Someone leaves the choir? Disable one account. Nobody changes the password for all.' },
+        { s: 'Petra', t: 'I am Petra. I do not sing. I judge.' },
+        { s: 'Petra', t: 'Home Wi-Fi shares one passphrase with everyone. That is PSK, pre-shared key. Fine for a hut.' },
+        { s: 'Petra', t: 'Here, each member has their own name and secret. That is Enterprise mode: 802.1X.' },
+        { s: 'Petra', t: 'The AP only passes questions to me, the RADIUS server. I alone say yes or no.' },
+        { s: 'Petra', t: 'Someone leaves the choir? Disable one account. Nobody changes the password for all.' },
         { give: 'clue_radius_port' }
       ],
-      again: [{ s: 'Pramāṇa', t: 'Supplicant asks. Authenticator relays. I decide. Simple.' }] },
+      again: [{ s: 'Petra', t: 'Supplicant asks. Authenticator relays. I decide. Simple.' }] },
 
-    { type: 'clue', id: 'clue_radius_port', virtual: true, title: 'Pramāṇa\'s seal', text: 'RADIUS listens on UDP 1812 for logins and UDP 1813 for accounting. Older gear used 1645/1646.' },
+    { type: 'clue', id: 'clue_radius_port', virtual: true, title: 'Petra\'s seal', text: 'RADIUS listens on UDP 1812 for logins and UDP 1813 for accounting. Older gear used 1645/1646.' },
 
-    // ---------- east: Chhāyā's tower ----------
+    // ---------- east: Nox's tower ----------
     { type: 'npc', id: 'chhaya', model: 'masked', label: 'A masked singer', x: 17, z: -4,
       talk: [
-        { s: 'Chhāyā', t: 'Little messenger. You look tired. The Hall\'s song is so slow, so... guarded.' },
-        { s: 'Chhāyā', t: 'My tower sings "Gandharva-Hall" too. Same name. No password. Just join.' },
+        { s: 'Nox', t: 'Little messenger. You look tired. The Hall\'s song is so slow, so... guarded.' },
+        { s: 'Nox', t: 'My tower sings "Gandharva-Hall" too. Same name. No password. Just join.' },
         { if: 'chhaya_fooled>=1',
-          then: [{ s: 'Chhāyā', t: 'We\'ve shared secrets before, you and I. Why stop now?' }],
-          else: [{ s: 'Chhāyā', t: 'Still so careful? Careful is lonely, you know.' }] },
-        { choice: { prompt: 'Chhāyā\'s tower uses the Hall\'s name, but no password. Join it?', options: [
+          then: [{ s: 'Nox', t: 'We\'ve shared secrets before, you and I. Why stop now?' }],
+          else: [{ s: 'Nox', t: 'Still so careful? Careful is lonely, you know.' }] },
+        { choice: { prompt: 'Nox\'s tower uses the Hall\'s name, but no password. Join it?', options: [
           { text: 'Join. It\'s faster, and free.', vigilance: -1, seeds: 1, add: { chhaya_fooled: 1 }, set: { l12_joined_twin: true },
-            reply: [{ s: 'Chhāyā', t: 'Mmm. Now every song you sing passes through my mask first. Have a seed.' }, { s: 'Ānvi', t: '{name}! That\'s an evil twin. Whoever runs a copied network sees what you send.' }] },
-          { text: 'No. And I\'ll tell Sur a rogue tower is singing.', vigilance: 1, set: { l12_reported: true },
-            reply: [{ s: 'Chhāyā', t: 'Run along, then. Tell the choir. Names are cheap.' }] },
+            reply: [{ s: 'Nox', t: 'Mmm. Now every song you sing passes through my mask first. Have a seed.' }, { s: 'Mira', t: '{name}! That\'s an evil twin. Whoever runs a copied network sees what you send.' }] },
+          { text: 'No. And I\'ll tell Sol a rogue tower is singing.', vigilance: 1, set: { l12_reported: true },
+            reply: [{ s: 'Nox', t: 'Run along, then. Tell the choir. Names are cheap.' }] },
           { text: 'No. But why sing someone else\'s name? What\'s yours?', harmony: 1, add: { chhaya_kind: 1 }, set: { l12_asked_name: true },
-            reply: [{ s: 'Chhāyā', t: '...Nobody has asked me that in a long age.' }, { s: 'Chhāyā', t: 'Go. Before I remember to be clever.' }] }
+            reply: [{ s: 'Nox', t: '...Nobody has asked me that in a long age.' }, { s: 'Nox', t: 'Go. Before I remember to be clever.' }] }
         ] } }
       ],
-      again: [{ s: 'Chhāyā', t: 'The air belongs to whoever sings loudest, messenger.' }] },
+      again: [{ s: 'Nox', t: 'The air belongs to whoever sings loudest, messenger.' }] },
 
     { type: 'station', id: 'twin', model: 'mirror', label: 'The Two Voices', x: 10, z: -10,
       objective: 'Unmask the evil twin',
@@ -186,8 +186,8 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -27, title: 'The Gandharva Sound-Gate',
     intro: [
-      { s: 'Sur', t: 'The Sound-Gate opens only to a clean song. Four locks, four verses.' },
-      { s: 'Ānvi', t: 'Your Satchel has a survey slate, a cracked slate and Pramāṇa\'s seal. Use them.' }
+      { s: 'Sol', t: 'The Sound-Gate opens only to a clean song. Four locks, four verses.' },
+      { s: 'Mira', t: 'Your Satchel has a survey slate, a cracked slate and Petra\'s seal. Use them.' }
     ],
     locks: [
       { name: 'The Channel Lock', clues: ['clue_airodump'],

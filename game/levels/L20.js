@@ -13,48 +13,48 @@ GAME.registerLevel({
   start: [0, 28],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'Every whisper the Net has ever spoken is kept here, {name}. The Archive of Whispers.' },
-    { s: 'Akhilā', t: 'Logins, failures, new processes, new accounts. Millions a night. And tonight, someone walked in who should not have.' },
-    { s: 'Ānvi', t: 'Logs are the Net\'s memory. Learn to read one line, then to ask a million at once. That is a SIEM.' },
-    { s: 'Ānvi', t: 'Vritra\'s noise grows louder here. Use Ward (E) by the north shelves. Something big is coiling there.' }
+    { s: 'Mira', t: 'Every whisper the Net has ever spoken is kept here, {name}. The Archive of Whispers.' },
+    { s: 'Alma', t: 'Logins, failures, new processes, new accounts. Millions a night. And tonight, someone walked in who should not have.' },
+    { s: 'Mira', t: 'Logs are the Net\'s memory. Learn to read one line, then to ask a million at once. That is a SIEM.' },
+    { s: 'Mira', t: 'Hush\'s noise grows louder here. Use Ward (E) by the north shelves. Something big is coiling there.' }
   ],
   outro: [
-    { s: 'Akhilā', t: 'The trail is whole: guessed, logged in, raised up, a backdoor made, data sent. Every step left a whisper.' },
-    { s: 'Pāli', t: 'And now the tripwire search runs every five minutes! If anyone tries that again, the archive SHOUTS.' },
-    { s: 'Ānvi', t: 'The Middle Net is re-tied, {name}. You are a weaver-guardian now.' },
-    { s: 'Ānvi', t: 'But listen: that coil on the north shelves was no echo. Vritra is done hiding. The Hall of Mirrors awaits.' }
+    { s: 'Alma', t: 'The trail is whole: guessed, logged in, raised up, a backdoor made, data sent. Every step left a whisper.' },
+    { s: 'Pablo', t: 'And now the tripwire search runs every five minutes! If anyone tries that again, the archive SHOUTS.' },
+    { s: 'Mira', t: 'The Middle Net is re-tied, {name}. You are a weaver-guardian now.' },
+    { s: 'Mira', t: 'But listen: that coil on the north shelves was no echo. Hush is done hiding. The Hall of Mirrors awaits.' }
   ],
   entities: [
     // ---------------- South: the reading hall ----------------
-    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Ānvi (in a jewel)', x: -7, z: 26,
+    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Mira (in a jewel)', x: -7, z: 26,
       talk: [
-        { s: 'Ānvi', t: 'Real SIEMs: Splunk, Elastic, Microsoft Sentinel, IBM QRadar, plus open ones like Wazuh and Graylog.' },
-        { s: 'Ānvi', t: 'They all do the same three things: collect logs centrally, search them fast, and alert on patterns.' },
-        { s: 'Ānvi', t: 'Echo (Q) and Cipher Sight (R) both matter here. Archivists hide things in the corners.' }
+        { s: 'Mira', t: 'Real SIEMs: Splunk, Elastic, Microsoft Sentinel, IBM QRadar, plus open ones like Wazuh and Graylog.' },
+        { s: 'Mira', t: 'They all do the same three things: collect logs centrally, search them fast, and alert on patterns.' },
+        { s: 'Mira', t: 'Echo (Q) and Cipher Sight (R) both matter here. Archivists hide things in the corners.' }
       ],
-      again: [{ s: 'Ānvi', t: 'One line tells a story. A million lines, searched well, tell the truth.' }] },
+      again: [{ s: 'Mira', t: 'One line tells a story. A million lines, searched well, tell the truth.' }] },
 
-    { type: 'npc', id: 'lekha', model: 'elder', label: 'Akhilā the Archivist', x: 7, z: 22,
+    { type: 'npc', id: 'lekha', model: 'elder', label: 'Alma the Archivist', x: 7, z: 22,
       talk: [
-        { s: 'Akhilā', t: 'I keep every whisper. Mostly boring. "Logon succeeded." "Process started." A billion times.' },
+        { s: 'Alma', t: 'I keep every whisper. Mostly boring. "Logon succeeded." "Process started." A billion times.' },
         { if: 'l19_mfa_approved',
-          then: [{ s: 'Akhilā', t: 'Here is one: a logon for {name}, from Mount Vindhya. You approved that push in the Hall, didn\'t you?' }],
-          else: [{ s: 'Akhilā', t: 'Your own seals left a trail too, {name}. Clean. Good.' }] },
-        { s: 'Akhilā', t: 'But tonight: event 4663, object access. 212 private letters opened at midnight, under Ghaṇṭā\'s account.' },
-        { s: 'Akhilā', t: 'Ghaṇṭā rings our time-bells. A kind old soul. What do we do?' },
-        { choice: { prompt: 'The logs point at Ghaṇṭā. What do you do?', options: [
-          { text: 'Report Ghaṇṭā to the Sky Council, logs attached', vigilance: 1, harmony: -1, set: { l20_reported_ghanta: true },
-            reply: [{ s: 'Akhilā', t: 'Filed. ...The Council says the logons came from far outside the valley. Not him. He is hurt.' },
-                    { s: 'Ghaṇṭā', t: 'Thirty winters ringing bells, and they think I read letters.' }] },
-          { text: 'Talk to Ghaṇṭā privately first', harmony: 1, set: { l20_talked_ghanta: true },
-            reply: [{ s: 'Ghaṇṭā', t: 'Letters? At midnight? I sleep at sunset, child! Ask anyone!' },
-                    { s: 'Akhilā', t: 'Then his seal was stolen. Kind of you. But had he been guilty, you would have warned him.' }] },
+          then: [{ s: 'Alma', t: 'Here is one: a logon for {name}, from Mount Vindhya. You approved that push in the Hall, didn\'t you?' }],
+          else: [{ s: 'Alma', t: 'Your own seals left a trail too, {name}. Clean. Good.' }] },
+        { s: 'Alma', t: 'But tonight: event 4663, object access. 212 private letters opened at midnight, under Belle\'s account.' },
+        { s: 'Alma', t: 'Belle rings our time-bells. A kind old soul. What do we do?' },
+        { choice: { prompt: 'The logs point at Belle. What do you do?', options: [
+          { text: 'Report Belle to the Sky Council, logs attached', vigilance: 1, harmony: -1, set: { l20_reported_ghanta: true },
+            reply: [{ s: 'Alma', t: 'Filed. ...The Council says the logons came from far outside the valley. Not him. He is hurt.' },
+                    { s: 'Belle', t: 'Thirty winters ringing bells, and they think I read letters.' }] },
+          { text: 'Talk to Belle privately first', harmony: 1, set: { l20_talked_ghanta: true },
+            reply: [{ s: 'Belle', t: 'Letters? At midnight? I sleep at sunset, child! Ask anyone!' },
+                    { s: 'Alma', t: 'Then his seal was stolen. Kind of you. But had he been guilty, you would have warned him.' }] },
           { text: 'Pull the logon events (4624) behind it first', vigilance: 1, seeds: -1, set: { l20_checked_logons: true },
-            reply: [{ s: 'Akhilā', t: 'A search costs a seed of lamp oil. ...Logon type 10, remote desktop, from outside the valley.' },
-                    { s: 'Akhilā', t: 'Ghaṇṭā was asleep. Someone stole his seal. Evidence first, accusations later. Well done.' }] }
+            reply: [{ s: 'Alma', t: 'A search costs a seed of lamp oil. ...Logon type 10, remote desktop, from outside the valley.' },
+                    { s: 'Alma', t: 'Belle was asleep. Someone stole his seal. Evidence first, accusations later. Well done.' }] }
         ] } }
       ],
-      again: [{ s: 'Akhilā', t: 'A log is a witness, not a verdict. Read who, from where, and how.' }] },
+      again: [{ s: 'Alma', t: 'A log is a witness, not a verdict. Read who, from where, and how.' }] },
 
     { type: 'station', id: 'log_anatomy', model: 'altar', label: 'The Reading Desk', x: 0, z: 16,
       objective: 'Read one whisper at the reading desk',
@@ -75,23 +75,23 @@ GAME.registerLevel({
         why: '38 = 4×8 + 6: facility auth, severity Informational. To sshd a failed login is routine; a thousand of them is an attack. Severity ≠ importance.' },
       learn: { title: 'Log anatomy & syslog', text: 'A log line = timestamp, host, program[PID], message. syslog (UDP/TCP 514, TLS 6514) adds a PRI = facility×8 + severity: 0 Emergency, 1 Alert, 2 Critical, 3 Error, 4 Warning, 5 Notice, 6 Informational, 7 Debug.' } },
 
-    { type: 'clue', id: 'l20_pali_guess', model: 'scroll', label: 'Pāli\'s guess', x: -9, z: 5,
-      title: 'Pāli\'s scribbled guess',
+    { type: 'clue', id: 'l20_pali_guess', model: 'scroll', label: 'Pablo\'s guess', x: -9, z: 5,
+      title: 'Pablo\'s scribbled guess',
       text: '"THE LOUD ONE DID IT!!! 203.0.113.77, 1,488 failed tries! Case closed!!" (three underlines)' },
 
-    // ---------------- West: Pāli's sorting floor ----------------
+    // ---------------- West: Pablo's sorting floor ----------------
     { type: 'pads', id: 'pri_pads', label: 'The PRI Stamp', x: -16, z: 11, values: [32, 16, 8, 4, 2, 1], target: 36,
       prompt: 'Stamp an auth (facility 4) Warning (severity 4) scroll. PRI = facility × 8 + severity. Light the PRI.',
       objective: 'Stamp the right syslog PRI',
       learn: { title: 'Syslog PRI', text: 'PRI packs two numbers into one: facility (the kind of source: 0 kern, 1 user, 4 auth, 10 authpriv, 16–23 local0–7) and severity (0–7). auth + Warning = 4×8 + 4 = <36>.' } },
 
-    { type: 'npc', id: 'pali', model: 'child', label: 'Pāli the Sorter', x: -15, z: 1,
+    { type: 'npc', id: 'pali', model: 'child', label: 'Pablo the Sorter', x: -15, z: 1,
       talk: [
-        { s: 'Pāli', t: 'Hi-hi! I\'m Pāli! I sort whispers into indexes! wineventlog here, linux_secure there, firewall over THERE!' },
-        { s: 'Pāli', t: 'The far watchtower\'s forwarder broke. Its scrolls are piling up on the floor! Can you carry them here?' },
-        { s: 'Pāli', t: 'If a log only lives on the machine that wrote it, an attacker just deletes it. Event 1102! Central copies survive.' }
+        { s: 'Pablo', t: 'Hi-hi! I\'m Pablo! I sort whispers into indexes! wineventlog here, linux_secure there, firewall over THERE!' },
+        { s: 'Pablo', t: 'The far watchtower\'s forwarder broke. Its scrolls are piling up on the floor! Can you carry them here?' },
+        { s: 'Pablo', t: 'If a log only lives on the machine that wrote it, an attacker just deletes it. Event 1102! Central copies survive.' }
       ],
-      again: [{ s: 'Pāli', t: 'Index = which shelf. Sourcetype = which language the scroll is written in. Easy!' }] },
+      again: [{ s: 'Pablo', t: 'Index = which shelf. Sourcetype = which language the scroll is written in. Easy!' }] },
 
     { type: 'station', id: 'spl_forge', model: 'terminal', label: 'The Question Engine', x: -17, z: -14,
       objective: 'Forge a search in the question engine',
@@ -115,7 +115,7 @@ GAME.registerLevel({
       text: 'Other archives, other tongues: Elastic/Kibana KQL: event.code : 4625 · Sentinel KQL (Kusto): SecurityEvent | where EventID == 4625 · QRadar AQL: SELECT … FROM events' },
 
     { type: 'clue', id: 'l20_clock_note', model: 'scroll', label: 'Bell-tower note', x: -28, z: -6, hidden: 'echo',
-      title: 'Ghaṇṭā\'s bell-tower note',
+      title: 'Belle\'s bell-tower note',
       text: 'Seal-gate config: timezone = Asia/Kolkata (IST, UTC+5:30). Domain controller and archive: UTC. "Nobody told the gate to log in UTC. Sorry. — G."' },
 
     // ---------------- East: event shelves and the time-bells ----------------
@@ -139,13 +139,13 @@ GAME.registerLevel({
         why: 'Many 4625 then a 4624 = a guess that worked. A 4720 right after = a backdoor account. And 1102 = someone cleared the log.' },
       learn: { title: 'Windows Event IDs', text: '4624 logon OK · 4625 logon failed · 4672 admin privileges at logon · 4688 process created · 4720 account created · 1102 audit log cleared. Sysmon (Sysinternals) adds detail: 1 process create with hashes, 3 network connection.' } },
 
-    { type: 'npc', id: 'ghanta', model: 'monk', label: 'Ghaṇṭā the Bell-Ringer', x: 14, z: 0,
+    { type: 'npc', id: 'ghanta', model: 'monk', label: 'Belle the Bell-Ringer', x: 14, z: 0,
       talk: [
-        { s: 'Ghaṇṭā', t: 'Dong. I ring the hours. The great bell hears the stars; I copy it, and the archive copies me.' },
-        { s: 'Ghaṇṭā', t: 'If two scrolls disagree about the time, you cannot tell which came first. Then your story is fiction.' },
-        { s: 'Ghaṇṭā', t: 'Ring my bells outward from the source of time. And please: I sleep at sunset. Every night.' }
+        { s: 'Belle', t: 'Dong. I ring the hours. The great bell hears the stars; I copy it, and the archive copies me.' },
+        { s: 'Belle', t: 'If two scrolls disagree about the time, you cannot tell which came first. Then your story is fiction.' },
+        { s: 'Belle', t: 'Ring my bells outward from the source of time. And please: I sleep at sunset. Every night.' }
       ],
-      again: [{ s: 'Ghaṇṭā', t: 'UTC in every log, child. Convert at the end, for humans. Never in the middle. Dong.' }] },
+      again: [{ s: 'Belle', t: 'UTC in every log, child. Convert at the end, for humans. Never in the middle. Dong.' }] },
 
     { type: 'beacons', id: 'time_bells', label: 'Time-Bells', points: [[26, 3], [20, -5], [26, -12], [20, -19]],
       ordered: true, shape: 'chain',
@@ -160,14 +160,14 @@ GAME.registerLevel({
       text: 'index=wineventlog EventCode=4625 | timechart span=5m count → a sharp spike 22:00–22:10 UTC, then silence. Silence after a spike: did they get in?' },
 
     { type: 'courier', id: 'forwarder_run', model: 'chest', label: 'Watchtower scrolls', x: 27, z: 26,
-      objective: 'Carry the watchtower\'s logs to Pāli', item: 'Firewall syslog bundle (port 514)', to: 'pali',
+      objective: 'Carry the watchtower\'s logs to Pablo', item: 'Firewall syslog bundle (port 514)', to: 'pali',
       learn: { title: 'Centralised logging', text: 'Agents and forwarders ship logs to one place: Splunk Universal Forwarder, Elastic Agent/Beats, rsyslog or syslog-ng (514, or TLS 6514), Windows Event Forwarding. Attackers wipe local logs (1102); central copies survive.' } },
 
     { type: 'clue', id: 'l20_win_scroll', model: 'scroll', label: 'Sealed Windows scroll', x: 26, z: -27, hidden: 'sight',
       title: 'Domain controller log (sealed)',
       text: '22:10:40 UTC · EventID 4624 · Account: ghanta · Logon Type: 10 · Source Network Address: 198.51.100.9. Then 4672 for ghanta. Then 4720: svc-backup2.' },
 
-    // hazards in the aisles, and Vritra's coil before the vault
+    // hazards in the aisles, and Hush's coil before the vault
     { type: 'hazard', id: 'whisper_c', kind: 'noise', path: [[-7, 7], [7, 7]], speed: 3, radius: 0.8, chase: 5 },
     { type: 'hazard', id: 'coil', kind: 'serpent', path: [[-13, -18], [13, -18]], speed: 2, radius: 1.5 },
 
@@ -217,7 +217,7 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -28, title: 'The Seal of the Last Whisper',
-    intro: [{ s: 'Akhilā', t: 'Four locks. Together they tell tonight\'s story. Get the story right, and the archive opens.' }],
+    intro: [{ s: 'Alma', t: 'Four locks. Together they tell tonight\'s story. Get the story right, and the archive opens.' }],
     locks: [
       { name: 'Lock of the Quiet Intruder', clues: ['l20_win_scroll', 'l20_pali_guess'],
         challenge: { kind: 'input', q: 'Splunk ranks the failures. The sealed Windows scroll shows who got IN. Which source IP is the real intruder?',

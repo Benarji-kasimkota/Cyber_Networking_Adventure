@@ -12,59 +12,59 @@ GAME.registerLevel({
   unlock: 'echo',
 
   intro: [
-    { s: 'Ānvi', t: 'The Echo Caves. Mind your head, {name}. Down here the jewels speak only in light and dark.' },
-    { s: 'Ānvi', t: 'Lit or dark. One or zero. That is all a computer ever says, billions of times a second.' },
-    { s: 'Ānvi', t: 'Vritra\'s silence soaked deep into this rock. The crystals sleep, and the miners can\'t read their own numbers.' },
-    { s: 'Ānvi', t: 'So I\'ve woken a gift in you. Press Q to ECHO: your call bounces off the dark and reveals what hides nearby.' },
-    { s: 'Ānvi', t: 'Find Dhvani, the echo-spirit, near the entrance. She will... repeat herself. A lot.' }
+    { s: 'Mira', t: 'The Echo Caves. Mind your head, {name}. Down here the jewels speak only in light and dark.' },
+    { s: 'Mira', t: 'Lit or dark. One or zero. That is all a computer ever says, billions of times a second.' },
+    { s: 'Mira', t: 'Hush\'s silence soaked deep into this rock. The crystals sleep, and the miners can\'t read their own numbers.' },
+    { s: 'Mira', t: 'So I\'ve woken a gift in you. Press Q to ECHO: your call bounces off the dark and reveals what hides nearby.' },
+    { s: 'Mira', t: 'Find Ola, the echo-spirit, near the entrance. She will... repeat herself. A lot.' }
   ],
 
   outro: [
-    { s: 'Ānvi', t: 'Light, dark, light. You can read the cave\'s tongue now: binary. And hex, the weaver\'s shorthand.' },
+    { s: 'Mira', t: 'Light, dark, light. You can read the cave\'s tongue now: binary. And hex, the weaver\'s shorthand.' },
     { if: 'l02_waited',
-      then: [{ s: 'Lohit', t: 'Glass goes in at the new moon. The deep crew says thanks for not stranding them.' }],
-      else: [{ s: 'Lohit', t: 'Glass is live! Thousands of voices! The deep crew made it up at dawn. A bit grumpy. Mostly impressed.' }] },
-    { s: 'Dhvani', t: 'Goodbye, little echo... echo... I mean it... it...' },
-    { s: 'Ānvi', t: 'Next, the Weavers\' Bazaar. Many networks, many shapes. Try not to buy anything.' }
+      then: [{ s: 'Leo', t: 'Glass goes in at the new moon. The deep crew says thanks for not stranding them.' }],
+      else: [{ s: 'Leo', t: 'Glass is live! Thousands of voices! The deep crew made it up at dawn. A bit grumpy. Mostly impressed.' }] },
+    { s: 'Ola', t: 'Goodbye, little echo... echo... I mean it... it...' },
+    { s: 'Mira', t: 'Next, the Weavers\' Bazaar. Many networks, many shapes. Try not to buy anything.' }
   ],
 
   entities: [
     // ---------- people ----------
-    { type: 'npc', id: 'dhvani', model: 'spirit', label: 'Dhvani, echo-spirit', x: -6, z: 22,
+    { type: 'npc', id: 'dhvani', model: 'spirit', label: 'Ola, echo-spirit', x: -6, z: 22,
       talk: [
-        { s: 'Dhvani', t: 'Welcome, welcome... come... come...' },
-        { s: 'Dhvani', t: 'I am Dhvani. I live in the echo. You call, I answer. That\'s how you find things down here... here...' },
-        { s: 'Dhvani', t: 'Press Q to send an Echo. Anything hidden within twelve paces answers you. Like the real "ping" tool... ping...' },
-        { s: 'Dhvani', t: 'Four crystals sleep in these caves, far apart. Echo, find them, touch them. Wake them all... all...' }
+        { s: 'Ola', t: 'Welcome, welcome... come... come...' },
+        { s: 'Ola', t: 'I am Ola. I live in the echo. You call, I answer. That\'s how you find things down here... here...' },
+        { s: 'Ola', t: 'Press Q to send an Echo. Anything hidden within twelve paces answers you. Like the real "ping" tool... ping...' },
+        { s: 'Ola', t: 'Four crystals sleep in these caves, far apart. Echo, find them, touch them. Wake them all... all...' }
       ],
-      again: [{ s: 'Dhvani', t: 'Q... Q... sorry. Habit... habit... The crystals hide in the far corners... corners...' }] },
+      again: [{ s: 'Ola', t: 'Q... Q... sorry. Habit... habit... The crystals hide in the far corners... corners...' }] },
 
-    { type: 'npc', id: 'shuka', model: 'scribe', label: 'Shuka the counter', x: 20, z: 3,
+    { type: 'npc', id: 'shuka', model: 'scribe', label: 'Suki the counter', x: 20, z: 3,
       talk: [
-        { s: 'Shuka', t: 'Don\'t stare. Yes, eight fingers on each hand. Sixteen in all. So naturally I count in sixteens.' },
-        { s: 'Shuka', t: 'Ten is A. Eleven is B. Fifteen is F. Sixteen? That\'s "10". Obviously.' },
-        { s: 'Shuka', t: 'I dropped my ledger somewhere in the deep dark, north and east. The door code is in it. Echo around.' },
-        { s: 'Shuka', t: 'Here, my chalk note. People keep mixing up their b\'s. It makes me itch.' },
+        { s: 'Suki', t: 'Don\'t stare. Yes, eight fingers on each hand. Sixteen in all. So naturally I count in sixteens.' },
+        { s: 'Suki', t: 'Ten is A. Eleven is B. Fifteen is F. Sixteen? That\'s "10". Obviously.' },
+        { s: 'Suki', t: 'I dropped my ledger somewhere in the deep dark, north and east. The door code is in it. Echo around.' },
+        { s: 'Suki', t: 'Here, my chalk note. People keep mixing up their b\'s. It makes me itch.' },
         { give: 'shuka_note' }
       ],
-      again: [{ s: 'Shuka', t: 'Every hex digit is four bits. Four! Like... a quarter of my fingers. Never mind.' }] },
+      again: [{ s: 'Suki', t: 'Every hex digit is four bits. Four! Like... a quarter of my fingers. Never mind.' }] },
 
-    { type: 'npc', id: 'lohit', model: 'guard', label: 'Lohit, lamp-miner', x: -20, z: 1,
+    { type: 'npc', id: 'lohit', model: 'guard', label: 'Leo, lamp-miner', x: -20, z: 1,
       talk: [
-        { s: 'Lohit', t: 'Lohit. Lamp-miner. I talk to the village through that copper pipe. Ten voices at once, on a good day.' },
-        { s: 'Lohit', t: 'Found a glass thread in the rock. Fibre, the weavers call it. Thousands of voices, kilometres long.' },
-        { s: 'Lohit', t: 'But splicing it in means cutting the copper for one night. The deep crew below couldn\'t call up till dawn.' },
-        { choice: { prompt: 'Lohit: "Splice the glass in now, or wait until the deep crew comes up?"', options: [
+        { s: 'Leo', t: 'Leo. Lamp-miner. I talk to the village through that copper pipe. Ten voices at once, on a good day.' },
+        { s: 'Leo', t: 'Found a glass thread in the rock. Fibre, the weavers call it. Thousands of voices, kilometres long.' },
+        { s: 'Leo', t: 'But splicing it in means cutting the copper for one night. The deep crew below couldn\'t call up till dawn.' },
+        { choice: { prompt: 'Leo: "Splice the glass in now, or wait until the deep crew comes up?"', options: [
           { text: 'Wait for a planned quiet window.', vigilance: 1, seeds: 1, set: { l02_waited: true },
-            reply: [{ s: 'Lohit', t: 'Patient. Real network folk call that a maintenance window: plan the outage, warn people. Take a seed.' }] },
+            reply: [{ s: 'Leo', t: 'Patient. Real network folk call that a maintenance window: plan the outage, warn people. Take a seed.' }] },
           { text: 'Splice now. I\'ll run their messages by hand.', harmony: 1, set: { l02_runner: true },
-            reply: [{ s: 'Lohit', t: 'Ha! A human cable. The deep crew will sing about you. Badly, but loudly.' }] }
+            reply: [{ s: 'Leo', t: 'Ha! A human cable. The deep crew will sing about you. Badly, but loudly.' }] }
         ] } }
       ],
       again: [
         { if: 'l02_waited',
-          then: [{ s: 'Lohit', t: 'Window\'s booked for the new moon. Everybody warned. Proper.' }],
-          else: [{ s: 'Lohit', t: 'Copper\'s cut, glass is in. Fastest pipe on Meru, and I\'ve got the blisters to prove it.' }] }
+          then: [{ s: 'Leo', t: 'Window\'s booked for the new moon. Everybody warned. Proper.' }],
+          else: [{ s: 'Leo', t: 'Copper\'s cut, glass is in. Fastest pipe on Lumen, and I\'ve got the blisters to prove it.' }] }
       ] },
 
     // ---------- trials ----------
@@ -95,8 +95,8 @@ GAME.registerLevel({
       objective: 'Echo and wake the four sleeping crystals',
       learn: { title: 'Echo = ping', text: 'Your Echo is the real "ping" tool: send a small ICMP echo request, and anything alive sends back an echo reply. Engineers ping to ask "are you there?" and to measure the round-trip time in ms.' } },
 
-    { type: 'station', id: 'shuka_abacus', model: 'altar', label: 'Shuka\'s sixteen-bead abacus', x: 20, z: -4,
-      objective: 'Learn Shuka\'s sixteen-count: hex',
+    { type: 'station', id: 'shuka_abacus', model: 'altar', label: 'Suki\'s sixteen-bead abacus', x: 20, z: -4,
+      objective: 'Learn Suki\'s sixteen-count: hex',
       teach: [
         { t: 'Long rows of bits are hard to read. HEX counts to sixteen: 0–9, then A B C D E F (A = 10 … F = 15).',
           d: { type: 'table', rows: [['Binary', 'Hex', 'Decimal'], ['0000', '0', '0'], ['1001', '9', '9'], ['1010', 'A', '10'], ['1111', 'F', '15']] } },
@@ -115,7 +115,7 @@ GAME.registerLevel({
         { t: 'Bits must travel as something physical. Copper wire: electrical pulses. Fibre: flashes of light in glass. Radio: invisible waves.' },
         { t: 'Copper is cheap; an Ethernet run is up to 100 m. Fibre runs for kilometres and ignores electrical noise. Radio needs no wire, but walls weaken it.' }
       ],
-      challenge: { kind: 'sort', q: 'Lohit\'s crates got mixed up. Which carrier does each describe?',
+      challenge: { kind: 'sort', q: 'Leo\'s crates got mixed up. Which carrier does each describe?',
         buckets: ['Copper', 'Fibre', 'Radio'],
         items: [['Electrical pulses in a metal wire', 0], ['Ethernet cable from desk to wall', 0],
                 ['Flashes of light inside glass', 1], ['Undersea cable between continents', 1],
@@ -141,10 +141,10 @@ GAME.registerLevel({
       learn: { title: 'Bandwidth vs latency', text: 'Bandwidth = how much data per second (pipe width, Mbps). Latency = how long data takes to arrive (pipe length, ms). A satellite link can be wide but laggy. Games want low latency; downloads want bandwidth.' } },
 
     // ---------- clues ----------
-    { type: 'clue', id: 'shuka_note', virtual: true, title: 'Shuka\'s chalk note',
+    { type: 'clue', id: 'shuka_note', virtual: true, title: 'Suki\'s chalk note',
       text: 'Small b = bit. Big B = Byte. One Byte is 8 bits. People who mix them up deserve slow downloads. — S.' },
-    { type: 'clue', id: 'hex_ledger', model: 'scroll', label: 'Shuka\'s lost ledger', x: 26, z: -27, hidden: 'echo',
-      title: 'Shuka\'s lost ledger', text: 'Page 10 (that\'s sixteen to you): "The cave door\'s number is 9A, written in hex. Set it in light, eight crystals wide."' },
+    { type: 'clue', id: 'hex_ledger', model: 'scroll', label: 'Suki\'s lost ledger', x: 26, z: -27, hidden: 'echo',
+      title: 'Suki\'s lost ledger', text: 'Page 10 (that\'s sixteen to you): "The cave door\'s number is 9A, written in hex. Set it in light, eight crystals wide."' },
     { type: 'clue', id: 'miners_tally', model: 'scroll', label: 'Scratches on the wall', x: -26, z: 9, hidden: 'echo',
       title: 'Deep crew\'s tally', text: 'Crates of salt brought up, scratched in light and dark: ○●●○ ○●○○  (● = lit, ○ = dark)' },
     { type: 'clue', id: 'tunnel_race', model: 'scroll', label: 'Chalk race results', x: 5.5, z: -7,
@@ -190,12 +190,12 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -27, title: 'The Door of Light and Dark',
     intro: [
-      { s: 'Ānvi', t: 'The cave door. It speaks in bits, of course. Four locks.' },
-      { s: 'Dhvani', t: 'Did you echo every corner? Every corner... corner...' }
+      { s: 'Mira', t: 'The cave door. It speaks in bits, of course. Four locks.' },
+      { s: 'Ola', t: 'Did you echo every corner? Every corner... corner...' }
     ],
     locks: [
       { name: 'The Ledger Lock', clues: ['hex_ledger'],
-        challenge: { kind: 'bits', q: 'Shuka\'s ledger gives the door number in hex. Set the 8 crystals to match it.', target: 154, width: 8,
+        challenge: { kind: 'bits', q: 'Suki\'s ledger gives the door number in hex. Set the 8 crystals to match it.', target: 154, width: 8,
           hint: 'Split it: 9 is one 4-bit group, A is the next. 9 = 1001, A = 1010.',
           why: 'Each hex digit is exactly 4 bits: 9 = 1001, A = 1010. So 9A = 1001 1010 = 128+16+8+2 = 154.' } },
       { name: 'The Tally Lock', clues: ['miners_tally'],
@@ -210,7 +210,7 @@ GAME.registerLevel({
           hint: 'Latency = how soon the FIRST word arrives. Bandwidth = how fast the WHOLE load flows.',
           why: 'North\'s first word came sooner (5 ms): lower latency. East moved the whole scroll faster: more bandwidth. Two different things!' } },
       { name: 'The Byte Lock', clues: ['shuka_note'],
-        challenge: { kind: 'input', q: 'The cave link runs at 100 Mbps. Shuka\'s scroll is 100 MB. Ignoring overhead, how many seconds to send it?',
+        challenge: { kind: 'input', q: 'The cave link runs at 100 Mbps. Suki\'s scroll is 100 MB. Ignoring overhead, how many seconds to send it?',
           answers: ['8', '8s', '8sec', '8secs', '8seconds', 'eight'], placeholder: 'seconds',
           hint: 'Big B is a Byte, small b is a bit. Turn the megabytes into megabits first.',
           why: '100 MB × 8 = 800 megabits. 800 Mb ÷ 100 Mb per second = 8 seconds. Mind the b!' } }

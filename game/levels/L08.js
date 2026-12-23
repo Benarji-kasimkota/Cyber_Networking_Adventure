@@ -10,16 +10,16 @@ GAME.registerLevel({
   start: [0, 27],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Lake of Twin Ferries. Two boatmen carry everything that crosses the Transport floor.' },
-    { s: 'Ānvi', t: 'Tarak runs TCP: careful, counted, confirmed. Uddhav runs UDP: fast, fearless, never looks back.' },
-    { s: 'Ānvi', t: 'On the far shore, every boat lands at a numbered berth. Those berths are ports.' },
-    { s: 'Ānvi', t: 'Two ways across, {name}: the winding west causeway, or the straight east one where the waves hit hard.' }
+    { s: 'Mira', t: 'The Lake of Twin Ferries. Two boatmen carry everything that crosses the Transport floor.' },
+    { s: 'Mira', t: 'Tess runs TCP: careful, counted, confirmed. Uma runs UDP: fast, fearless, never looks back.' },
+    { s: 'Mira', t: 'On the far shore, every boat lands at a numbered berth. Those berths are ports.' },
+    { s: 'Mira', t: 'Two ways across, {name}: the winding west causeway, or the straight east one where the waves hit hard.' }
   ],
   outro: [
-    { s: 'Tarak', t: 'Crate five confirmed. Connection closed politely: FIN, ACK, FIN, ACK. Beautiful.' },
-    { s: 'Uddhav', t: 'And I delivered nine hundred songs while he did that. Most of them, anyway!' },
-    { s: 'Ānvi', t: 'You know when to trust a careful ferry and when speed matters more. And which berth is which.' },
-    { s: 'Ānvi', t: 'Next, the Library of Names. Nobody remembers berth numbers and addresses. They remember names.' }
+    { s: 'Tess', t: 'Crate five confirmed. Connection closed politely: FIN, ACK, FIN, ACK. Beautiful.' },
+    { s: 'Uma', t: 'And I delivered nine hundred songs while he did that. Most of them, anyway!' },
+    { s: 'Mira', t: 'You know when to trust a careful ferry and when speed matters more. And which berth is which.' },
+    { s: 'Mira', t: 'Next, the Library of Names. Nobody remembers berth numbers and addresses. They remember names.' }
   ],
   entities: [
     // ---------- the lake (walls) and the two causeways ----------
@@ -37,28 +37,28 @@ GAME.registerLevel({
       text: 'UDP CAUSEWAY. Straight and fast. Waves hit. Nobody stops to check if you made it.' },
 
     // ---------- south shore: the two ferrymen ----------
-    { type: 'npc', id: 'tarak', model: 'fisher', label: 'Tarak of the TCP Ferry', x: -12, z: 19,
+    { type: 'npc', id: 'tarak', model: 'fisher', label: 'Tess of the TCP Ferry', x: -12, z: 19,
       talk: [
-        { s: 'Tarak', t: 'Tarak, TCP Ferry. First we greet: SYN, SYN-ACK, ACK. Then every crate is numbered and confirmed. Lose one? I row back.' },
-        { s: 'Tarak', t: 'But today strangers shout SYN, I shout SYN-ACK... and they never shout back.' },
-        { s: 'Tarak', t: 'Each half-finished greeting holds a berth open. My berths are full of ghosts.' },
-        { s: 'Ānvi', t: 'A SYN flood. Fake senders fill a server\'s waiting list until real visitors can\'t get in.' },
-        { choice: { prompt: 'Festival pilgrims are queuing at Tarak\'s dock. What should he do?', options: [
+        { s: 'Tess', t: 'Tess, TCP Ferry. First we greet: SYN, SYN-ACK, ACK. Then every crate is numbered and confirmed. Lose one? I row back.' },
+        { s: 'Tess', t: 'But today strangers shout SYN, I shout SYN-ACK... and they never shout back.' },
+        { s: 'Tess', t: 'Each half-finished greeting holds a berth open. My berths are full of ghosts.' },
+        { s: 'Mira', t: 'A SYN flood. Fake senders fill a server\'s waiting list until real visitors can\'t get in.' },
+        { choice: { prompt: 'Festival pilgrims are queuing at Tess\'s dock. What should he do?', options: [
           { text: 'Bar the dock. Only known regulars today.', vigilance: 1, set: { l08_dock_barred: true }, clue: 'tarak_logbook',
             reply: [
-              { s: 'Tarak', t: 'Gates barred. The ghosts fade, and so do the pilgrims. Here, my logbook: it shows who was knocking.' },
-              { s: 'Ānvi', t: 'Safe, but you just denied service to yourself. Real servers use SYN cookies to stay open.' }] },
+              { s: 'Tess', t: 'Gates barred. The ghosts fade, and so do the pilgrims. Here, my logbook: it shows who was knocking.' },
+              { s: 'Mira', t: 'Safe, but you just denied service to yourself. Real servers use SYN cookies to stay open.' }] },
           { text: 'Keep it open. The pilgrims must cross.', harmony: 1, seeds: 1, set: { l08_dock_open: true },
             reply: [
-              { s: 'Tarak', t: 'Open it is. Half my berths stay jammed, but the pilgrims make the festival. One left you a lotus seed.' },
-              { s: 'Ānvi', t: 'The real fix is SYN cookies: answer without reserving a berth until the third shout arrives.' }] }
+              { s: 'Tess', t: 'Open it is. Half my berths stay jammed, but the pilgrims make the festival. One left you a lotus seed.' },
+              { s: 'Mira', t: 'The real fix is SYN cookies: answer without reserving a berth until the third shout arrives.' }] }
         ] } }
       ],
       again: [
-        { if: 'l08_dock_barred', then: [{ s: 'Tarak', t: 'Dock barred, logbook full. Next time: SYN cookies. I\'m learning.' }],
-          else: [{ s: 'Tarak', t: 'Still jammed. Still open. Still counting. Crate five, though, still missing.' }] }
+        { if: 'l08_dock_barred', then: [{ s: 'Tess', t: 'Dock barred, logbook full. Next time: SYN cookies. I\'m learning.' }],
+          else: [{ s: 'Tess', t: 'Still jammed. Still open. Still counting. Crate five, though, still missing.' }] }
       ] },
-    { type: 'clue', id: 'tarak_logbook', virtual: true, title: 'Tarak\'s logbook', text: 'Hundreds of SYNs, each from a different made-up sender. Not one third shout. "Spoofed sources," Ānvi wrote in the margin.' },
+    { type: 'clue', id: 'tarak_logbook', virtual: true, title: 'Tess\'s logbook', text: 'Hundreds of SYNs, each from a different made-up sender. Not one third shout. "Spoofed sources," Mira wrote in the margin.' },
     { type: 'station', id: 'handshake', model: 'bell', label: 'The Greeting Bell', x: -22, z: 21,
       objective: 'Ring the TCP handshake',
       teach: [
@@ -67,7 +67,7 @@ GAME.registerLevel({
         { t: 'Each side picks a starting sequence number. Every byte is numbered; the other side ACKs what it got, so gaps are noticed.',
           d: { type: 'seq', actors: ['Client', 'Server'], msgs: [[0, 1, 'SYN seq=100'], [1, 0, 'SYN-ACK seq=300 ack=101'], [0, 1, 'ACK ack=301']] } }
       ],
-      challenge: { kind: 'fields', q: 'Tarak\'s shouts across the lake. Pick the TCP flag for each moment.',
+      challenge: { kind: 'fields', q: 'Tess\'s shouts across the lake. Pick the TCP flag for each moment.',
         fields: [
           { label: 'Shout 1: client asks to connect', options: ['SYN', 'SYN-ACK', 'ACK', 'FIN', 'RST'], answer: 0 },
           { label: 'Shout 2: server agrees', options: ['SYN', 'SYN-ACK', 'ACK', 'FIN', 'RST'], answer: 1 },
@@ -79,10 +79,10 @@ GAME.registerLevel({
         why: 'SYN, SYN-ACK, ACK opens a connection. FIN closes it politely. RST tears it down at once; a closed port answers a SYN with RST.' },
       learn: { title: 'TCP three-way handshake', text: 'SYN → SYN-ACK → ACK, and the connection is open. Both sides agree on starting sequence numbers so every byte can be counted. FIN closes gracefully, RST aborts. Port scanners like nmap read these replies to tell open from closed.' } },
     { type: 'courier', id: 'resent_crate', model: 'chest', label: 'Crate #5 (resent)', x: -6, z: 14,
-      objective: 'Carry the resent crate #5 to Sundari', item: 'Crate #5, sent again', to: 'sundari',
+      objective: 'Carry the resent crate #5 to Sunny', item: 'Crate #5, sent again', to: 'sundari',
       learn: { title: 'Retransmission', text: 'TCP numbers every byte. The receiver ACKs the next number it expects. If no ACK comes in time, or the same ACK repeats (duplicate ACKs), the sender resends the missing piece. UDP never does this.' } },
-    { type: 'clue', id: 'tarak_tally', model: 'scroll', label: 'Tarak\'s tally board', x: -17, z: 15,
-      title: 'Sundari\'s shouted replies', text: 'In order: ACK 2, ACK 3, ACK 4, ACK 5, ACK 5, ACK 5, ACK 5. (Tarak\'s note: ACK n means "got everything before n, send n next".)' },
+    { type: 'clue', id: 'tarak_tally', model: 'scroll', label: 'Tess\'s tally board', x: -17, z: 15,
+      title: 'Sunny\'s shouted replies', text: 'In order: ACK 2, ACK 3, ACK 4, ACK 5, ACK 5, ACK 5, ACK 5. (Tess\'s note: ACK n means "got everything before n, send n next".)' },
     { type: 'station', id: 'which_ferry', model: 'altar', label: 'The Booking Stone', x: 0, z: 18,
       objective: 'Book every cargo on the right ferry',
       teach: [
@@ -97,30 +97,30 @@ GAME.registerLevel({
         hint: 'Would a missing piece break it? TCP. Would waiting for a resend ruin it? UDP.',
         why: 'If every byte must arrive, choose TCP. If late is as bad as lost (voice, games, live video), UDP wins: no waiting for resends.' },
       learn: { title: 'TCP vs UDP', text: 'TCP: connection-oriented, reliable, ordered, slower. Web, email, SSH, file transfer. UDP: connectionless, no guarantees, tiny 8-byte header, fast. Voice, video calls, games, most DNS queries. (Newer HTTP/3 even builds reliability on top of UDP.)' } },
-    { type: 'npc', id: 'uddhav', model: 'merchant', label: 'Uddhav of the UDP Ferry', x: 12, z: 19,
+    { type: 'npc', id: 'uddhav', model: 'merchant', label: 'Uma of the UDP Ferry', x: 12, z: 19,
       talk: [
-        { s: 'Uddhav', t: 'Uddhav! UDP Ferry! No greetings, no counting, no looking back. CATCH!' },
-        { s: 'Uddhav', t: 'Lost a crate? Who cares! In a live song, a late note is worse than a missing one.' },
-        { s: 'Uddhav', t: 'Video calls, games, voice, quick DNS questions: they all ride with me. Eight-byte header. Light as a feather.' },
-        { s: 'Uddhav', t: 'Tarak calls me reckless. I call him a ferry that sends thank-you notes for its thank-you notes.' },
-        { if: 'l07_inspected', then: [{ s: 'Uddhav', t: 'Heard you made Kavach open every seal at the Tower. Glad I don\'t do seals.' }] }
+        { s: 'Uma', t: 'Uma! UDP Ferry! No greetings, no counting, no looking back. CATCH!' },
+        { s: 'Uma', t: 'Lost a crate? Who cares! In a live song, a late note is worse than a missing one.' },
+        { s: 'Uma', t: 'Video calls, games, voice, quick DNS questions: they all ride with me. Eight-byte header. Light as a feather.' },
+        { s: 'Uma', t: 'Tess calls me reckless. I call him a ferry that sends thank-you notes for its thank-you notes.' },
+        { if: 'l07_inspected', then: [{ s: 'Uma', t: 'Heard you made Kip open every seal at the Tower. Glad I don\'t do seals.' }] }
       ],
-      again: [{ s: 'Uddhav', t: 'Try the east causeway! Straight and fast. If a wave hits you... well. That\'s UDP.' }] },
+      again: [{ s: 'Uma', t: 'Try the east causeway! Straight and fast. If a wave hits you... well. That\'s UDP.' }] },
     { type: 'clue', id: 'socket_slip', model: 'scroll', label: 'Dropped ferry ticket', x: 22, z: 25,
       title: 'Ferry ticket stub', text: 'TCP crossing · from 192.168.1.20:51544 · to 203.0.113.80:443' },
     { type: 'clue', id: 'uddhav_note', model: 'scroll', label: 'Chalk on a buoy', x: 27, z: 2, hidden: 'echo',
-      title: 'Uddhav\'s chalk', text: '"Port 53 crates: quick DNS questions ride with ME. Huge answers and whole-zone copies? Tarak takes those, on TCP 53."' },
+      title: 'Uma\'s chalk', text: '"Port 53 crates: quick DNS questions ride with ME. Huge answers and whole-zone copies? Tess takes those, on TCP 53."' },
 
     // ---------- north shore: the berths ----------
-    { type: 'npc', id: 'sundari', model: 'elder', label: 'Sundari of the Berths', x: 0, z: -11,
+    { type: 'npc', id: 'sundari', model: 'elder', label: 'Sunny of the Berths', x: 0, z: -11,
       talk: [
-        { s: 'Sundari', t: 'Sundari, keeper of the berths. Every boat lands at a numbered berth. Your Ānvi calls them ports.' },
-        { s: 'Sundari', t: 'The house is the IP address. The berth is the port. Together? A socket. Write it 203.0.113.80:443.' },
-        { if: 'l06_route_hijacked', then: [{ s: 'Sundari', t: 'Word from the rivers: someone let Dhuli steal routes. Parcels still wash up here soggy.' }],
-          else: [{ if: 'l06_checked_registry', then: [{ s: 'Sundari', t: 'River folk say a sharp messenger caught Dhuli\'s lie. Was that you? Hm. Good.' }] }] },
-        { s: 'Sundari', t: 'Tarak\'s crate number five never arrived. Typical. He\'ll have resent it, if someone rows it over.' }
+        { s: 'Sunny', t: 'Sunny, keeper of the berths. Every boat lands at a numbered berth. Your Mira calls them ports.' },
+        { s: 'Sunny', t: 'The house is the IP address. The berth is the port. Together? A socket. Write it 203.0.113.80:443.' },
+        { if: 'l06_route_hijacked', then: [{ s: 'Sunny', t: 'Word from the rivers: someone let Dhuli steal routes. Parcels still wash up here soggy.' }],
+          else: [{ if: 'l06_checked_registry', then: [{ s: 'Sunny', t: 'River folk say a sharp messenger caught Dhuli\'s lie. Was that you? Hm. Good.' }] }] },
+        { s: 'Sunny', t: 'Tess\'s crate number five never arrived. Typical. He\'ll have resent it, if someone rows it over.' }
       ],
-      again: [{ s: 'Sundari', t: 'Ports 0 to 1023 are the old families. Above 49152, any traveller may moor for the night.' }] },
+      again: [{ s: 'Sunny', t: 'Ports 0 to 1023 are the old families. Above 49152, any traveller may moor for the night.' }] },
     { type: 'pads', id: 'berth_plates', label: 'Mail Berths', x: 0, z: -17, values: [21, 22, 25, 53, 80, 110, 143, 443], target: 168,
       prompt: 'Light two berths: where mail servers hand mail along (SMTP), and where you read mail kept on the server (IMAP).',
       objective: 'Light the two mail berths',
@@ -153,7 +153,7 @@ GAME.registerLevel({
         why: 'Server socket: 203.0.113.80:443. Yours: 192.168.1.20:51544. The pair (plus TCP) names this one conversation.' },
       learn: { title: 'Sockets & ephemeral ports', text: 'Socket = IP:port. A server listens on a fixed port (443); each client connection uses a short-lived ephemeral port, so one laptop can hold many connections to the same server at once.' } },
     { type: 'clue', id: 'berth_ledger', model: 'scroll', label: 'Night ledger', x: 26, z: -27, hidden: 'echo',
-      title: 'Sundari\'s night ledger', text: '"Berths left open to the whole lake after dark: 22, 23, 443."' },
+      title: 'Sunny\'s night ledger', text: '"Berths left open to the whole lake after dark: 22, 23, 443."' },
 
     // ---------- hazards ----------
     { type: 'hazard', id: 'ghost_syn', kind: 'spoof', path: [[-27, 27], [-8, 25]], speed: 2.5, radius: 0.8 },
@@ -196,12 +196,12 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -27, title: 'The Harbour Toll-House',
     intro: [
-      { s: 'Sundari', t: 'The toll-house. Five locks, five questions every harbour clerk must answer.' },
-      { s: 'Ānvi', t: 'Read your satchel, {name}. The tally, the ticket, the chalk and the ledger all matter.' }
+      { s: 'Sunny', t: 'The toll-house. Five locks, five questions every harbour clerk must answer.' },
+      { s: 'Mira', t: 'Read your satchel, {name}. The tally, the ticket, the chalk and the ledger all matter.' }
     ],
     locks: [
       { name: 'The Duplicate Shouts', clues: ['tarak_tally'],
-        challenge: { kind: 'input', q: 'Read Sundari\'s replies on the tally. Which crate number must Tarak send again?', answers: ['5', 'five', '#5'], placeholder: 'crate number',
+        challenge: { kind: 'input', q: 'Read Sunny\'s replies on the tally. Which crate number must Tess send again?', answers: ['5', 'five', '#5'], placeholder: 'crate number',
           hint: 'She kept asking for the same number. What was she still waiting for?',
           why: 'ACK 5 again and again means crate 5 never came, though later ones did. Three duplicate ACKs trigger TCP\'s fast retransmit.' } },
       { name: 'The Ticket Stub', clues: ['socket_slip'],
@@ -221,7 +221,7 @@ GAME.registerLevel({
       { name: 'The Chalk Buoy', clues: ['uddhav_note'],
         challenge: { kind: 'choice', q: 'Which ferry carries DNS on port 53?',
           options: ['Only UDP', 'Only TCP', 'UDP for most queries; TCP for big answers and zone transfers'], answer: 2,
-          hint: 'Uddhav\'s chalk says he doesn\'t carry everything.',
+          hint: 'Uma\'s chalk says he doesn\'t carry everything.',
           why: 'DNS uses UDP 53 for normal lookups and TCP 53 when an answer is too big or a whole zone is copied (AXFR).' } },
       { name: 'The Farewell Knot',
         challenge: { kind: 'order', q: 'Tie the polite farewell. Order the shouts that close a TCP connection.',

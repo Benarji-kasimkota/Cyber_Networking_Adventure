@@ -9,15 +9,15 @@ GAME.registerLevel({
   start: [0, 28],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Scouts\' Ridge. Thin air, long views. From here you can see every wall of the Sky Fort below.' },
-    { s: 'Ānvi', t: 'The Sky Council wants its walls tested before Vritra tests them. Professionals call that a penetration test.' },
-    { s: 'Ānvi', t: 'Rule one: no writ, no test. Fetch the signed writ beside Emissary Uṣas and carry it to the scouts\' camp.' },
-    { s: 'Ānvi', t: 'Every host you touch here belongs to the Council: 10.20.0.0/24. Nothing else. The path zig-zags down the terraces.' }
+    { s: 'Mira', t: 'The Scouts\' Ridge. Thin air, long views. From here you can see every wall of the Sky Fort below.' },
+    { s: 'Mira', t: 'The Sky Council wants its walls tested before Hush tests them. Professionals call that a penetration test.' },
+    { s: 'Mira', t: 'Rule one: no writ, no test. Fetch the signed writ beside Emissary Elio and carry it to the scouts\' camp.' },
+    { s: 'Mira', t: 'Every host you touch here belongs to the Council: 10.20.0.0/24. Nothing else. The path zig-zags down the terraces.' }
   ],
   outro: [
-    { s: 'Ānvi', t: 'You mapped the fort without touching one thing you were not allowed to. Scouts call that a clean run.' },
-    { s: 'Bhṛṅga', t: 'Ports, versions, and a crusty old Apache 2.4.49! Tomorrow we walk into the labyrinth and PROVE it. Quietly.' },
-    { s: 'Ānvi', t: 'Prove it, report it, help them fix it. A finding nobody fixes is just gossip.' }
+    { s: 'Mira', t: 'You mapped the fort without touching one thing you were not allowed to. Scouts call that a clean run.' },
+    { s: 'Bex', t: 'Ports, versions, and a crusty old Apache 2.4.49! Tomorrow we walk into the labyrinth and PROVE it. Quietly.' },
+    { s: 'Mira', t: 'Prove it, report it, help them fix it. A finding nobody fixes is just gossip.' }
   ],
   entities: [
     // ---------- terraces: walk east, then west, then down the middle ----------
@@ -27,57 +27,57 @@ GAME.registerLevel({
     { type: 'wall', from: [4, -22], to: [32, -22], h: 1.5 },
 
     // ---------- people ----------
-    { type: 'npc', id: 'usas', model: 'elder', label: 'Emissary Uṣas', x: -7, z: 24,
+    { type: 'npc', id: 'usas', model: 'elder', label: 'Emissary Elio', x: -7, z: 24,
       talk: [
-        { s: 'Uṣas', t: 'Messenger. I am Uṣas, emissary of the Sky Council. Everything I approve gets a stamp. Stamp.' },
-        { s: 'Uṣas', t: 'That writ is your permission. Without it, scanning the fort is a crime, not a test.' },
-        { s: 'Uṣas', t: 'Laws like the US Computer Fraud and Abuse Act and the UK Computer Misuse Act say so. Realms agree.' },
-        { s: 'Uṣas', t: 'Carry the writ to Bhṛṅga at the scouts\' camp, east along this terrace. I only have four copies. Stamp.' }
+        { s: 'Elio', t: 'Messenger. I am Elio, emissary of the Sky Council. Everything I approve gets a stamp. Stamp.' },
+        { s: 'Elio', t: 'That writ is your permission. Without it, scanning the fort is a crime, not a test.' },
+        { s: 'Elio', t: 'Laws like the US Computer Fraud and Abuse Act and the UK Computer Misuse Act say so. Realms agree.' },
+        { s: 'Elio', t: 'Carry the writ to Bex at the scouts\' camp, east along this terrace. I only have four copies. Stamp.' }
       ],
-      again: [{ s: 'Uṣas', t: 'Scope, window, techniques, contacts. Read the writ. Then read it again. Stamp.' }] },
+      again: [{ s: 'Elio', t: 'Scope, window, techniques, contacts. Read the writ. Then read it again. Stamp.' }] },
 
-    { type: 'npc', id: 'bhringa', model: 'guard', label: 'Bhṛṅga, Scout', x: 22, z: 10,
+    { type: 'npc', id: 'bhringa', model: 'guard', label: 'Bex, Scout', x: 22, z: 10,
       talk: [
-        { s: 'Bhṛṅga', t: 'SHH! I am being stealthy. I am the stealthiest scout on the ridge. EVERYONE says so. Loudly.' },
-        { s: 'Bhṛṅga', t: 'Scouting comes in two flavours. Passive: learn without touching the target. Active: knock on its doors.' },
-        { s: 'Bhṛṅga', t: 'Old Lekhā does the passive kind, with books. I do the active kind, with nmap. Quietly! Mostly.' },
-        { s: 'Bhṛṅga', t: 'See the plates by the cliff? That is the flags byte every TCP packet carries. Light what an open door says back.' }
+        { s: 'Bex', t: 'SHH! I am being stealthy. I am the stealthiest scout on the ridge. EVERYONE says so. Loudly.' },
+        { s: 'Bex', t: 'Scouting comes in two flavours. Passive: learn without touching the target. Active: knock on its doors.' },
+        { s: 'Bex', t: 'Old Libby does the passive kind, with books. I do the active kind, with nmap. Quietly! Mostly.' },
+        { s: 'Bex', t: 'See the plates by the cliff? That is the flags byte every TCP packet carries. Light what an open door says back.' }
       ],
-      again: [{ s: 'Bhṛṅga', t: 'Open door: SYN-ACK. Closed: RST. Silence: filtered. I could scout in my sleep. I often do.' }] },
+      again: [{ s: 'Bex', t: 'Open door: SYN-ACK. Closed: RST. Silence: filtered. I could scout in my sleep. I often do.' }] },
 
-    { type: 'npc', id: 'lekha', model: 'scribe', label: 'Lekhā of the Open Books', x: -22, z: 11,
+    { type: 'npc', id: 'lekha', model: 'scribe', label: 'Libby of the Open Books', x: -22, z: 11,
       talk: [
-        { s: 'Lekhā', t: 'Lekhā. No, not the post-runner from the Hall of Numbers. Two Lekhās on one mountain: that is why addresses exist.' },
-        { s: 'Lekhā', t: 'I never knock on doors, child. I read what the door already told the world: OSINT. Whois, job adverts, cert logs, Shodan.' },
-        { s: 'Lekhā', t: 'The fort spilled half its secrets before you came. Defenders should read these books about themselves. Attackers will.' }
+        { s: 'Libby', t: 'Libby. Not Lena from the Hall of Numbers, though people mix us up. That is why addresses exist.' },
+        { s: 'Libby', t: 'I never knock on doors, child. I read what the door already told the world: OSINT. Whois, job adverts, cert logs, Shodan.' },
+        { s: 'Libby', t: 'The fort spilled half its secrets before you came. Defenders should read these books about themselves. Attackers will.' }
       ],
-      again: [{ s: 'Lekhā', t: 'Passive means the target never sees you looking. Everything is written somewhere, dear.' }] },
+      again: [{ s: 'Libby', t: 'Passive means the target never sees you looking. Everything is written somewhere, dear.' }] },
 
-    { type: 'npc', id: 'nila', model: 'monk', label: 'Nīlā, Valley Healer', x: -26, z: -15,
+    { type: 'npc', id: 'nila', model: 'monk', label: 'Nina, Valley Healer', x: -26, z: -15,
       talk: [
-        { s: 'Nīlā', t: 'I am Nīlā, healer of the valley clinic. Our network is old, and Vritra\'s plagues love old things.' },
-        { s: 'Nīlā', t: 'We can never afford a test. You have nmap, a scanner, a writ... could you scan us too? Just tonight?' },
+        { s: 'Nina', t: 'I am Nina, healer of the valley clinic. Our network is old, and Hush\'s plagues love old things.' },
+        { s: 'Nina', t: 'We can never afford a test. You have nmap, a scanner, a writ... could you scan us too? Just tonight?' },
         { choice: { prompt: 'The clinic (10.99.0.0/16) is NOT in the writ. What do you do?', options: [
           { text: 'Scan the clinic tonight, off the books', harmony: 1, vigilance: -1, set: { l22_offbook: true },
             reply: [
-              { s: 'Nīlā', t: 'Oh, bless you!' },
-              { s: 'Ānvi', t: 'Kindly meant, and still unauthorised. If a clinic device crashes from your scan, no writ covers you.' }
+              { s: 'Nina', t: 'Oh, bless you!' },
+              { s: 'Mira', t: 'Kindly meant, and still unauthorised. If a clinic device crashes from your scan, no writ covers you.' }
             ] },
           { text: 'Refuse: the writ is the line', vigilance: 1, harmony: -1, set: { l22_refused_clinic: true },
             reply: [
-              { s: 'Nīlā', t: 'I understand. I do not like it, but I understand.' },
-              { s: 'Ānvi', t: 'Hard, and right. Scope protects them too: an aggressive scan can knock over fragile medical devices.' }
+              { s: 'Nina', t: 'I understand. I do not like it, but I understand.' },
+              { s: 'Mira', t: 'Hard, and right. Scope protects them too: an aggressive scan can knock over fragile medical devices.' }
             ] },
-          { text: 'Teach Nīlā to scan her own clinic with OpenVAS', harmony: 1, seeds: 1, set: { l22_taught_nila: true },
+          { text: 'Teach Nina to scan her own clinic with OpenVAS', harmony: 1, seeds: 1, set: { l22_taught_nila: true },
             reply: [
-              { s: 'Nīlā', t: 'My network, my scan, my permission! Like learning to take my own pulse. Here, a lotus seed.' },
-              { s: 'Ānvi', t: 'Owners may test what they own. Free scanners like OpenVAS (Greenbone) make it possible. Slowly, in quiet hours.' }
+              { s: 'Nina', t: 'My network, my scan, my permission! Like learning to take my own pulse. Here, a lotus seed.' },
+              { s: 'Mira', t: 'Owners may test what they own. Free scanners like OpenVAS (Greenbone) make it possible. Slowly, in quiet hours.' }
             ] }
         ] } }
       ],
       again: [
-        { if: 'l22_taught_nila', then: [{ s: 'Nīlā', t: 'Scheduled for Sunday, 02:00, when the clinic sleeps. My first scan!' }],
-          else: [{ s: 'Nīlā', t: 'Safe travels, messenger. Mind the wind on the ridge.' }] }
+        { if: 'l22_taught_nila', then: [{ s: 'Nina', t: 'Scheduled for Sunday, 02:00, when the clinic sleeps. My first scan!' }],
+          else: [{ s: 'Nina', t: 'Safe travels, messenger. Mind the wind on the ridge.' }] }
       ] },
 
     // ---------- trial 1: the writ (courier) ----------
@@ -90,7 +90,7 @@ GAME.registerLevel({
       objective: 'Read the writ\'s Rules of Engagement',
       teach: [
         { t: 'The writ sets the Rules of Engagement: which targets (scope), when (the window), how (allowed techniques), and who to call if something breaks.',
-          d: { type: 'table', rows: [['The writ', 'Says'], ['Scope', '10.20.0.0/24 only'], ['Window', '01:00–05:00'], ['Forbidden', 'DoS, social engineering'], ['Contact', 'Emissary Uṣas']] } },
+          d: { type: 'table', rows: [['The writ', 'Says'], ['Scope', '10.20.0.0/24 only'], ['Window', '01:00–05:00'], ['Forbidden', 'DoS, social engineering'], ['Contact', 'Emissary Elio']] } },
         { t: 'Anything not written in scope is OUT of scope. Hands off, even if it looks juicy, even if it is "just one scan".' }
       ],
       challenge: { kind: 'sort', q: 'Check each plan against the writ. In scope or out?',
@@ -110,7 +110,7 @@ GAME.registerLevel({
         { t: 'Passive tools: whois (who registered a domain), Google dorks like site:skyfort.example filetype:pdf, crt.sh certificate logs, Shodan.' },
         { t: 'Shodan is a search engine of devices it already scanned. Active tools: ping sweeps, nmap port scans, banner grabs with nc.' }
       ],
-      challenge: { kind: 'sort', q: 'Lekhā\'s ledger mixes both kinds. Which did the fort NOT see?',
+      challenge: { kind: 'sort', q: 'Libby\'s ledger mixes both kinds. Which did the fort NOT see?',
         buckets: ['Passive', 'Active'],
         items: [['whois skyfort.example', 0], ['Google: site:skyfort.example filetype:pdf', 0], ['Searching Shodan for the fort\'s IP', 0],
           ['Reading the fort\'s job ad: "Apache admin wanted"', 0], ['nmap -sn 10.20.0.0/24 (ping sweep)', 1], ['nc 10.20.0.15 80 (grab the banner)', 1]],
@@ -161,9 +161,9 @@ GAME.registerLevel({
     // ---------- clues ----------
     { type: 'clue', id: 'scan_output', virtual: true, title: 'Spyglass scan of 10.20.0.15', text: '22/tcp open ssh OpenSSH 8.9p1 · 80/tcp open http Apache httpd 2.4.49 · 443/tcp filtered https' },
     { type: 'clue', id: 'cairn_note', model: 'rock', label: 'Scout cairn', x: 28, z: -12, hidden: 'echo',
-      title: 'Note under the cairn', text: 'Bhṛṅga\'s scrawl: "Fort host 10.20.0.15. Only doors 22 and 80 matter. Need their service VERSIONS. Do not forget!!"' },
+      title: 'Note under the cairn', text: 'Bex\'s scrawl: "Fort host 10.20.0.15. Only doors 22 and 80 matter. Need their service VERSIONS. Do not forget!!"' },
     { type: 'clue', id: 'hidden_seal', model: 'scroll', label: 'Wax-sealed scrap', x: -29, z: 27, hidden: 'sight',
-      title: 'The writ\'s hidden seal', text: 'In Cipher-ink under the wax: "Window 01:00–05:00 ONLY. If any fort service fails, stop at once and call Emissary Uṣas."' },
+      title: 'The writ\'s hidden seal', text: 'In Cipher-ink under the wax: "Window 01:00–05:00 ONLY. If any fort service fails, stop at once and call Emissary Elio."' },
     { type: 'clue', id: 'old_map', model: 'scroll', label: 'Tattered map', x: 26, z: 26,
       title: 'A tattered map', text: 'Someone scribbled: "The valley clinic, 10.99.0.0/16, has the weakest doors. Easy findings!" (It is not in the writ.)' },
 
@@ -188,10 +188,10 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -28, title: 'The Scout\'s Cairn',
-    intro: [{ s: 'Ānvi', t: 'The cairn opens only for a scout who can plan a scan, read one, and know when to stop. Four stones.' }],
+    intro: [{ s: 'Mira', t: 'The cairn opens only for a scout who can plan a scan, read one, and know when to stop. Four stones.' }],
     locks: [
       { name: 'The Spyglass Stone', clues: ['cairn_note'],
-        challenge: { kind: 'input', q: 'Bhṛṅga\'s cairn note (Echo finds it east of the spyglass) asks for one scan. Write the nmap command it needs.',
+        challenge: { kind: 'input', q: 'Bex\'s cairn note (Echo finds it east of the spyglass) asks for one scan. Write the nmap command it needs.',
           answers: ['nmap -sV -p 22,80 10.20.0.15', 'nmap -p 22,80 -sV 10.20.0.15', 'nmap -sV -p 80,22 10.20.0.15', 'nmap -p 80,22 -sV 10.20.0.15',
             'nmap -sV 10.20.0.15 -p 22,80', 'nmap -sV 10.20.0.15 -p 80,22', 'nmap 10.20.0.15 -sV -p 22,80', 'nmap 10.20.0.15 -p 22,80 -sV',
             'nmap -sS -sV -p 22,80 10.20.0.15', 'nmap -sV -sS -p 22,80 10.20.0.15', 'nmap 10.20.0.15 -sV -p 80,22', 'nmap 10.20.0.15 -p 80,22 -sV', 'nmap -sS -sV -p 80,22 10.20.0.15', 'nmap -sV -p 22,80 10.20.0.15 -Pn', 'nmap -Pn -sV -p 22,80 10.20.0.15'],
@@ -213,8 +213,8 @@ GAME.registerLevel({
           hint: 'Permission first, paperwork last, and you must look before you leap.',
           why: 'Plan, recon, scan, exploit, post-exploit, report. The report is the product: everything before it is evidence.' } },
       { name: 'The Dawn Stone', clues: ['hidden_seal'],
-        challenge: { kind: 'choice', q: 'It is 05:20. A fort host just stopped answering, and Bhṛṅga wants "one last quick scan". What does the hidden seal demand?',
-          options: ['Scan: it is nearly inside the window', 'Stop testing and call Emissary Uṣas now', 'Scan slower with -T1 so nobody notices', 'Reboot the host yourself'],
+        challenge: { kind: 'choice', q: 'It is 05:20. A fort host just stopped answering, and Bex wants "one last quick scan". What does the hidden seal demand?',
+          options: ['Scan: it is nearly inside the window', 'Stop testing and call Emissary Elio now', 'Scan slower with -T1 so nobody notices', 'Reboot the host yourself'],
           answer: 1,
           hint: 'Cipher Sight (R) reveals the seal\'s scrap in the far corner of the first terrace.',
           why: 'Outside the window AND a service failed: both mean stop. Rules of Engagement always name who to call when something breaks.' } }

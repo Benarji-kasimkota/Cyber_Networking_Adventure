@@ -10,17 +10,17 @@ GAME.registerLevel({
   start: [0, 31],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Tower of Seven Floors. Every message in the Net is wrapped here before it travels.' },
-    { s: 'Ānvi', t: 'Vritra\'s coil knocked out the floor-lamps. Letters are leaving half-dressed and arriving as nonsense.' },
-    { s: 'Ānvi', t: 'Climb, {name}. Light each floor\'s lamp in order, ground floor first. The stairs zigzag; Trace (T) helps.' },
-    { s: 'Ānvi', t: 'Engineers call this tower the OSI model. When something breaks, the first question is always: which floor?' }
+    { s: 'Mira', t: 'The Tower of Seven Floors. Every message in the Net is wrapped here before it travels.' },
+    { s: 'Mira', t: 'Hush\'s coil knocked out the floor-lamps. Letters are leaving half-dressed and arriving as nonsense.' },
+    { s: 'Mira', t: 'Climb, {name}. Light each floor\'s lamp in order, ground floor first. The stairs zigzag; Trace (T) helps.' },
+    { s: 'Mira', t: 'Engineers call this tower the OSI model. When something breaks, the first question is always: which floor?' }
   ],
   outro: [
-    { s: 'Ila', t: 'Seven floors lit! Letters leave properly dressed again. I may weep into an envelope.' },
-    { s: 'Ānvi', t: 'You can name every layer now, its PDU, and the devices that live on it.' },
-    { if: 'l07_inspected', then: [{ s: 'Kavach', t: 'I am keeping the forged seal in a jar. As a lesson. To myself.' }],
-      else: [{ s: 'Kavach', t: 'The healer sent thanks. And I\'m keeping an eye on inner seals from now on.' }] },
-    { s: 'Ānvi', t: 'Next, the Twin Ferries. Floor four\'s two boatmen, TCP and UDP, have never agreed on anything.' }
+    { s: 'Isla', t: 'Seven floors lit! Letters leave properly dressed again. I may weep into an envelope.' },
+    { s: 'Mira', t: 'You can name every layer now, its PDU, and the devices that live on it.' },
+    { if: 'l07_inspected', then: [{ s: 'Kip', t: 'I am keeping the forged seal in a jar. As a lesson. To myself.' }],
+      else: [{ s: 'Kip', t: 'The healer sent thanks. And I\'m keeping an eye on inner seals from now on.' }] },
+    { s: 'Mira', t: 'Next, the Twin Ferries. Floor four\'s two boatmen, TCP and UDP, have never agreed on anything.' }
   ],
   entities: [
     // ---------- the floors: six walls, stairs alternate right / left ----------
@@ -41,26 +41,26 @@ GAME.registerLevel({
     // ---------- Floor 1: Physical ----------
     { type: 'sign', id: 'f1_sign', model: 'banner', label: 'Floor 1 · Physical', x: -3, z: 27.5,
       text: 'FLOOR 1 · PHYSICAL. Raw bits as signals: voltage in copper, light in fibre, radio in air. Cables, connectors, hubs. Unit: bits.' },
-    { type: 'npc', id: 'bhanu', model: 'monk', label: 'Bhanu the Drummer', x: -9, z: 28,
+    { type: 'npc', id: 'bhanu', model: 'monk', label: 'Benny the Drummer', x: -9, z: 28,
       talk: [
-        { s: 'Bhanu', t: 'BOOM. One. tap. Zero. BOOM BOOM. Two ones. I am Bhanu. I AM floor one.' },
-        { s: 'Bhanu', t: 'Upstairs they fuss about meaning. Down here it\'s only signals: voltage in copper, light in glass, waves in air.' },
-        { s: 'Bhanu', t: 'Most broken networks? My floor. Unplugged cable. Bent fibre. Always check floor one first.' },
-        { s: 'Bhanu', t: 'Ila wraps letters on floor seven. When one is ready, bring it down. I\'ll drum it out as bits.' }
+        { s: 'Benny', t: 'BOOM. One. tap. Zero. BOOM BOOM. Two ones. I am Benny. I AM floor one.' },
+        { s: 'Benny', t: 'Upstairs they fuss about meaning. Down here it\'s only signals: voltage in copper, light in glass, waves in air.' },
+        { s: 'Benny', t: 'Most broken networks? My floor. Unplugged cable. Bent fibre. Always check floor one first.' },
+        { s: 'Benny', t: 'Isla wraps letters on floor seven. When one is ready, bring it down. I\'ll drum it out as bits.' }
       ],
-      again: [{ s: 'Bhanu', t: 'BOOM. tap. tap. BOOM. That\'s 1001. Nine. You knew that. Floor two taught you.' }] },
-    { type: 'npc', id: 'chintu', model: 'child', label: 'Chintu the Lift-Boy', x: 5, z: 30,
+      again: [{ s: 'Benny', t: 'BOOM. tap. tap. BOOM. That\'s 1001. Nine. You knew that. Floor two taught you.' }] },
+    { type: 'npc', id: 'chintu', model: 'child', label: 'Chip the Lift-Boy', x: 5, z: 30,
       talk: [
-        { s: 'Chintu', t: 'Floor? Which floor? I always forget! So I made a rhyme. Want it? It\'s free. Everything is free here.' },
-        { s: 'Chintu', t: 'Bottom up: Please Do Not Throw Sausage Pizza Away!' },
-        { s: 'Chintu', t: 'Physical, Data link, Network, Transport, Session, Presentation, Application!' },
+        { s: 'Chip', t: 'Floor? Which floor? I always forget! So I made a rhyme. Want it? It\'s free. Everything is free here.' },
+        { s: 'Chip', t: 'Bottom up: Please Do Not Throw Sausage Pizza Away!' },
+        { s: 'Chip', t: 'Physical, Data link, Network, Transport, Session, Presentation, Application!' },
         { give: 'chintu_rhyme' },
-        { s: 'Chintu', t: 'Top down, the old monks say: All People Seem To Need Data Processing. Same tower, upside down.' }
+        { s: 'Chip', t: 'Top down, the old monks say: All People Seem To Need Data Processing. Same tower, upside down.' }
       ],
-      again: [{ s: 'Chintu', t: 'Sausage Pizza! That\'s floors five and six. Session, Presentation. Nobody ever remembers those two.' }] },
-    { type: 'clue', id: 'chintu_rhyme', virtual: true, title: 'Chintu\'s rhyme', text: 'Bottom up: Please Do Not Throw Sausage Pizza Away = Physical, Data Link, Network, Transport, Session, Presentation, Application.' },
-    { type: 'clue', id: 'complaint_box', model: 'chest', label: 'Bhanu\'s complaint box', x: -21, z: 32, hidden: 'echo',
-      title: 'Complaint slips', text: 'A box of help-desk slips. Bhanu\'s note on top: "Fix from the ground up. Floor one first, then climb."' },
+      again: [{ s: 'Chip', t: 'Sausage Pizza! That\'s floors five and six. Session, Presentation. Nobody ever remembers those two.' }] },
+    { type: 'clue', id: 'chintu_rhyme', virtual: true, title: 'Chip\'s rhyme', text: 'Bottom up: Please Do Not Throw Sausage Pizza Away = Physical, Data Link, Network, Transport, Session, Presentation, Application.' },
+    { type: 'clue', id: 'complaint_box', model: 'chest', label: 'Benny\'s complaint box', x: -21, z: 32, hidden: 'echo',
+      title: 'Complaint slips', text: 'A box of help-desk slips. Benny\'s note on top: "Fix from the ground up. Floor one first, then climb."' },
 
     // ---------- Floor 2: Data Link ----------
     { type: 'sign', id: 'f2_sign', model: 'banner', label: 'Floor 2 · Data Link', x: 22, z: 19,
@@ -83,24 +83,24 @@ GAME.registerLevel({
     // ---------- Floor 3: Network ----------
     { type: 'sign', id: 'f3_sign', model: 'banner', label: 'Floor 3 · Network', x: -22, z: 5,
       text: 'FLOOR 3 · NETWORK. Packets across many networks, addressed by IP. Routers live here. IP, ICMP. Unit: packets.' },
-    { type: 'npc', id: 'dhruv', model: 'guard', label: 'Warden Kavach', x: 3, z: 8,
+    { type: 'npc', id: 'dhruv', model: 'guard', label: 'Warden Kip', x: 3, z: 8,
       talk: [
-        { s: 'Kavach', t: 'HALT! Warden Kavach, Floor Three. I have caught SMUGGLERS. Outer seal: the Ferry Tower. Inner seal: Still Well. LIES!' },
-        { s: 'Ānvi', t: 'Not lies, Kavach. The outer wrap is the frame. Every router tears it off and writes a fresh one with new MACs.' },
-        { s: 'Ānvi', t: 'The inner seal is the IP packet. It keeps the true sender and receiver, end to end.' },
-        { s: 'Kavach', t: 'Hmph. But one of these COULD be a real forgery. And the healer\'s urgent letter is somewhere in this pile.' },
-        { choice: { prompt: 'Kavach wants to break every inner seal and check. The healer\'s letter waits.', options: [
+        { s: 'Kip', t: 'HALT! Warden Kip, Floor Three. I have caught SMUGGLERS. Outer seal: the Ferry Tower. Inner seal: Still Well. LIES!' },
+        { s: 'Mira', t: 'Not lies, Kip. The outer wrap is the frame. Every router tears it off and writes a fresh one with new MACs.' },
+        { s: 'Mira', t: 'The inner seal is the IP packet. It keeps the true sender and receiver, end to end.' },
+        { s: 'Kip', t: 'Hmph. But one of these COULD be a real forgery. And the healer\'s urgent letter is somewhere in this pile.' },
+        { choice: { prompt: 'Kip wants to break every inner seal and check. The healer\'s letter waits.', options: [
           { text: 'Let them flow. New outer wraps each hop are normal.', harmony: 1, seeds: 1, set: { l07_let_flow: true },
             reply: [
-              { s: 'Kavach', t: 'Fine. The healer\'s letter flies downstairs in time; a grateful nurse sends you a seed. ...But one inner seal WAS forged.' },
-              { s: 'Ānvi', t: 'A spoofed sender slipped through. IP spoofing is real. Checking costs time; not checking costs trust.' }] },
+              { s: 'Kip', t: 'Fine. The healer\'s letter flies downstairs in time; a grateful nurse sends you a seed. ...But one inner seal WAS forged.' },
+              { s: 'Mira', t: 'A spoofed sender slipped through. IP spoofing is real. Checking costs time; not checking costs trust.' }] },
           { text: 'Check every inner seal, even if it\'s slow.', vigilance: 1, set: { l07_inspected: true }, clue: 'forged_seal',
             reply: [
-              { s: 'Kavach', t: 'AH-HA! One inner seal is forged: a spoofed sender! ...And the healer\'s letter reaches the valley a day late. Hm.' },
-              { s: 'Ānvi', t: 'Real networks filter spoofed sources at their edges, so checks don\'t stall everyone.' }] }
+              { s: 'Kip', t: 'AH-HA! One inner seal is forged: a spoofed sender! ...And the healer\'s letter reaches the valley a day late. Hm.' },
+              { s: 'Mira', t: 'Real networks filter spoofed sources at their edges, so checks don\'t stall everyone.' }] }
         ] } }
       ],
-      again: [{ s: 'Kavach', t: 'Outer seal changes every hop. Inner seal stays. I have written it on my hand.' }] },
+      again: [{ s: 'Kip', t: 'Outer seal changes every hop. Inner seal stays. I have written it on my hand.' }] },
     { type: 'clue', id: 'forged_seal', virtual: true, title: 'The forged inner seal', text: 'Inner seal claims to be from 192.0.2.7, but the letter arrived from the wrong river entirely. A spoofed source address.' },
 
     // ---------- Floor 4: Transport ----------
@@ -166,19 +166,19 @@ GAME.registerLevel({
     // ---------- Floor 7: Application ----------
     { type: 'sign', id: 'f7_sign', model: 'banner', label: 'Floor 7 · Application', x: -22, z: -25.5,
       text: 'FLOOR 7 · APPLICATION. Where programs speak: HTTP for the web, DNS for names, SMTP for mail, SSH for remote shells.' },
-    { type: 'npc', id: 'ila', model: 'scribe', label: 'Grandmother Ila', x: 10, z: -28,
+    { type: 'npc', id: 'ila', model: 'scribe', label: 'Grandmother Isla', x: 10, z: -28,
       talk: [
-        { s: 'Ila', t: 'Oh, a visitor! I\'m Ila. I wrap letters. Envelope in an envelope in an envelope. Bliss.' },
-        { s: 'Ila', t: 'A message is born up here on floor seven as plain words. Each floor below adds its own wrapper.' },
-        { s: 'Ila', t: 'Would you carry this one down to Bhanu? He turns it into drumbeats. Bits.' },
-        { s: 'Ila', t: 'And mind the riddle on my desk. My vault is fussier than I am. Barely.' }
+        { s: 'Isla', t: 'Oh, a visitor! I\'m Isla. I wrap letters. Envelope in an envelope in an envelope. Bliss.' },
+        { s: 'Isla', t: 'A message is born up here on floor seven as plain words. Each floor below adds its own wrapper.' },
+        { s: 'Isla', t: 'Would you carry this one down to Benny? He turns it into drumbeats. Bits.' },
+        { s: 'Isla', t: 'And mind the riddle on my desk. My vault is fussier than I am. Barely.' }
       ],
-      again: [{ s: 'Ila', t: 'Down, down, down. Every floor adds a wrapper. Every floor at the other end removes one.' }] },
-    { type: 'courier', id: 'wrapped_letter', model: 'scroll', label: 'Ila\'s wrapped letter', x: 15, z: -31,
-      objective: 'Carry Ila\'s letter down to Bhanu', item: 'Seven-times-wrapped letter', to: 'bhanu',
+      again: [{ s: 'Isla', t: 'Down, down, down. Every floor adds a wrapper. Every floor at the other end removes one.' }] },
+    { type: 'courier', id: 'wrapped_letter', model: 'scroll', label: 'Isla\'s wrapped letter', x: 15, z: -31,
+      objective: 'Carry Isla\'s letter down to Benny', item: 'Seven-times-wrapped letter', to: 'bhanu',
       learn: { title: 'Encapsulation', text: 'Sending = wrapping, top floor down. Data gets a TCP header (segment), then an IP header (packet), then an Ethernet header and FCS trailer (frame), then leaves as bits. The receiver unwraps in reverse: decapsulation.' } },
-    { type: 'clue', id: 'ila_riddle', model: 'scroll', label: 'Riddle on Ila\'s desk', x: -6, z: -30,
-      title: 'Ila\'s riddle', text: '"My seal-code is three floors: where the true-name reader works, where the river-chooser works, and where letters are finally read."' },
+    { type: 'clue', id: 'ila_riddle', model: 'scroll', label: 'Riddle on Isla\'s desk', x: -6, z: -30,
+      title: 'Isla\'s riddle', text: '"My seal-code is three floors: where the true-name reader works, where the river-chooser works, and where letters are finally read."' },
 
     // ---------- hazards ----------
     { type: 'hazard', id: 'hum', kind: 'noise', path: [[-20, 23.5], [10, 23.5]], speed: 3, radius: 0.8 },
@@ -216,13 +216,13 @@ GAME.registerLevel({
     { type: 'deco', model: 'banner', x: 6, z: -33 }
   ],
   vault: {
-    x: 0, z: -31, title: 'Ila\'s Envelope Vault',
+    x: 0, z: -31, title: 'Isla\'s Envelope Vault',
     intro: [
-      { s: 'Ila', t: 'My vault. Four seals. Each one is wrapped around something you learned on the way up.' }
+      { s: 'Isla', t: 'My vault. Four seals. Each one is wrapped around something you learned on the way up.' }
     ],
     locks: [
       { name: 'The Riddle Seal', clues: ['ila_riddle'],
-        challenge: { kind: 'input', q: 'Ila\'s seal-code: the floor numbers of the true-name reader, the river-chooser, and where letters are read.',
+        challenge: { kind: 'input', q: 'Isla\'s seal-code: the floor numbers of the true-name reader, the river-chooser, and where letters are read.',
           answers: ['237', '2,3,7', '2-3-7', '2.3.7', '2/3/7', 'L2L3L7', 'L2,L3,L7', 'L2-L3-L7'], placeholder: 'three digits',
           hint: 'True-names are MAC addresses (read by a switch). Rivers are routes (chosen by a router). Letters are read by applications.',
           why: 'Switch = Layer 2, router = Layer 3, applications = Layer 7. Seal-code 237.' } },
@@ -238,11 +238,11 @@ GAME.registerLevel({
           hint: 'Switch = layer 2, router = layer 3, ports = layer 4. The trailer at the very end is a checksum.',
           why: 'Switches read L2, routers L3, ports sit in L4, FCS is a checksum. And that password sits in plain data: without encryption, anyone capturing it can read it.' } },
       { name: 'The Unwrapping',
-        challenge: { kind: 'order', q: 'A letter arrives at Bhanu\'s drum and climbs to its reader. Order its unwrapping, first to last.',
+        challenge: { kind: 'order', q: 'A letter arrives at Benny\'s drum and climbs to its reader. Order its unwrapping, first to last.',
           items: ['Bits', 'Frame', 'Packet', 'Segment', 'Data'],
           hint: 'The receiver works from the ground floor upward.',
           why: 'Decapsulation runs bottom-up: each floor strips its own header and hands the rest upstairs.' } },
-      { name: 'Bhanu\'s Complaint Box', clues: ['complaint_box'],
+      { name: 'Benny\'s Complaint Box', clues: ['complaint_box'],
         challenge: { kind: 'sort', q: 'Sort the help-desk slips by the floor that is broken.',
           buckets: ['Layer 1', 'Layer 3', 'Layer 7'],
           items: [['No link light: a rat chewed the cable', 0], ['Fibre bent too tight; the light leaks out', 0],

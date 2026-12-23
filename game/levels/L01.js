@@ -12,80 +12,80 @@ GAME.registerLevel({
   unlock: 'dash',
 
   intro: [
-    { s: 'Ānvi', t: '{name}! Wake up, little messenger. Yes, you. Hello. I am the voice in the glowing stone. Don\'t panic.' },
-    { s: 'Ānvi', t: 'I am Ānvi, last weaver of Indra\'s Net: a web of jewels that lets every village on Mount Meru talk to every other.' },
-    { s: 'Ānvi', t: 'Last night the serpent Vritra tightened his coil of silence. Our village jewel went dark. Nobody can hear anybody.' },
-    { s: 'Ānvi', t: 'You are a Dūta, a messenger. Until the jewels wake, YOU carry the words. Start with little Tiku, west of the gate.' },
-    { s: 'Ānvi', t: 'Arrow keys to walk. Space to talk or use things. Hold Shift to Dash past the grey noise-wisps.' },
-    { s: 'Ānvi', t: 'Saving the world goes better if you enjoy it. Off you go.' }
+    { s: 'Mira', t: '{name}! Wake up, little messenger. Yes, you. Hello. I am the voice in the glowing stone. Don\'t panic.' },
+    { s: 'Mira', t: 'I am Mira, last weaver of the Jewel Net: a web of jewels that lets every village on Mount Lumen talk to every other.' },
+    { s: 'Mira', t: 'Last night the serpent Hush tightened his coil of silence. Our village jewel went dark. Nobody can hear anybody.' },
+    { s: 'Mira', t: 'You are a Runner, a messenger. Until the jewels wake, YOU carry the words. Start with little Pip, west of the gate.' },
+    { s: 'Mira', t: 'Arrow keys to walk. Space to talk or use things. Hold Shift to Dash past the grey noise-wisps.' },
+    { s: 'Mira', t: 'Saving the world goes better if you enjoy it. Off you go.' }
   ],
 
   outro: [
-    { s: 'Kamala', t: 'Listen... gossip bubbling up the well! Forty years, and I\'ve never been so glad to hear Bhola complain.' },
+    { s: 'Rosa', t: 'Listen... gossip bubbling up the well! Forty years, and I\'ve never been so glad to hear Bruno complain.' },
     { if: 'l01_told_bhola',
-      then: [{ s: 'Tiku', t: 'Grandma got a BLUE POT for her birthday?! Who told Bhola? ...Never mind. It\'s perfect.' }],
-      else: [{ s: 'Tiku', t: 'Grandma read my letter and nobody else did. Very professional, Dūta. Ten out of ten.' }] },
-    { s: 'Ānvi', t: 'One knot re-tied. A thousand more up the mountain. Next: the Echo Caves, where jewels speak only in light and dark.' },
-    { s: 'Ānvi', t: 'Keep that Dash ready, {name}. Vritra\'s wisps get bolder the higher we climb.' }
+      then: [{ s: 'Pip', t: 'Grandma got a BLUE POT for her birthday?! Who told Bruno? ...Never mind. It\'s perfect.' }],
+      else: [{ s: 'Pip', t: 'Grandma read my letter and nobody else did. Very professional, Runner. Ten out of ten.' }] },
+    { s: 'Mira', t: 'One knot re-tied. A thousand more up the mountain. Next: the Echo Caves, where jewels speak only in light and dark.' },
+    { s: 'Mira', t: 'Keep that Dash ready, {name}. Hush\'s wisps get bolder the higher we climb.' }
   ],
 
   entities: [
     // ---------- people ----------
-    { type: 'npc', id: 'tiku', model: 'child', label: 'Tiku', x: -10, z: 15,
+    { type: 'npc', id: 'tiku', model: 'child', label: 'Pip', x: -10, z: 15,
       talk: [
-        { s: 'Tiku', t: 'Dūta! DŪTA! The jewel went dark and Grandma Kamala can\'t hear me shouting from up here!' },
-        { s: 'Tiku', t: 'I wrote her a letter. It\'s on my doorstep. Carry it to the well? You\'ll be the link! A walking link!' },
-        { s: 'Tiku', t: 'Me = sender. Grandma = receiver. Letter = message. See? I\'m basically a network already.' }
+        { s: 'Pip', t: '{name}! RUNNER! The jewel went dark and Grandma Rosa can\'t hear me shouting from up here!' },
+        { s: 'Pip', t: 'I wrote her a letter. It\'s on my doorstep. Carry it to the well? You\'ll be the link! A walking link!' },
+        { s: 'Pip', t: 'Me = sender. Grandma = receiver. Letter = message. See? I\'m basically a network already.' }
       ],
-      again: [{ s: 'Tiku', t: 'Go go GO! Hold Shift to zoom. Zooming is allowed for messengers. I checked.' }] },
+      again: [{ s: 'Pip', t: 'Go go GO! Hold Shift to zoom. Zooming is allowed for messengers. I checked.' }] },
 
-    { type: 'npc', id: 'kamala', model: 'elder', label: 'Kamala, well-keeper', x: 4, z: 8.5,
+    { type: 'npc', id: 'kamala', model: 'elder', label: 'Rosa, well-keeper', x: 4, z: 8.5,
       talk: [
-        { s: 'Kamala', t: 'Forty years I\'ve kept this well. Forty years of gossip rising out of it. Now? Not one ripple.' },
-        { s: 'Kamala', t: 'The well was how every hut talked. Cut the ties between us and we\'re not a village. Just houses.' },
-        { s: 'Kamala', t: 'That\'s all a network is, child: things that can talk, joined by paths. Re-light the lamp path and you\'ll see.' }
+        { s: 'Rosa', t: 'Forty years I\'ve kept this well. Forty years of gossip rising out of it. Now? Not one ripple.' },
+        { s: 'Rosa', t: 'The well was how every hut talked. Cut the ties between us and we\'re not a village. Just houses.' },
+        { s: 'Rosa', t: 'That\'s all a network is, child: things that can talk, joined by paths. Re-light the lamp path and you\'ll see.' }
       ],
-      again: [{ s: 'Kamala', t: 'The well won\'t fix itself. Well. It might. I wouldn\'t bet my bucket on it.' }] },
+      again: [{ s: 'Rosa', t: 'The well won\'t fix itself. Well. It might. I wouldn\'t bet my bucket on it.' }] },
 
-    { type: 'npc', id: 'bhola', model: 'merchant', label: 'Bhola the potter', x: 12, z: 9,
+    { type: 'npc', id: 'bhola', model: 'merchant', label: 'Bruno the potter', x: 12, z: 9,
       talk: [
-        { s: 'Bhola', t: 'A customer! No? A messenger! Even better. Messengers carry gossip.' },
-        { s: 'Bhola', t: 'I make pots when people ask. Kamala asks, I answer. Tiku asks, I answer. I never ask anybody anything.' },
-        { s: 'Bhola', t: 'My wife says that makes me a "server". I say it makes me polite.' },
-        { choice: { prompt: 'Bhola leans in: "What did little Tiku write to Kamala? Tell me and I\'ll give you a lotus seed."', options: [
+        { s: 'Bruno', t: 'A customer! No? A messenger! Even better. Messengers carry gossip.' },
+        { s: 'Bruno', t: 'I make pots when people ask. Rosa asks, I answer. Pip asks, I answer. I never ask anybody anything.' },
+        { s: 'Bruno', t: 'My wife says that makes me a "server". I say it makes me polite.' },
+        { choice: { prompt: 'Bruno leans in: "What did little Pip write to Rosa? Tell me and I\'ll give you a lotus seed."', options: [
           { text: 'Tell him. It\'s only village news.', harmony: 1, vigilance: -1, seeds: 1, set: { l01_told_bhola: true },
-            reply: [{ s: 'Bhola', t: 'A blue pot for her BIRTHDAY? Oh, I\'ll fire one tonight! ...Does Tiku know that I know?' },
-                    { s: 'Ānvi', t: 'Kind result, {name}. But a message belongs to its sender. Remember who you carry for.' }] },
-          { text: 'A Dūta never reads the letters.', vigilance: 1, set: { l01_sealed: true },
-            reply: [{ s: 'Bhola', t: 'Hmph. Loyal. Fine, fine. Loyal messengers make good customers. Mostly.' }] }
+            reply: [{ s: 'Bruno', t: 'A blue pot for her BIRTHDAY? Oh, I\'ll fire one tonight! ...Does Pip know that I know?' },
+                    { s: 'Mira', t: 'Kind result, {name}. But a message belongs to its sender. Remember who you carry for.' }] },
+          { text: 'A Runner never reads the letters.', vigilance: 1, set: { l01_sealed: true },
+            reply: [{ s: 'Bruno', t: 'Hmph. Loyal. Fine, fine. Loyal messengers make good customers. Mostly.' }] }
         ] } }
       ],
       again: [
         { if: 'l01_told_bhola',
-          then: [{ s: 'Bhola', t: 'Shh. The bluest pot on Meru is drying in my kiln. Not a word.' }],
-          else: [{ s: 'Bhola', t: 'Ask me for a pot, I answer with a pot. That\'s the whole job of a server.' }] }
+          then: [{ s: 'Bruno', t: 'Shh. The bluest pot on Lumen is drying in my kiln. Not a word.' }],
+          else: [{ s: 'Bruno', t: 'Ask me for a pot, I answer with a pot. That\'s the whole job of a server.' }] }
       ] },
 
-    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Ānvi (in the jewel)', x: -4, z: -4,
+    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Mira (in the jewel)', x: -4, z: -4,
       talk: [
-        { s: 'Ānvi', t: 'Yes, it\'s me, in the jewel. Weavers don\'t need bodies. Saves a fortune on sandals.' },
-        { s: 'Ānvi', t: 'Anything that sends or receives is a NODE. Any path between them is a LINK. Nodes plus links: a network.' },
-        { s: 'Ānvi', t: 'Wake this jewel, help the potter, read the drum, light the lamp path. Any order. Poke at things!' }
+        { s: 'Mira', t: 'Yes, it\'s me, in the jewel. Weavers don\'t need bodies. Saves a fortune on sandals.' },
+        { s: 'Mira', t: 'Anything that sends or receives is a NODE. Any path between them is a LINK. Nodes plus links: a network.' },
+        { s: 'Mira', t: 'Wake this jewel, help the potter, read the drum, light the lamp path. Any order. Poke at things!' }
       ],
-      again: [{ s: 'Ānvi', t: 'Press Tab for your Satchel (clues) and Codex (lessons). The well\'s seal will want both.' }] },
+      again: [{ s: 'Mira', t: 'Press Tab for your Satchel (clues) and Codex (lessons). The well\'s seal will want both.' }] },
 
     // ---------- trials ----------
-    { type: 'courier', id: 'tiku_letter', model: 'scroll', label: 'Tiku\'s letter', x: -11, z: 19.5,
-      objective: 'Carry Tiku\'s letter to Kamala', item: 'Tiku\'s letter', to: 'kamala',
-      learn: { title: 'Sender, receiver, message', text: 'Every exchange has a sender (Tiku), a receiver (Kamala), a message (the letter) and a link it travels (you!). Moving a message from one node to another is the whole job of a network.' } },
+    { type: 'courier', id: 'tiku_letter', model: 'scroll', label: 'Pip\'s letter', x: -11, z: 19.5,
+      objective: 'Carry Pip\'s letter to Rosa', item: 'Pip\'s letter', to: 'kamala',
+      learn: { title: 'Sender, receiver, message', text: 'Every exchange has a sender (Pip), a receiver (Rosa), a message (the letter) and a link it travels (you!). Moving a message from one node to another is the whole job of a network.' } },
 
     { type: 'station', id: 'village_jewel', model: 'jewel', label: 'The silent jewel', x: 0, z: -6,
       objective: 'Wake the silent village jewel',
       teach: [
         { t: 'A network is things that can talk, joined by paths. Each talker is a NODE. Each path is a LINK.',
           d: { type: 'net', nodes: [
-            { id: 't', label: 'Tiku', x: 12, y: 25, kind: 'phone' }, { id: 'k', label: 'Kamala', x: 12, y: 80, kind: 'pc' },
-            { id: 'j', label: 'Village jewel', x: 50, y: 50, kind: 'jewel' }, { id: 'b', label: 'Bhola', x: 88, y: 25, kind: 'pc' },
+            { id: 't', label: 'Pip', x: 12, y: 25, kind: 'phone' }, { id: 'k', label: 'Rosa', x: 12, y: 80, kind: 'pc' },
+            { id: 'j', label: 'Village jewel', x: 50, y: 50, kind: 'jewel' }, { id: 'b', label: 'Bruno', x: 88, y: 25, kind: 'pc' },
             { id: 'p', label: 'Printer', x: 88, y: 80, kind: 'pc' } ],
             links: [['t', 'j'], ['k', 'j'], ['b', 'j'], ['p', 'j']], pulse: ['t', 'j', 'k'] } },
         { t: 'Phones, laptops, printers, even smart light bulbs are nodes. Copper cable, glass fibre and Wi-Fi radio waves are links.' },
@@ -99,11 +99,11 @@ GAME.registerLevel({
         why: 'Nodes send or receive; links carry. A link need not be a wire: radio waves through the air count too.' },
       learn: { title: 'Node & link', text: 'A network is nodes (devices that send or receive: laptops, phones, servers, printers) joined by links (paths that carry messages: copper cable, fibre-optic glass, Wi-Fi radio). We connect to share.' } },
 
-    { type: 'station', id: 'potter_window', model: 'shelf', label: 'Bhola\'s pot window', x: 13, z: 4,
+    { type: 'station', id: 'potter_window', model: 'shelf', label: 'Bruno\'s pot window', x: 13, z: 4,
       objective: 'Learn the potter\'s trade: client & server',
       teach: [
-        { t: 'You ask Bhola: "One pot, please." He answers with a pot. The one who asks is the CLIENT. The one who answers is the SERVER.',
-          d: { type: 'seq', actors: ['You (client)', 'Bhola (server)'], msgs: [[0, 1, 'Request: one pot?'], [1, 0, 'Response: here!']] } },
+        { t: 'You ask Bruno: "One pot, please." He answers with a pot. The one who asks is the CLIENT. The one who answers is the SERVER.',
+          d: { type: 'seq', actors: ['You (client)', 'Bruno (server)'], msgs: [[0, 1, 'Request: one pot?'], [1, 0, 'Response: here!']] } },
         { t: 'Your web browser is a client. Open a website and it sends a request; a web server far away sends back the page.',
           d: { type: 'net', nodes: [
             { id: 'c', label: 'Browser', x: 12, y: 50, kind: 'pc' }, { id: 'i', label: 'Internet', x: 50, y: 50, kind: 'cloud' },
@@ -121,7 +121,7 @@ GAME.registerLevel({
       teach: [
         { t: 'Two drummers using different beat-codes just make noise. First they must agree on rules. Shared rules = a PROTOCOL.' },
         { t: 'A protocol says who speaks first, what each signal means, the order, and how to finish. HTTP (web) and SMTP (email) are protocols.',
-          d: { type: 'seq', actors: ['Bhola', 'Kamala'], msgs: [[0, 1, 'Hello?'], [1, 0, 'I hear you'], [0, 1, 'Message'], [1, 0, 'Got it'], [0, 1, 'Goodbye']] } }
+          d: { type: 'seq', actors: ['Bruno', 'Rosa'], msgs: [[0, 1, 'Hello?'], [1, 0, 'I hear you'], [0, 1, 'Message'], [1, 0, 'Got it'], [0, 1, 'Goodbye']] } }
       ],
       challenge: { kind: 'order', q: 'Put this polite drum conversation into protocol order.',
         items: ['Hello, are you there?', 'Yes, I hear you. Go on.', 'The well is full today.', 'Got it, thank you.', 'Goodbye!'],
@@ -136,7 +136,7 @@ GAME.registerLevel({
 
     // ---------- clues ----------
     { type: 'clue', id: 'last_whisper', model: 'scroll', label: 'Note by the rope bridge', x: -22, z: -11,
-      title: 'The last whisper', text: 'Scratched by a sleepless goat-herd: "Just before the dark I heard Bhola call to Kamala along the LAMP PATH: Is the well water ready?"' },
+      title: 'The last whisper', text: 'Scratched by a sleepless goat-herd: "Just before the dark I heard Bruno call to Rosa along the LAMP PATH: Is the well water ready?"' },
     { type: 'clue', id: 'shrine_slate', model: 'scroll', label: 'Shrine bell-slate', x: 24, z: -14,
       title: 'Shrine bell-slate', text: 'Today: Well asked Shrine the hour; Shrine answered. Loom asked Shrine the hour; Shrine answered. Well asked Loom for rope; Loom answered.' },
     { type: 'clue', id: 'drum_tablet', model: 'scroll', label: 'Drum-rule tablet', x: -18, z: -6,
@@ -185,15 +185,15 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -25, title: 'The Well-Keeper\'s Seal',
     intro: [
-      { s: 'Ānvi', t: 'The well\'s seal. Four locks, and each asks what the village taught you.' },
-      { s: 'Ānvi', t: 'Your Satchel (Tab) holds the notes you found. Read them like a detective.' }
+      { s: 'Mira', t: 'The well\'s seal. Four locks, and each asks what the village taught you.' },
+      { s: 'Mira', t: 'Your Satchel (Tab) holds the notes you found. Read them like a detective.' }
     ],
     locks: [
       { name: 'The Envelope Lock', clues: ['last_whisper'],
         challenge: { kind: 'fields', q: 'Who sent the very last message before the silence? Fill in its envelope.',
           fields: [
-            { label: 'Sender', options: ['Tiku', 'Kamala', 'Bhola'], answer: 2 },
-            { label: 'Receiver', options: ['Tiku', 'Kamala', 'Bhola'], answer: 1 },
+            { label: 'Sender', options: ['Pip', 'Rosa', 'Bruno'], answer: 2 },
+            { label: 'Receiver', options: ['Pip', 'Rosa', 'Bruno'], answer: 1 },
             { label: 'Link it travelled', options: ['Rope bridge', 'Lamp path', 'Village drum'], answer: 1 },
             { label: 'Message', options: ['Bring the blue pot', 'Is the well water ready?', 'Goodbye!'], answer: 1 } ],
           hint: 'The goat-herd by the rope bridge heard everything. Check that note in your Satchel.',
@@ -204,12 +204,12 @@ GAME.registerLevel({
           hint: 'A server only answers. Who never asked a single question on the slate?',
           why: 'The Shrine only answered: a pure server. The Loom asked AND answered, so it was client and server. Roles are behaviour.' } },
       { name: 'The Drum Lock', clues: ['drum_tablet'],
-        challenge: { kind: 'order', q: 'The Well must call Bhola, send ONE message, then hang up. What does the village hear, in order?',
-          items: ['1 beat, from the Well', '2 beats, from Bhola', 'The Well speaks its message', '3 beats, from the Well', '4 beats: goodbye'],
+        challenge: { kind: 'order', q: 'The Well must call Bruno, send ONE message, then hang up. What does the village hear, in order?',
+          items: ['1 beat, from the Well', '2 beats, from Bruno', 'The Well speaks its message', '3 beats, from the Well', '4 beats: goodbye'],
           hint: 'The drum-rule tablet says what each number of beats means.',
           why: 'Because both sides share the tablet\'s rules, a few beats carry a whole conversation. That is exactly what a protocol is.' } },
       { name: 'The Lamp Count',
-        challenge: { kind: 'input', q: 'Ānvi plans a chain of 12 lamps up the mountain, each tied only to the next. How many links must be tied?',
+        challenge: { kind: 'input', q: 'Mira plans a chain of 12 lamps up the mountain, each tied only to the next. How many links must be tied?',
           answers: ['11', 'eleven'], placeholder: 'a number',
           hint: 'Your lamp path had 5 lamps. Count the beams between them.',
           why: 'A chain of N nodes needs N − 1 links. Cheap, but break any one link and everything past it goes silent.' } }

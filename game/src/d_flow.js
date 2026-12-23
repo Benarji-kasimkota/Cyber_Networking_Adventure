@@ -6,30 +6,135 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const T = s => esc(CORE.fmt(s, S));
 const fmt = s => CORE.fmt(s, S);
-const ACTS = [null, { name: 'Act I · The Silent Villages', guildNote: 'Learn how the Net is woven' }, { name: 'Act II · The Guarded Roads', guildNote: 'Learn to keep the Net safe' }, { name: 'Act III · The Coil of Silence', guildNote: 'Face Vritra with every tool you have' }];
+const ACTS = [null, { name: 'Act I · The Silent Villages', guildNote: 'Learn how the Net is woven' }, { name: 'Act II · The Guarded Roads', guildNote: 'Learn to keep the Net safe' }, { name: 'Act III · The Coil of Silence', guildNote: 'Face Hush with every tool you have' }];
 const GUILD_COLOR = { Conch: '#ef476f', Lotus: '#ff5d8f', Peacock: '#118ab2', Banyan: '#2a9d8f', Monsoon: '#3a86ff', Garuda: '#fb8500' };
 const RANKS = [[0, 'Lamp-lighter'], [150, 'Knot-tier'], [400, 'Link runner'], [800, 'Packet pilgrim'], [1300, 'Route sage'], [2000, 'Net guardian'], [2800, 'Jewel weaver']];
 const AV_UNLOCK = { owl: 6, golem: 11, dancer: 16, auto: 21 }, HAT_UNLOCK = { turban: 3, cone: 8, crown: 13 }, MARK_UNLOCK = { sash: 5, dots: 10, cape: 20 };
 
 function defaultState() {
-  return { v: 1, name: 'Dūta', avatar: { body: 'courier', shade: 0, hat: 'none', mark: 'plain' }, level: 1, maxLevel: 1,
+  return { v: 1, name: 'Kai', avatar: { body: 'courier', shade: 0, hat: 'none', mark: 'plain' }, level: 1, maxLevel: 1,
     harmony: 0, vigilance: 0, seeds: 3, flags: {}, choicesMade: {}, codex: [], stars: {}, light: 0, streak: 0, bestStreak: 0,
-    settings: { master: 0.8, music: 0.5, sfx: 0.8, muted: false, pulse: false, reduce: false }, lvl: null, playMs: 0, started: false, done: false, ending: null, endings: [] };
+    settings: { master: 0.8, music: 0.5, sfx: 0.8, muted: false, pulse: false, reduce: false, theme: 'auto' }, lvl: null, playMs: 0, started: false, done: false, ending: null, endings: [] };
 }
 function freshLvl(id) { return { id, solved: {}, clues: [], revealed: {}, courier: {}, pads: {}, beacons: {}, talked: {}, locks: {}, mistakes: 0, hints: 0, light: 0, introDone: false }; }
 let S = defaultState();
 const F = { overlay: 0, dialog: false, started: false, sessionMs: 0, breakShown: false, fx: [], carryMesh: null };
 
 // ---------- save ----------
+// Three layers, newest wins: this device (localStorage), the page's live snapshot (claude.hot),
+// and a private per-player save in the artifact's database, so the journey follows the player.
+const CLOUD = { ref: null, busy: false, timer: 0, last: '', lastAt: 0, ready: false };
 function save() {
+  S.savedAt = Date.now();
   try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { }
+  cloudSchedule();
 }
+function learnText(level, title) {
+  const L = levelById(level); if (!L) return '';
+  for (const e of L.entities || []) { if (e.learn && e.learn.title === title) return e.learn.text; }
+  return '';
+}
+function rehydrate(d) {
+  if (d && Array.isArray(d.codex)) d.codex = d.codex.map(c => (c && c.text) ? c : Object.assign({}, c, { text: learnText(c.level, c.title) }));
+  return d;
+}
+function adopt(d) {
+  if (!d || d.v !== 1) return false;
+  const base = defaultState(); rehydrate(d);
+  S = Object.assign(base, d); S.settings = Object.assign(base.settings, d.settings || {}); S.avatar = Object.assign(base.avatar, d.avatar || {});
+  return true;
+}
+function readLocal() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; } }
 function loadSaved(data) {
-  let d = data && data.S;
-  if (!d) { try { d = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { d = null; } }
-  if (d && d.v === 1) { const base = defaultState(); S = Object.assign(base, d); S.settings = Object.assign(base.settings, d.settings || {}); S.avatar = Object.assign(base.avatar, d.avatar || {}); }
+  const a = data && data.S, b = readLocal();
+  // pick the newer of the live snapshot and this device's save
+  const pick = (a && b) ? (((b.savedAt || 0) > (a.savedAt || 0)) ? b : a) : (a || b);
+  adopt(pick);
+}
+function cloudPack() {
+  const o = JSON.parse(JSON.stringify(S));
+  o.codex = (S.codex || []).map(c => ({ title: c.title, level: c.level })); // the text comes back from the levels
+  return JSON.stringify(o);
+}
+function cloudSchedule() {
+  if (!CLOUD.ref) return;
+  clearTimeout(CLOUD.timer);
+  const wait = Math.max(2500, 8000 - (Date.now() - CLOUD.lastAt));
+  CLOUD.timer = setTimeout(cloudPush, wait);
+}
+async function cloudPush() {
+  if (!CLOUD.ref || !S.started) return;
+  if (CLOUD.busy) { cloudSchedule(); return; } // one write at a time
+  const json = cloudPack();
+  if (json === CLOUD.last) return; // only on change
+  CLOUD.busy = true;
+  try { await CLOUD.ref.set({ json, savedAt: S.savedAt || Date.now(), level: S.level }); CLOUD.last = json; CLOUD.lastAt = Date.now(); }
+  catch (e) { /* offline or refused: this device's save still holds */ }
+  CLOUD.busy = false;
+}
+async function cloudInit() {
+  try {
+    if (HEADLESS || !window.claude || typeof window.claude.use !== 'function') return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const ref = db.doc('data/users/' + id + '/journey');
+    let snap = null;
+    for (let i = 0; i < 3 && !snap; i++) {
+      try { snap = await ref.get(); } catch (e) { snap = null; await new Promise(r => setTimeout(r, 3000)); }
+      if (snap && !snap.exists && snap.metadata && snap.metadata.fromCache) { snap = null; await new Promise(r => setTimeout(r, 3000)); }
+    }
+    if (!snap) return; // could not tell what is stored: never overwrite it
+    let remote = null;
+    if (snap.exists) { try { remote = JSON.parse(snap.data().json); } catch (e) { remote = null; } }
+    CLOUD.ref = ref; CLOUD.ready = true;
+    if (remote && (remote.savedAt || 0) > (S.savedAt || 0) && !F.started) {
+      // a newer journey from another visit: take it, quietly, before play begins
+      const keepSettings = !!S.started ? null : S.settings;
+      adopt(remote); if (keepSettings && !remote.settings) S.settings = keepSettings;
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { }
+      CLOUD.last = cloudPack();
+      applyTheme(); applyVolumes();
+      if (F.onTitle) titleScreen();
+    } else if (remote) {
+      CLOUD.last = snap.data().json;
+      if ((S.savedAt || 0) > (remote.savedAt || 0)) cloudSchedule();
+    } else if (S.started) cloudSchedule();
+  } catch (e) { }
+}
+// keep the spot where the player stands, so Continue drops them back right there
+function trackSpot(dt) {
+  if (!F.started || !S.lvl || !W.L || S.lvl.id !== W.L.id) return;
+  F.spotT = (F.spotT || 0) + dt; if (F.spotT < 2) return; F.spotT = 0;
+  const x = Math.round(W.px * 10) / 10, z = Math.round(W.pz * 10) / 10, f = Math.round(W.face * 100) / 100;
+  if (S.lvl.px === x && S.lvl.pz === z) return;
+  S.lvl.px = x; S.lvl.pz = z; S.lvl.face = f; save();
+}
+function flushSave() { if (!S.started) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { } if (CLOUD.ref) { clearTimeout(CLOUD.timer); cloudPush(); } }
+if (!HEADLESS) {
+  try { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); }); window.addEventListener('pagehide', flushSave); } catch (e) { }
 }
 try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({ S })); } catch (e) { }
+
+// ---------- theme: light, dark, or follow the device ----------
+function wantsDark() {
+  const t = (S.settings && S.settings.theme) || 'auto';
+  if (t === 'dark') return true; if (t === 'light') return false;
+  try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
+}
+function applyTheme(rebuild) {
+  const d = wantsDark(), changed = d !== UI_DARK;
+  UI_DARK = d;
+  try { document.body.classList.toggle('dark', d); document.documentElement.style.colorScheme = d ? 'dark' : 'light'; } catch (e) { }
+  if (rebuild && changed && W.L) {
+    const x = W.px, z = W.pz, f = W.face, cd = W.camDist, cp = W.camPitch, cy = W.camYaw;
+    buildLevel(W.L);
+    W.camDist = cd; W.camPitch = cp; W.camYaw = cy;
+    if (F.started) { W.px = x; W.pz = z; W.face = f; placeAvatar(); vaultReady(allRequiredDone()); const c = carrying(); if (c) showCarry(c); }
+    if (W.L) setAccent(W.L);
+  }
+}
+try { window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(true)); } catch (e) { }
 
 // ---------- helpers ----------
 const L_ = () => W.L;
@@ -109,6 +214,7 @@ function tickFx(dt) {
   F.fx = F.fx.filter(p => { p.t += dt; p.vy -= 9 * dt; p.m.position.x += p.vx * dt; p.m.position.y += p.vy * dt; p.m.position.z += p.vz * dt; p.m.rotation.y += dt * 5; if (p.t > 1.1) { W.root.remove(p.m); return false; } return true; });
   if (F.carryMesh) { F.carryMesh.position.set(W.px, 2.9 + Math.sin(W.time * 3) * 0.1, W.pz); F.carryMesh.rotation.y = W.time; }
   if (F.started && FLOW.playing()) {
+    trackSpot(dt);
     S.playMs += dt * 1000; F.sessionMs += dt * 1000;
     if (!F.breakShown && F.sessionMs > 45 * 60000) { F.breakShown = true; toast('You have been weaving for 45 minutes. A stretch and some water? Your progress is saved.', 'calm'); }
     F.hudT = (F.hudT || 0) + dt; if (F.hudT > 0.25) { F.hudT = 0; hud(); }
@@ -250,7 +356,7 @@ async function interact(r) {
     } else if (r.type === 'vault') {
       if (!allRequiredDone()) {
         const left = CORE.requiredOf(W.L).filter(x => !lv.solved[x.id]).length;
-        await say('Ānvi', `The seal will not open yet. ${left} trial${left > 1 ? 's' : ''} still wait. Press T to trace the way, if you can.`);
+        await say('Mira', `The seal will not open yet. ${left} trial${left > 1 ? 's' : ''} still wait. Press T to trace the way, if you can.`);
       } else await openVault();
     }
   } finally { busy = false; W.near = null; }
@@ -423,7 +529,7 @@ async function ending() {
   if (HEADLESS || AUTO) return;
   const totalStars = Object.values(S.stars).reduce((a, b) => a + b, 0);
   const P = openPanel(`<div class="kicker">The ending you wove</div><h1 class="endt">${esc(CORE.ENDINGS[key].title)}</h1><p class="lead">${esc(CORE.ENDINGS[key].tone)}</p>
-    <p>${redeemed ? 'Chhāyā stands at the edge knot now, listening for storms.' : 'Chhāyā stayed in the dark. The Net now goes looking for lost messengers.'}</p>
+    <p>${redeemed ? 'Nox stands at the edge knot now, listening for storms.' : 'Nox stayed in the dark. The Net now goes looking for lost messengers.'}</p>
     <div class="stats"><div><b>${S.light}</b>light</div><div><b>${totalStars}/90</b>stars</div><div><b>${S.codex.length}</b>concepts in your Codex</div><div><b>${S.bestStreak}</b>best streak</div></div>
     <p class="muted">There are four endings. ${S.endings.length} found. Your choices about care and caution shaped this one: replay any level from the level menu to try another path.</p>
     <details class="credits"><summary>Credits: who made this</summary>${creditsHTML()}</details>
@@ -450,6 +556,9 @@ async function startLevel(id, resume) {
   buildLevel(L);
   setAccent(L); musicStart(L);
   F.started = true; S.started = true; save();
+  if (resume && typeof S.lvl.px === 'number' && !CORE.blocked(L, W.ob, S.lvl.px, S.lvl.pz, 0.45)) {
+    W.px = S.lvl.px; W.pz = S.lvl.pz; if (typeof S.lvl.face === 'number') W.face = S.lvl.face; placeAvatar();
+  }
   vaultReady(allRequiredDone());
   const c = carrying(); if (c) showCarry(c);
   hud();
@@ -493,13 +602,16 @@ function titleScreen() {
   buildLevel(L); W.camDist = 20; W.camPitch = 0.55;
   if (HEADLESS) return;
   const has = S.started;
+  const CL = levelById(Math.min(S.level, LEVELS.length));
+  const where = has ? `Level ${S.level} · ${CL.title}` : '';
   const P = openPanel(`<div class="title-art">◆</div><h1 class="game">Indrajāla</h1><p class="sub">The Jewel Net</p>
-    <p class="lead">A 3D adventure where you learn networking and cyber security, from your very first packet to stopping Vritra, the serpent of silence.</p>
-    <div class="col">${has ? `<button class="btn primary" data-a="cont">Continue: level ${S.level}</button>` : ''}
+    ${has ? `<p class="lead">Welcome back, ${esc(S.name)}. Your journey is saved right where you left it.</p>` : `<p class="lead">A 3D adventure where you learn networking and cyber security, from your very first packet to stopping Hush, the serpent of silence.</p>`}
+    <div class="col">${has ? `<button class="btn primary" data-a="cont" autofocus>Continue<span class="btn-sub">${esc(where)}</span></button>` : ''}
     <button class="btn ${has ? 'ghost' : 'primary'}" data-a="new">${has ? 'Start a new journey' : 'Begin the journey'}</button>
     ${S.maxLevel > 1 ? '<button class="btn ghost" data-a="sel">Choose a level</button>' : ''}
     <button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="set">Sound and settings</button></div>
-    <p class="muted small">30 levels · 3 acts · 4 endings · progress saves on this device</p>`, { cls: 'title', closable: false });
+    <p class="muted small">30 levels · 3 acts · 4 endings · your progress saves by itself</p>`, { cls: 'title', closable: false, onClose: () => { F.onTitle = false; } });
+  F.onTitle = true;
   const on = (a, f) => { const b = P.el.querySelector(`[data-a=${a}]`); if (b) b.onclick = () => { audioInit(); sfx('click'); f(); }; };
   on('cont', () => { P.close(); startLevel(S.level, true); });
   on('new', () => {
@@ -534,8 +646,8 @@ function studio(isNew) {
       <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. Press C in the field to come back here.</p>
       <div class="row"><button class="btn primary" data-a="go">${isNew ? 'Set out' : 'Done'}</button></div>`;
     P.el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { sfx('click'); const k = b.dataset.k; S.avatar[k] = k === 'shade' ? +b.dataset.v : b.dataset.v; rebuildAvatar(); draw(); }));
-    const inp = P.el.querySelector('#pname'); inp.oninput = () => { S.name = inp.value.trim() || 'Dūta'; save(); };
-    P.el.querySelector('[data-a=go]').onclick = () => { sfx('click'); S.name = inp.value.trim() || 'Dūta'; save(); P.close(); if (isNew) startLevel(1); };
+    const inp = P.el.querySelector('#pname'); inp.oninput = () => { S.name = inp.value.trim() || 'Kai'; save(); };
+    P.el.querySelector('[data-a=go]').onclick = () => { sfx('click'); S.name = inp.value.trim() || 'Kai'; save(); P.close(); if (isNew) startLevel(1); };
   };
   draw();
 }
@@ -567,7 +679,9 @@ function helpPanel() {
 function settingsPanel() {
   if (HEADLESS) return;
   const st = S.settings;
-  const P = openPanel(`<div class="kicker">Settings</div><h2>Sound and comfort</h2>
+  const th = st.theme || 'auto';
+  const P = openPanel(`<div class="kicker">Settings</div><h2>Look, sound and comfort</h2>
+    <div class="pick theme-pick"><span class="lab">Theme</span>${[['light', '☀ Light'], ['dark', '☾ Dark'], ['auto', 'Match my device']].map(([v, n]) => `<button class="chip ${th === v ? 'sel' : ''}" data-theme="${v}">${n}</button>`).join('')}</div>
     <label class="sl">Main volume <input type="range" id="s-master" min="0" max="1" step="0.05" value="${st.master}"></label>
     <label class="sl">Music: drone, tanpura and bells <input type="range" id="s-music" min="0" max="1" step="0.05" value="${st.music}"></label>
     <label class="sl">Effects: chimes and temple bells <input type="range" id="s-sfx" min="0" max="1" step="0.05" value="${st.sfx}"></label>
@@ -577,6 +691,10 @@ function settingsPanel() {
     <div class="row"><button class="btn primary" data-a="ok">Done</button></div>`, { cls: 'settings' });
   const bind = (id, k, num) => { const i = P.el.querySelector('#' + id); i.oninput = i.onchange = () => { audioInit(); st[k] = num ? +i.value : i.checked; applyVolumes(); save(); }; };
   bind('s-master', 'master', 1); bind('s-music', 'music', 1); bind('s-sfx', 'sfx', 1); bind('s-muted', 'muted'); bind('s-pulse', 'pulse'); bind('s-reduce', 'reduce');
+  P.el.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => {
+    sfx('click'); st.theme = b.dataset.theme; save(); applyTheme(true);
+    P.el.querySelectorAll('[data-theme]').forEach(x => x.classList.toggle('sel', x === b));
+  });
   P.el.querySelector('[data-a=ok]').onclick = () => { sfx('click'); P.close(); };
 }
 function menuPanel() {
@@ -677,8 +795,10 @@ function boot(data) {
   resize(); setupTouch();
   if (HEADLESS) return;
   $('loading') && $('loading').remove();
+  applyTheme();
   titleScreen();
   requestAnimationFrame(frame);
+  cloudInit();
 }
 GAME.debug = {
   S: () => S, W, F, LEVELS, CORE,
@@ -690,7 +810,8 @@ GAME.debug = {
   async use(id) { const r = W.byId[id]; W.near = r; await interact(r); },
   solveStation(e) { const ok = CORE.check(e.challenge, CORE.solution(e.challenge)); if (ok) { reward({ mistakes: 0, hinted: false }); completeObjective(e); } return ok; },
   openLock(i) { const l = W.L.vault.locks[i]; const ok = CORE.check(l.challenge, CORE.solution(l.challenge)); if (ok) { reward({ mistakes: 0, hinted: false }); openLock(i); } return ok; },
-  openVault, finishLevel, ending, allRequiredDone, carrying, hasAbility, ability, objectiveTarget, giveClue
+  openVault, finishLevel, ending, allRequiredDone, carrying, hasAbility, ability, objectiveTarget, giveClue,
+  palette: () => PAL.name, applyTheme
 };
 if (HEADLESS) { GAME.debug.boot = boot; }
 else if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot);

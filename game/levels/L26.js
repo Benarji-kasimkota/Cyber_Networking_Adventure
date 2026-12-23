@@ -9,35 +9,35 @@ GAME.registerLevel({
   start: [0, 27],
   unlock: null,
   intro: [
-    {s:'Ānvi', t:'{name}, this is the Oracle’s Loom. Every sighting of Vritra in every realm is woven here as a thread.'},
-    {s:'Ānvi', t:'Threads alone are noise. Woven together they become threat intelligence: who attacks, how, and why.'},
-    {s:'Ānvi', t:'For weeks the same mask-shaped knot has turned up in every attack. Tonight we find out whose it is.'},
-    {s:'Ānvi', t:'Q pings for hidden threads, R reads sealed ones with Cipher Sight. And mind the rumour-moths.'}
+    {s:'Mira', t:'{name}, this is the Oracle’s Loom. Every sighting of Hush in every realm is woven here as a thread.'},
+    {s:'Mira', t:'Threads alone are noise. Woven together they become threat intelligence: who attacks, how, and why.'},
+    {s:'Mira', t:'For weeks the same mask-shaped knot has turned up in every attack. Tonight we find out whose it is.'},
+    {s:'Mira', t:'Q pings for hidden threads, R reads sealed ones with Cipher Sight. And mind the rumour-moths.'}
   ],
   outro: [
-    {s:'Tantuvī', t:'The loom is woven. Every realm now knows the herald’s marks and, better, the herald’s habits.'},
-    {s:'Ānvi', t:'Threat intel is not a list of bad IPs, {name}. It is knowing your enemy well enough to be waiting.'},
-    {if:'l26_heard_chhaya', then:[{s:'Ānvi', t:'And you listened to Chhāyā. I did not, long ago. Hold on to that.'}],
-      else:[{s:'Ānvi', t:'Chhāyā will change masks again. Let them. We watch the habits now, not the masks.'}]},
-    {s:'Ānvi', t:'Next, the Clockwork Courts. Vritra means to drown our watchmen in alerts.'}
+    {s:'Thea', t:'The loom is woven. Every realm now knows the herald’s marks and, better, the herald’s habits.'},
+    {s:'Mira', t:'Threat intel is not a list of bad IPs, {name}. It is knowing your enemy well enough to be waiting.'},
+    {if:'l26_heard_chhaya', then:[{s:'Mira', t:'And you listened to Nox. I did not, long ago. Hold on to that.'}],
+      else:[{s:'Mira', t:'Nox will change masks again. Let them. We watch the habits now, not the masks.'}]},
+    {s:'Mira', t:'Next, the Clockwork Courts. Hush means to drown our watchmen in alerts.'}
   ],
   entities: [
     // ---------- South hall: the Feed Well ----------
-    { type:'npc', id:'naksa', model:'child', label:'Nakṣa, Feed-Keeper', x:-14, z:21,
+    { type:'npc', id:'naksa', model:'child', label:'Nika, Feed-Keeper', x:-14, z:21,
       talk:[
-        {s:'Nakṣa', t:'Forty thousand new threads tonight! Every realm drops its sightings into my Feed Well.'},
-        {s:'Nakṣa', t:'They arrive as STIX, the shared language, over TAXII, the courier road. MISP and OpenCTI store, link and share them.'},
-        {s:'Nakṣa', t:'But feeds go stale. An IP that was Vritra’s last month may belong to an honest caravan today.'},
+        {s:'Nika', t:'Forty thousand new threads tonight! Every realm drops its sightings into my Feed Well.'},
+        {s:'Nika', t:'They arrive as STIX, the shared language, over TAXII, the courier road. MISP and OpenCTI store, link and share them.'},
+        {s:'Nika', t:'But feeds go stale. An IP that was Hush’s last month may belong to an honest caravan today.'},
         {choice:{ prompt:'The feed holds 40,000 fresh indicators. What do you do with them?', options:[
           {text:'Block them all at every gate, right now', vigilance:1, harmony:-1, seeds:1, set:{l26_blocked_all:true},
-            reply:[{s:'Nakṣa', t:'Done! Oh. The spice caravan is stuck. Their shared cloud IP was on the list.'},
-                   {s:'Nakṣa', t:'Fast and safe, but honest folk pay for it. Here, a seed for your trouble.'}]},
+            reply:[{s:'Nika', t:'Done! Oh. The spice caravan is stuck. Their shared cloud IP was on the list.'},
+                   {s:'Nika', t:'Fast and safe, but honest folk pay for it. Here, a seed for your trouble.'}]},
           {text:'Score and age them first; block only the confident ones', harmony:1, set:{l26_vetted:true},
-            reply:[{s:'Nakṣa', t:'Slower. Two rumour-moths slipped past while we sorted. But the caravans still move.'},
-                   {s:'Nakṣa', t:'Good feeds carry a confidence score and an expiry date. Use them!'}]} ]}},
-        {s:'Nakṣa', t:'Now take the bundle by the well to Vyādhā the hunter. It is stamped TLP:AMBER, so mind who sees it.'}
+            reply:[{s:'Nika', t:'Slower. Two rumour-moths slipped past while we sorted. But the caravans still move.'},
+                   {s:'Nika', t:'Good feeds carry a confidence score and an expiry date. Use them!'}]} ]}},
+        {s:'Nika', t:'Now take the bundle by the well to Vera the hunter. It is stamped TLP:AMBER, so mind who sees it.'}
       ],
-      again:[{s:'Nakṣa', t:'TLP: RED = only those in the room. AMBER = your org and its clients. GREEN = the community. CLEAR = anyone.'}] },
+      again:[{s:'Nika', t:'TLP: RED = only those in the room. AMBER = your org and its clients. GREEN = the community. CLEAR = anyone.'}] },
 
     { type:'courier', id:'stix', model:'chest', label:'STIX bundle', x:-9, z:17,
       objective:'Carry the STIX bundle to the hunter', item:'STIX 2.1 bundle (TLP:AMBER)', to:'hunter',
@@ -68,15 +68,15 @@ GAME.registerLevel({
       title:'Sealed loom thread', text:'ATT&CK threads: T1071 Application Layer Protocol (C2 hidden in web, DNS or mail). T1053 Scheduled Task/Job. T1048 Exfiltration Over Alternative Protocol.' },
 
     // ---------- Centre: the blind oracle ----------
-    { type:'npc', id:'oracle', model:'elder', label:'Tantuvī, the Oracle', x:0, z:8,
+    { type:'npc', id:'oracle', model:'elder', label:'Thea, the Oracle', x:0, z:8,
       talk:[
-        {s:'Tantuvī', t:'I am blind, child, yet I see more than the watchmen. I feel the threads.'},
-        {s:'Tantuvī', t:'An IP is a thread that frays in a day. A habit is a rope. Follow ropes.'},
-        {s:'Tantuvī', t:'Four kinds of hands pull threads: APTs (patient, state-backed), criminals (money), hacktivists (a cause), insiders.'},
-        {s:'Tantuvī', t:'Your world’s weavers call their great loom MITRE ATT&CK: columns of WHY, cells of HOW. See the wall to the east.'},
-        {s:'Tantuvī', t:'The Kill Chain: seven steps from first look to final harm. Walk its seven lamps, west, in order. Break one link and it falls.'}
+        {s:'Thea', t:'I am blind, child, yet I see more than the watchmen. I feel the threads.'},
+        {s:'Thea', t:'An IP is a thread that frays in a day. A habit is a rope. Follow ropes.'},
+        {s:'Thea', t:'Four kinds of hands pull threads: APTs (patient, state-backed), criminals (money), hacktivists (a cause), insiders.'},
+        {s:'Thea', t:'Your world’s weavers call their great loom MITRE ATT&CK: columns of WHY, cells of HOW. See the wall to the east.'},
+        {s:'Thea', t:'The Kill Chain: seven steps from first look to final harm. Walk its seven lamps, west, in order. Break one link and it falls.'}
       ],
-      again:[{s:'Tantuvī', t:'That mask-shaped knot again and again... Build the diamond, child. It will show you a face.'}] },
+      again:[{s:'Thea', t:'That mask-shaped knot again and again... Build the diamond, child. It will show you a face.'}] },
 
     { type:'sign', id:'kc_tablet', model:'banner', label:'Kill Chain tablet', x:-8, z:12,
       text:'Lockheed Martin Cyber Kill Chain: Reconnaissance → Weaponization → Delivery → Exploitation → Installation → Command & Control → Actions on Objectives. Break any link.' },
@@ -110,16 +110,16 @@ GAME.registerLevel({
         why:'Tactic = the goal at that moment; technique = how it is reached. Mapping detections to ATT&CK shows where you can see and where you are blind.' },
       learn:{title:'MITRE ATT&CK', text:'A public knowledge base of adversary behaviour: 14 enterprise tactics (Reconnaissance … Impact) and hundreds of techniques with IDs (T1566 Phishing). Used to map detections, plan red-team tests and compare threat actors.'} },
 
-    { type:'npc', id:'hunter', model:'guard', label:'Vyādhā the Hunter', x:20, z:-8,
+    { type:'npc', id:'hunter', model:'guard', label:'Vera the Hunter', x:20, z:-8,
       talk:[
-        {s:'Vyādhā', t:'Alerts wait for prey to trip a wire. Hunters go looking before any wire is tripped.'},
-        {s:'Vyādhā', t:'A hunt starts with a hypothesis: “If the herald were here, a beacon would call out on a steady beat.”'},
-        {s:'Vyādhā', t:'Then I test it on the logs. In Splunk: index=proxy dest_host=m1rror-gate.example | stats count by src_ip'},
-        {s:'Vyādhā', t:'One archive host. Every 60 seconds, port 443, the same odd user-agent. Hypothesis confirmed. Take my tally.'},
+        {s:'Vera', t:'Alerts wait for prey to trip a wire. Hunters go looking before any wire is tripped.'},
+        {s:'Vera', t:'A hunt starts with a hypothesis: “If the herald were here, a beacon would call out on a steady beat.”'},
+        {s:'Vera', t:'Then I test it on the logs. In Splunk: index=proxy dest_host=m1rror-gate.example | stats count by src_ip'},
+        {s:'Vera', t:'One archive host. Every 60 seconds, port 443, the same odd user-agent. Hypothesis confirmed. Take my tally.'},
         {give:'c26_tally'},
-        {s:'Vyādhā', t:'Whatever a hunt finds, turn it into a detection rule. Nobody should have to hunt the same beast twice.'}
+        {s:'Vera', t:'Whatever a hunt finds, turn it into a detection rule. Nobody should have to hunt the same beast twice.'}
       ],
-      again:[{s:'Vyādhā', t:'Hypothesis, data, investigate, act, then make it a detection. Quietly.'}] },
+      again:[{s:'Vera', t:'Hypothesis, data, investigate, act, then make it a detection. Quietly.'}] },
     { type:'clue', id:'c26_tally', virtual:true, title:'Hunter’s tally',
       text:'Herald marks: scroll hash 9f2c…e1 · IP 198.51.100.23 · domain m1rror-gate.example · beacon user-agent “LoomWalker/1.0” · tool “Coilshell”.' },
 
@@ -136,7 +136,7 @@ GAME.registerLevel({
       ],
       challenge:{ kind:'fields', q:'Fill each corner of the Diamond for the archive intrusion.',
         fields:[
-          {label:'Victim', options:['The Feed Well','The Sky Council archive','Mount Meru itself'], answer:1},
+          {label:'Victim', options:['The Feed Well','The Sky Council archive','Mount Lumen itself'], answer:1},
           {label:'Capability', options:['The hunter’s bow','A TAXII server','A macro-laced scroll + beacon'], answer:2},
           {label:'Infrastructure', options:['m1rror-gate.example, 198.51.100.23','The Oracle’s loom','Port 22 on the well'], answer:0},
           {label:'Adversary', options:['A random hacktivist','The archive’s own staff','The masked herald who registered it'], answer:2} ],
@@ -145,27 +145,27 @@ GAME.registerLevel({
       learn:{title:'Diamond Model', text:'Every intrusion event has four corners: adversary, capability (tools, malware), infrastructure (IPs, domains, servers) and victim. Analysts pivot from a corner they know to discover the others.'} },
 
     // ---------- North court: the reveal ----------
-    { type:'npc', id:'chhaya', model:'masked', label:'Chhāyā, unmasked', x:-12, z:-23,
+    { type:'npc', id:'chhaya', model:'masked', label:'Nox, unmasked', x:-12, z:-23,
       objective:'Confront the masked herald',
       talk:[
-        {if:'chhaya_fooled>=2', then:[{s:'Chhāyā', t:'Little messenger. You gave me so many seal-words on the way up. Did you never wonder where they went?'}],
-          else:[{s:'Chhāyā', t:'So the blind one’s loom found my knot. I did wonder who would weave it first.'}]},
-        {s:'Chhāyā', t:'Yes. I am Vritra’s herald. I carry his silence ahead of him, knot by knot.'},
-        {s:'Chhāyā', t:'I was a Dūta once, like you. In the great storm I called at every jewel. Only the serpent answered: “Then help me quiet them.”'},
-        {s:'Ānvi', t:'(softly) I remember that storm, {name}. We lost many messengers. We never went looking for them.'},
+        {if:'chhaya_fooled>=2', then:[{s:'Nox', t:'Little messenger. You gave me so many seal-words on the way up. Did you never wonder where they went?'}],
+          else:[{s:'Nox', t:'So the blind one’s loom found my knot. I did wonder who would weave it first.'}]},
+        {s:'Nox', t:'Yes. I am Hush’s herald. I carry his silence ahead of him, knot by knot.'},
+        {s:'Nox', t:'I was a Runner once, like you. In the great storm I called at every jewel. Only the serpent answered: “Then help me quiet them.”'},
+        {s:'Mira', t:'(softly) I remember that storm, {name}. We lost many messengers. We never went looking for them.'},
         {choice:{ prompt:'The herald stands unmasked. What do you do?', options:[
           {text:'“I hear you now.” Offer your hand, keep your secrets', harmony:1, add:{chhaya_kind:1}, set:{l26_heard_chhaya:true},
-            reply:[{s:'Chhāyā', t:'...No one has said that in a hundred years. It changes nothing. Yet.'},
-                   {s:'Chhāyā', t:'My diary is in the east court, by the way. I get careless when I am sad.'}]},
+            reply:[{s:'Nox', t:'...No one has said that in a hundred years. It changes nothing. Yet.'},
+                   {s:'Nox', t:'My diary is in the east court, by the way. I get careless when I am sad.'}]},
           {text:'Share the herald’s IOCs with every realm’s watch', vigilance:1, set:{l26_published_herald:true},
-            reply:[{s:'Chhāyā', t:'So now I am an indicator. Hash, IP, domain. I will simply change them.'},
-                   {s:'Ānvi', t:'Let them. We also wrote down their habits, and habits are much harder to change.'}]},
+            reply:[{s:'Nox', t:'So now I am an indicator. Hash, IP, domain. I will simply change them.'},
+                   {s:'Mira', t:'Let them. We also wrote down their habits, and habits are much harder to change.'}]},
           {text:'Trade: your seal-word for the serpent’s map', vigilance:-1, seeds:1, add:{chhaya_fooled:1}, set:{l26_traded:true}, clue:'c26_falsemap',
-            reply:[{s:'Chhāyā', t:'Done. Ah, how easy you are. Here is your map. Every word of it is true. I promise.'}]} ]}},
+            reply:[{s:'Nox', t:'Done. Ah, how easy you are. Here is your map. Every word of it is true. I promise.'}]} ]}},
         {solve:'chhaya'}
       ],
-      again:[{s:'Chhāyā', t:'Go on, weaver. The serpent waits at the summit. So, perhaps, do I.'}] },
-    { type:'clue', id:'c26_falsemap', virtual:true, title:'Chhāyā’s “map”',
+      again:[{s:'Nox', t:'Go on, weaver. The serpent waits at the summit. So, perhaps, do I.'}] },
+    { type:'clue', id:'c26_falsemap', virtual:true, title:'Nox’s “map”',
       text:'“The herald’s beacon is technique T1486 and speaks only Telnet, port 23. Trust me.”' },
 
     { type:'clue', id:'c26_diary', model:'scroll', label:'Dropped diary', x:24, z:-25, hidden:'echo',
@@ -201,7 +201,7 @@ GAME.registerLevel({
     { type:'deco', model:'flag', x:16, z:26 }, { type:'deco', model:'flag', x:-16, z:29 }
   ],
   vault: { x:0, z:-27, title:'Seal of the Oracle’s Loom',
-    intro:[{s:'Tantuvī', t:'Five knots seal the loom. Each needs a thread from your satchel and a lesson from your head.'}],
+    intro:[{s:'Thea', t:'Five knots seal the loom. Each needs a thread from your satchel and a lesson from your head.'}],
     locks:[
       { name:'Knot of Pain', clues:['c26_tally'],
         challenge:{ kind:'order', q:'Rank the herald’s marks from the hunter’s tally by how much blocking each one pains the herald. Least pain first.',
@@ -231,7 +231,7 @@ GAME.registerLevel({
           pairs:[['STIX','The shared JSON language of threat intel'],['TAXII','The HTTPS service that carries STIX bundles'],
                  ['TIP (MISP, OpenCTI)','Collects feeds, then scores, links and shares IOCs'],['TLP label','Says who may receive the report'],
                  ['Confidence + expiry on an IOC','Keeps stale indicators from blocking honest traffic']],
-          hint:'Nakṣa at the Feed Well, and the bundle you carried, explain all five.',
-          why:'STIX is the language, TAXII the road, a TIP the library that scores and shares, TLP the sharing rule. Aged, scored IOCs block Vritra, not caravans.' } }
+          hint:'Nika at the Feed Well, and the bundle you carried, explain all five.',
+          why:'STIX is the language, TAXII the road, a TIP the library that scores and shares, TLP the sharing rule. Aged, scored IOCs block Hush, not caravans.' } }
     ] }
 });

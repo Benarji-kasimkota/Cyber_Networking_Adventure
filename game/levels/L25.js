@@ -9,14 +9,14 @@ GAME.registerLevel({
   start: [0, 28],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Watchtower. Night shift. From up here the guardians watch every garden, gate and road of the High Net.' },
-    { s: 'Ānvi', t: 'This is a SOC, a Security Operations Centre: people, tools and routines that watch, judge and respond, all night long.' },
-    { s: 'Ānvi', t: 'Captain Dhruva runs the watch. Be useful, be quick, and do not touch the captain\'s tea.' }
+    { s: 'Mira', t: 'The Watchtower. Night shift. From up here the guardians watch every garden, gate and road of the High Net.' },
+    { s: 'Mira', t: 'This is a SOC, a Security Operations Centre: people, tools and routines that watch, judge and respond, all night long.' },
+    { s: 'Mira', t: 'Captain Drew runs the watch. Be useful, be quick, and do not touch the captain\'s tea.' }
   ],
   outro: [
-    { s: 'Dhruva', t: 'Rules written, alerts triaged, decoys set, patches planned. That is a good shift, {name}. Cup eleven. Earned.' },
-    { s: 'Ila', t: 'I closed my queue! Almost. I closed most of my queue.' },
-    { s: 'Ānvi', t: 'You can see attacks now. Next, the Oracle\'s Loom will show you WHO is behind them. Something about Chhāyā troubles me.' }
+    { s: 'Drew', t: 'Rules written, alerts triaged, decoys set, patches planned. That is a good shift, {name}. Cup eleven. Earned.' },
+    { s: 'Isla', t: 'I closed my queue! Almost. I closed most of my queue.' },
+    { s: 'Mira', t: 'You can see attacks now. Next, the Oracle\'s Loom will show you WHO is behind them. Something about Nox troubles me.' }
   ],
   entities: [
     // ---------- the watch hall ----------
@@ -28,53 +28,53 @@ GAME.registerLevel({
     { type: 'wall', from: [12, 0], to: [30, 0], h: 1.5 },
 
     // ---------- people ----------
-    { type: 'npc', id: 'dhruva', model: 'guard', label: 'Captain Dhruva', x: -6, z: 20,
+    { type: 'npc', id: 'dhruva', model: 'guard', label: 'Captain Drew', x: -6, z: 20,
       talk: [
-        { s: 'Dhruva', t: 'Dhruva, captain of the watch. The web-keeper below is my cousin: our family names every child for the pole star. Cup nine.' },
+        { s: 'Drew', t: 'Drew, captain of the watch. The web-keeper below is my cousin: our family names every child for the pole star. Cup nine.' },
         { if: 'l22_offbook',
-          then: [{ s: 'Dhruva', t: 'Odd thing. Some nights ago, someone scanned the valley clinic, 10.99.x.x, from the ridge. We logged it. Hm.' }],
-          else: [{ s: 'Dhruva', t: 'We saw scans from the ridge last week. Inside the writ, and the writ was filed with us. Tidy work.' }] },
+          then: [{ s: 'Drew', t: 'Odd thing. Some nights ago, someone scanned the valley clinic, 10.99.x.x, from the ridge. We logged it. Hm.' }],
+          else: [{ s: 'Drew', t: 'We saw scans from the ridge last week. Inside the writ, and the writ was filed with us. Tidy work.' }] },
         { if: 'l21_phished',
-          then: [{ s: 'Dhruva', t: 'Also: a masked host tried your OLD seal-word at the gate. Good thing you changed it.' }] },
-        { s: 'Dhruva', t: 'Logs are only noise until someone writes a rule that turns them into an alarm. Tonight that someone is you.' }
+          then: [{ s: 'Drew', t: 'Also: a masked host tried your OLD seal-word at the gate. Good thing you changed it.' }] },
+        { s: 'Drew', t: 'Logs are only noise until someone writes a rule that turns them into an alarm. Tonight that someone is you.' }
       ],
-      again: [{ s: 'Dhruva', t: 'Detect, triage, respond, improve. Then more tea. That is the whole job.' }] },
+      again: [{ s: 'Drew', t: 'Detect, triage, respond, improve. Then more tea. That is the whole job.' }] },
 
-    { type: 'npc', id: 'ila', model: 'scribe', label: 'Ila, Tier 1 Analyst', x: 16, z: -5,
+    { type: 'npc', id: 'ila', model: 'scribe', label: 'Isla, Tier 1 Analyst', x: 16, z: -5,
       talk: [
-        { s: 'Ila', t: 'Hi! Ila, Tier 1, named for my grandmother in the Tower of Seven Floors. 400 alerts tonight, and 390 came from ONE rule.' },
-        { s: 'Ila', t: 'It shouts "brute force!" every time the backup host logs in. Every night. At 02:00. I dream about it.' },
-        { choice: { prompt: 'Ila\'s queue is drowning in one noisy rule. What do you do?', options: [
-          { text: 'Mute the rule tonight so Ila can breathe', harmony: 1, vigilance: -1, set: { l25_rule_muted: true },
+        { s: 'Isla', t: 'Hi! Isla, Tier 1, named for my grandmother in the Tower of Seven Floors. 400 alerts tonight, and 390 came from ONE rule.' },
+        { s: 'Isla', t: 'It shouts "brute force!" every time the backup host logs in. Every night. At 02:00. I dream about it.' },
+        { choice: { prompt: 'Isla\'s queue is drowning in one noisy rule. What do you do?', options: [
+          { text: 'Mute the rule tonight so Isla can breathe', harmony: 1, vigilance: -1, set: { l25_rule_muted: true },
             reply: [
-              { s: 'Ila', t: 'Oh, the silence! Thank you!' },
-              { s: 'Ānvi', t: 'Kind, and now a real brute force would also be silent. Alert fatigue tempts every SOC into blind spots.' }
+              { s: 'Isla', t: 'Oh, the silence! Thank you!' },
+              { s: 'Mira', t: 'Kind, and now a real brute force would also be silent. Alert fatigue tempts every SOC into blind spots.' }
             ] },
           { text: 'Keep it loud; we triage all 400 together', vigilance: 1, harmony: -1, set: { l25_triaged_all: true },
             reply: [
-              { s: 'Ila', t: 'All four hundred? Together? ...Okay. Okay! I will get more tea.' },
-              { s: 'Ānvi', t: 'Thorough, and nobody can do this every night. Burned-out analysts miss things too.' }
+              { s: 'Isla', t: 'All four hundred? Together? ...Okay. Okay! I will get more tea.' },
+              { s: 'Mira', t: 'Thorough, and nobody can do this every night. Burned-out analysts miss things too.' }
             ] },
           { text: 'Tune it: threshold, and exclude the backup host', vigilance: 1, seeds: -1, set: { l25_tuned_rule: true },
             reply: [
-              { s: 'Ila', t: 'You spent a whole lotus seed of time on it, but... ten alerts! Ten REAL alerts!' },
-              { s: 'Ānvi', t: 'That is detection engineering: tune with care, document the exclusion, and test that real attacks still fire.' }
+              { s: 'Isla', t: 'You spent a whole lotus seed of time on it, but... ten alerts! Ten REAL alerts!' },
+              { s: 'Mira', t: 'That is detection engineering: tune with care, document the exclusion, and test that real attacks still fire.' }
             ] }
         ] } }
       ],
       again: [
-        { if: 'l25_tuned_rule', then: [{ s: 'Ila', t: 'Ten alerts, ten stories. I like this job again.' }],
-          else: [{ s: 'Ila', t: 'Bring me the Sigma scroll when you find it? Write once, run on any SIEM, they say.' }] }
+        { if: 'l25_tuned_rule', then: [{ s: 'Isla', t: 'Ten alerts, ten stories. I like this job again.' }],
+          else: [{ s: 'Isla', t: 'Bring me the Sigma scroll when you find it? Write once, run on any SIEM, they say.' }] }
       ] },
 
-    { type: 'npc', id: 'gopala', model: 'fisher', label: 'Old Gopāla, Decoy-Keeper', x: -20, z: -7,
+    { type: 'npc', id: 'gopala', model: 'fisher', label: 'Old Gil, Decoy-Keeper', x: -20, z: -7,
       talk: [
-        { s: 'Gopāla', t: 'Shh, I am talking to my goats. They are not real goats. They are decoys. Do not tell them.' },
-        { s: 'Gopāla', t: 'No honest shepherd ever visits my fake pen. So anyone who touches it is a wolf. Simple. Beautiful.' },
-        { s: 'Gopāla', t: 'Real watchers call these honeypots. Cowrie pretends to be an SSH server, T-Pot bundles many, Canary tokens hide in files.' },
-        { s: 'Gopāla', t: 'Light my four decoy lamps around the pen. Then the trap is set.' }
+        { s: 'Gil', t: 'Shh, I am talking to my goats. They are not real goats. They are decoys. Do not tell them.' },
+        { s: 'Gil', t: 'No honest shepherd ever visits my fake pen. So anyone who touches it is a wolf. Simple. Beautiful.' },
+        { s: 'Gil', t: 'Real watchers call these honeypots. Cowrie pretends to be an SSH server, T-Pot bundles many, Canary tokens hide in files.' },
+        { s: 'Gil', t: 'Light my four decoy lamps around the pen. Then the trap is set.' }
       ],
-      again: [{ s: 'Gopāla', t: 'A honeypot has no real users. Every touch is a lead. Except mine, I am allowed.' }] },
+      again: [{ s: 'Gil', t: 'A honeypot has no real users. Every touch is a lead. Except mine, I am allowed.' }] },
 
     // ---------- trial 1: SOC tiers ----------
     { type: 'station', id: 'tiers', model: 'bell', label: 'Bell of the Watch', x: 0, z: 14,
@@ -89,7 +89,7 @@ GAME.registerLevel({
         pairs: [['Tier 1 analyst', 'Triages alerts, closes noise, escalates'], ['Tier 2 analyst', 'Investigates confirmed incidents in depth'], ['Tier 3 / threat hunter', 'Hunts hidden threats, analyses malware'],
           ['Detection engineer', 'Writes, tests and tunes detection rules'], ['SOC manager', 'Runs shifts, metrics, reports to leaders']],
         hint: 'The higher the tier, the deeper and rarer the work.',
-        why: 'Tiers let the many alerts get a fast first look while rare, hard cases reach the deepest experts. Dhruva is the manager; Ila is Tier 1.' },
+        why: 'Tiers let the many alerts get a fast first look while rare, hard cases reach the deepest experts. Drew is the manager; Isla is Tier 1.' },
       learn: { title: 'The SOC', text: 'A Security Operations Centre watches 24/7. Tier 1: triage. Tier 2: incident investigation. Tier 3: hunting, malware analysis. Plus detection engineers and a manager. Tools: SIEM, EDR, IDS, ticketing.' } },
 
     // ---------- trial 2: IDS vs IPS ----------
@@ -131,7 +131,7 @@ GAME.registerLevel({
       learn: { title: 'Snort / Suricata rules', text: 'action proto src sport -> dst dport (options). Example: alert tcp $EXTERNAL_NET any -> $HOME_NET 22 (msg:"SSH"; sid:1000001; rev:1;). Options: msg, content, flow, detection_filter, sid, rev. Suricata reads the same format.' } },
 
     // ---------- trial 4: triage ----------
-    { type: 'station', id: 'triage', model: 'shelf', label: 'Ila\'s Alert Shelf', x: 10, z: -16,
+    { type: 'station', id: 'triage', model: 'shelf', label: 'Isla\'s Alert Shelf', x: 10, z: -16,
       objective: 'Triage the night\'s alerts',
       teach: [
         { t: 'Every alert gets a verdict. True positive: alert, and it was real. False positive: alert, but harmless. False negative: real attack, no alert.',
@@ -147,7 +147,7 @@ GAME.registerLevel({
       learn: { title: 'Alert triage', text: 'TP: alert + real attack. FP: alert, no attack. FN: attack, no alert. TN: no alert, no attack. Triage = decide fast, document why, escalate real ones. Baselines (what normal looks like, learned by UEBA tools) make anomalies stand out.' } },
 
     // ---------- trial 5: honeypot ring (beacons) ----------
-    { type: 'beacons', id: 'decoys', label: 'Gopāla\'s Decoy Lamps', points: [[-25, -14], [-20, -19], [-15, -14], [-20, -10.5]],
+    { type: 'beacons', id: 'decoys', label: 'Gil\'s Decoy Lamps', points: [[-25, -14], [-20, -19], [-15, -14], [-20, -10.5]],
       shape: 'ring', ordered: false,
       prompt: 'Light all four decoy lamps to close the honeypot ring around the fake pen.',
       objective: 'Set the honeypot ring',
@@ -155,7 +155,7 @@ GAME.registerLevel({
 
     // ---------- trial 6: Sigma scroll (courier) ----------
     { type: 'courier', id: 'sigma', model: 'scroll', label: 'Sigma scroll', x: -5, z: 5,
-      objective: 'Carry the Sigma rule to Ila', item: 'Sigma rule scroll', to: 'ila',
+      objective: 'Carry the Sigma rule to Isla', item: 'Sigma rule scroll', to: 'ila',
       learn: { title: 'Sigma & detection engineering', text: 'Sigma is a vendor-neutral YAML format for log detections. Tools like sigma-cli (pySigma) convert one rule into Splunk SPL, Elastic queries or Sentinel KQL. Detection engineering: write, test, tune, version and retire rules.' } },
 
     // ---------- clues ----------
@@ -191,13 +191,13 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -28, title: 'The Lamp of the Watch',
-    intro: [{ s: 'Ānvi', t: 'The great lamp lights only for a watcher who can write a rule, spot an anomaly, plan a patch and harden a host.' }],
+    intro: [{ s: 'Mira', t: 'The great lamp lights only for a watcher who can write a rule, spot an anomaly, plan a patch and harden a host.' }],
     locks: [
       { name: 'The Rule Lock', clues: ['pcap_tag'],
         challenge: { kind: 'input', q: 'Finish the rule from the humming crystal (Echo finds it east): alert tcp 203.0.113.9 any -> $HOME_NET ___ (content:"VRITRA"; sid:1000002;). Which port?',
           answers: ['25', 'tcp/25', '25/tcp', 'port 25'], placeholder: 'a port number',
           hint: 'Your satchel says which service the knocks target. Which port does SMTP use?',
-          why: 'SMTP is TCP 25. The rule pairs WHERE (header) with WHAT (content) so it fires on Vritra\'s mail knocks and nothing else.' } },
+          why: 'SMTP is TCP 25. The rule pairs WHERE (header) with WHAT (content) so it fires on Hush\'s mail knocks and nothing else.' } },
       { name: 'The Baseline Lock', clues: ['baseline'],
         challenge: { kind: 'choice', q: 'Read the logins chart from your satchel. Which hour breaks the baseline, and what does Tier 1 do?',
           options: ['03:00: open a ticket and investigate', '02:00: it is slightly low, escalate', 'None: logins always vary', '04:00: block every user'],

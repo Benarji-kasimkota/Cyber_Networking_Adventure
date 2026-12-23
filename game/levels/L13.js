@@ -9,48 +9,48 @@ GAME.registerLevel({
   start: [0, 26],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'The Couriers\' Guildhall, {name}. Every service of the Net keeps a desk in here.' },
-    { s: 'Ānvi', t: 'Mail, logins, clocks, directories. Each desk has a door number: its port.' },
-    { s: 'Ānvi', t: 'Old desks shout in plain text. Newer desks whisper in code. Vritra adores a shout.' },
-    { s: 'Ānvi', t: 'Greet Guildmaster Mitra in the courtyard, then earn the Postmaster\'s vault in the north.' }
+    { s: 'Mira', t: 'The Couriers\' Guildhall, {name}. Every service of the Net keeps a desk in here.' },
+    { s: 'Mira', t: 'Mail, logins, clocks, directories. Each desk has a door number: its port.' },
+    { s: 'Mira', t: 'Old desks shout in plain text. Newer desks whisper in code. Hush adores a shout.' },
+    { s: 'Mira', t: 'Greet Guildmaster Milo in the courtyard, then earn the Postmaster\'s vault in the north.' }
   ],
   outro: [
-    { s: 'Mitra', t: 'Sealed doors, honest letters, clocks that agree. A proper guild again!' },
+    { s: 'Milo', t: 'Sealed doors, honest letters, clocks that agree. A proper guild again!' },
     { if: 'l13_telnet_kept',
-      then: [{ s: 'Bhaskar', t: 'STILL SHOUTING! ...a little quieter. Someone has been copying down my shouts.' }],
-      else: [{ s: 'Bhaskar', t: 'I whisper now. SSH. It feels... dignified.' }] },
-    { s: 'Ānvi', t: 'Next, the Scroll Courts. Every web page you ever opened was a petition filed there.' }
+      then: [{ s: 'Basil', t: 'STILL SHOUTING! ...a little quieter. Someone has been copying down my shouts.' }],
+      else: [{ s: 'Basil', t: 'I whisper now. SSH. It feels... dignified.' }] },
+    { s: 'Mira', t: 'Next, the Scroll Courts. Every web page you ever opened was a petition filed there.' }
   ],
   entities: [
     // ---------- courtyard (south) ----------
-    { type: 'npc', id: 'mitra', model: 'elder', label: 'Guildmaster Mitra', x: 6, z: 20,
+    { type: 'npc', id: 'mitra', model: 'elder', label: 'Guildmaster Milo', x: 6, z: 20,
       talk: [
-        { s: 'Mitra', t: 'Welcome, young courier! I am Mitra, Guildmaster. White feathers, grey temper.' },
-        { s: 'Mitra', t: 'One server can run many services at once. The port number says which desk you knock on.' },
-        { s: 'Mitra', t: 'Most services have an old loud way and a newer sealed way. 143 shouts; 993 whispers in TLS.' },
-        { s: 'Mitra', t: 'Our member roll lives in LDAP, the directory: port 389, or 636 when sealed. Active Directory speaks it.' },
-        { s: 'Mitra', t: 'And RDP, remote desktop on 3389? Never leave it facing the street. A VPN and MFA, or nothing.' }
+        { s: 'Milo', t: 'Welcome, young courier! I am Milo, Guildmaster. White feathers, grey temper.' },
+        { s: 'Milo', t: 'One server can run many services at once. The port number says which desk you knock on.' },
+        { s: 'Milo', t: 'Most services have an old loud way and a newer sealed way. 143 shouts; 993 whispers in TLS.' },
+        { s: 'Milo', t: 'Our member roll lives in LDAP, the directory: port 389, or 636 when sealed. Active Directory speaks it.' },
+        { s: 'Milo', t: 'And RDP, remote desktop on 3389? Never leave it facing the street. A VPN and MFA, or nothing.' }
       ],
       again: [
-        { s: 'Mitra', t: 'Letters reach me by SMTP, and I read them with IMAP, so every desk of mine sees the same inbox.' },
-        { s: 'Mitra', t: 'And a letter that says "From: Mitra" proves nothing by itself. Check the seals, always.' }
+        { s: 'Milo', t: 'Letters reach me by SMTP, and I read them with IMAP, so every desk of mine sees the same inbox.' },
+        { s: 'Milo', t: 'And a letter that says "From: Milo" proves nothing by itself. Check the seals, always.' }
       ] },
 
     { type: 'sign', id: 'guild_sign', model: 'banner', label: 'Guild charter', x: -4, z: 16,
-      text: 'GUILD CHARTER: Every service has its own door (port). Knock on the right one. Prefer the sealed door. Shouting passwords is forbidden (Bhaskar, this means you).' },
+      text: 'GUILD CHARTER: Every service has its own door (port). Knock on the right one. Prefer the sealed door. Shouting passwords is forbidden (Basil, this means you).' },
 
-    { type: 'npc', id: 'kaal', model: 'monk', label: 'Kaal, timekeeper', x: -14, z: 25,
+    { type: 'npc', id: 'kaal', model: 'monk', label: 'Otto, timekeeper', x: -14, z: 25,
       talk: [
-        { s: 'Kaal', t: 'Tick. I am Kaal, keeper of the clock tower. Every clock in the guild asks me the time.' },
-        { s: 'Kaal', t: 'That is NTP, the Network Time Protocol. It answers on UDP port 123.' },
-        { s: 'Kaal', t: 'Stratum 1 servers learn from atomic or GPS clocks (stratum 0). Everyone else learns from them.' },
-        { s: 'Kaal', t: 'Why care? Logs from clocks that disagree tell lies. Kerberos rejects tickets 5 minutes off.' },
-        { s: 'Kaal', t: 'Certificates check dates too. Now ring my bells: spell 123 in bits. Tock.' }
+        { s: 'Otto', t: 'Tick. I am Otto, keeper of the clock tower. Every clock in the guild asks me the time.' },
+        { s: 'Otto', t: 'That is NTP, the Network Time Protocol. It answers on UDP port 123.' },
+        { s: 'Otto', t: 'Stratum 1 servers learn from atomic or GPS clocks (stratum 0). Everyone else learns from them.' },
+        { s: 'Otto', t: 'Why care? Logs from clocks that disagree tell lies. Kerberos rejects tickets 5 minutes off.' },
+        { s: 'Otto', t: 'Certificates check dates too. Now ring my bells: spell 123 in bits. Tock.' }
       ],
-      again: [{ s: 'Kaal', t: 'A log line without the right time is just gossip.' }] },
+      again: [{ s: 'Otto', t: 'A log line without the right time is just gossip.' }] },
 
     { type: 'pads', id: 'clock_bells', label: 'The Clock Bells', x: -14, z: 19, values: [128, 64, 32, 16, 8, 4, 2, 1], target: 123,
-      prompt: 'Kaal\'s bells are bits. Ring the bells that spell NTP\'s port: UDP 123.',
+      prompt: 'Otto\'s bells are bits. Ring the bells that spell NTP\'s port: UDP 123.',
       objective: 'Ring NTP\'s port in the bells',
       learn: { title: 'NTP (UDP 123)', text: 'NTP keeps clocks in sync. Stratum 1 servers sync to reference clocks (GPS, atomic); others sync to them. Right time makes logs line up, lets Kerberos work (5-minute skew limit) and keeps certificate dates honest.' } },
 
@@ -82,24 +82,24 @@ GAME.registerLevel({
       learn: { title: 'Service ports', text: 'SMTP 25 (relay) & 587 (submission), IMAP 143/993, POP3 110/995, SSH 22, Telnet 23, RDP 3389, LDAP 389/636, NTP 123, SNMP 161/162. The TLS-wrapped port is usually the one to use.' } },
 
     // ---------- west room: the post office ----------
-    { type: 'npc', id: 'leela', model: 'scribe', label: 'Leela, postmistress', x: -16, z: 6,
+    { type: 'npc', id: 'leela', model: 'scribe', label: 'Lottie, postmistress', x: -16, z: 6,
       talk: [
-        { s: 'Leela', t: 'Leela, postmistress! Letters in, letters out, quick quick!' },
-        { s: 'Leela', t: 'Your mail app hands a letter to our server on port 587, in TLS: that\'s SMTP. We relay it server to server on port 25.' },
-        { s: 'Leela', t: 'It waits there until fetched: IMAP keeps it on the server and syncs. POP3 downloads it, usually deleting it.' },
-        { s: 'Leela', t: 'Problem: anyone can write any "From:" on a letter. So receivers check three seals: SPF, DKIM, DMARC.' },
-        { s: 'Leela', t: 'Take the letter in my outbox to Guildmaster Mitra in the courtyard, would you? Quick quick!' }
+        { s: 'Lottie', t: 'Lottie, postmistress! Letters in, letters out, quick quick!' },
+        { s: 'Lottie', t: 'Your mail app hands a letter to our server on port 587, in TLS: that\'s SMTP. We relay it server to server on port 25.' },
+        { s: 'Lottie', t: 'It waits there until fetched: IMAP keeps it on the server and syncs. POP3 downloads it, usually deleting it.' },
+        { s: 'Lottie', t: 'Problem: anyone can write any "From:" on a letter. So receivers check three seals: SPF, DKIM, DMARC.' },
+        { s: 'Lottie', t: 'Take the letter in my outbox to Guildmaster Milo in the courtyard, would you? Quick quick!' }
       ],
       again: [
-        { s: 'Leela', t: 'A forged letter sits in my dead-letter bin. Check its seals before you believe a word.' },
-        { s: 'Leela', t: 'Forgers love urgency: "at once", "tell no one". Real guildmasters rarely panic.' }
+        { s: 'Lottie', t: 'A forged letter sits in my dead-letter bin. Check its seals before you believe a word.' },
+        { s: 'Lottie', t: 'Forgers love urgency: "at once", "tell no one". Real guildmasters rarely panic.' }
       ] },
 
     { type: 'clue', id: 'clue_header', model: 'pot', label: 'Dead-letter bin', x: -20, z: 9,
-      title: 'Suspicious letter', text: 'From: mitra@couriers.guild | Received: from 198.51.100.66 | DKIM-Signature: (none) | "Pay the bearer 50 seeds at once. Tell no one. -Mitra"' },
+      title: 'Suspicious letter', text: 'From: mitra@couriers.guild | Received: from 198.51.100.66 | DKIM-Signature: (none) | "Pay the bearer 50 seeds at once. Tell no one. -Milo"' },
 
-    { type: 'courier', id: 'mail_letter', model: 'chest', label: 'Leela\'s outbox', x: -20, z: -2,
-      objective: 'Deliver a letter the SMTP way', item: 'Letter for Guildmaster Mitra', to: 'mitra',
+    { type: 'courier', id: 'mail_letter', model: 'chest', label: 'Lottie\'s outbox', x: -20, z: -2,
+      objective: 'Deliver a letter the SMTP way', item: 'Letter for Guildmaster Milo', to: 'mitra',
       learn: { title: 'How email travels', text: 'Your app submits mail by SMTP (587, TLS). Servers relay it by SMTP (25). It waits in the mailbox until you read it with IMAP (993: stays on the server, synced) or POP3 (995: downloaded).' } },
 
     { type: 'station', id: 'seals', model: 'altar', label: 'The Seal Table', x: -18, z: -12,
@@ -117,22 +117,22 @@ GAME.registerLevel({
       learn: { title: 'SPF, DKIM, DMARC', text: 'SPF (DNS TXT) lists IPs allowed to send for a domain. DKIM signs each mail; receivers verify it with a public key in DNS. DMARC requires SPF or DKIM to align with the From: domain and says none, quarantine or reject.' } },
 
     // ---------- east room: the crier & the loom ----------
-    { type: 'npc', id: 'bhaskar', model: 'guard', label: 'Bhaskar, town crier', x: 16, z: 6,
+    { type: 'npc', id: 'bhaskar', model: 'guard', label: 'Basil, town crier', x: 16, z: 6,
       talk: [
-        { s: 'Bhaskar', t: 'HEAR YE! I am Bhaskar, Crier of the Guild! I shout every message across the hall!' },
-        { s: 'Bhaskar', t: 'Passwords too! "LOOM LOGIN: ADMIN, PASSWORD: WEFT99!" Everyone hears. Efficient!' },
-        { s: 'Ānvi', t: 'That\'s Telnet, port 23: plain-text logins that anyone on the wire can read. SSH, port 22, encrypts them and checks the server\'s key.' },
-        { s: 'Bhaskar', t: 'But the old loom only understands shouting! Switch me off and the weavers stop for a week.' },
+        { s: 'Basil', t: 'HEAR YE! I am Basil, Crier of the Guild! I shout every message across the hall!' },
+        { s: 'Basil', t: 'Passwords too! "LOOM LOGIN: ADMIN, PASSWORD: WEFT99!" Everyone hears. Efficient!' },
+        { s: 'Mira', t: 'That\'s Telnet, port 23: plain-text logins that anyone on the wire can read. SSH, port 22, encrypts them and checks the server\'s key.' },
+        { s: 'Basil', t: 'But the old loom only understands shouting! Switch me off and the weavers stop for a week.' },
         { choice: { prompt: 'The old loom only speaks Telnet. What do you decide?', options: [
           { text: 'Keep Telnet. The weavers need the loom.', harmony: 1, vigilance: -1, set: { l13_telnet_kept: true },
-            reply: [{ s: 'Bhaskar', t: 'HUZZAH! ...Why is that masked shadow by the window taking notes?' }] },
+            reply: [{ s: 'Basil', t: 'HUZZAH! ...Why is that masked shadow by the window taking notes?' }] },
           { text: 'Turn Telnet off today. The weavers wait.', vigilance: 1, harmony: -1, set: { l13_telnet_off: true },
-            reply: [{ s: 'Bhaskar', t: 'Silence. A week without weaving. The weavers are glaring at you.' }] },
+            reply: [{ s: 'Basil', t: 'Silence. A week without weaving. The weavers are glaring at you.' }] },
           { text: 'Fence the loom: own wire, reached only via SSH (a seed)', vigilance: 1, seeds: -1, set: { l13_telnet_fenced: true },
-            reply: [{ s: 'Bhaskar', t: 'A shout in a sealed room, reached by a whisper? Clever. Pricey.' }, { s: 'Ānvi', t: 'A jump host. Isolate what you cannot replace yet.' }] }
+            reply: [{ s: 'Basil', t: 'A shout in a sealed room, reached by a whisper? Clever. Pricey.' }, { s: 'Mira', t: 'A jump host. Isolate what you cannot replace yet.' }] }
         ] } }
       ],
-      again: [{ s: 'Bhaskar', t: 'Some say SFTP is like FTP that went to finishing school. I SAY IT LOUDLY.' }] },
+      again: [{ s: 'Basil', t: 'Some say SFTP is like FTP that went to finishing school. I SAY IT LOUDLY.' }] },
 
     { type: 'station', id: 'upgrade', model: 'loom', label: 'The Guild Loom', x: 16, z: -5,
       objective: 'Upgrade the guild to sealed protocols',
@@ -152,7 +152,7 @@ GAME.registerLevel({
       learn: { title: 'Secure vs insecure', text: 'Telnet, FTP, HTTP, LDAP and SNMP v1/v2c send data, even passwords, in plain text. Use SSH, SFTP/FTPS, HTTPS, LDAPS and SNMPv3. RDP (3389) belongs behind a VPN or gateway with MFA, never open to the Internet.' } },
 
     { type: 'clue', id: 'clue_snmp', model: 'scroll', label: 'Loom config scrap', x: 20, z: -14,
-      title: 'Loom config scrap', text: 'snmp-server community public RO   ! SNMPv2c, UDP 161, read-only. "Nobody will ever guess it" - Bhaskar' },
+      title: 'Loom config scrap', text: 'snmp-server community public RO   ! SNMPv2c, UDP 161, read-only. "Nobody will ever guess it" - Basil' },
 
     // ---------- hazards ----------
     { type: 'hazard', id: 'forged_letters', kind: 'spoof', path: [[-6, -10], [6, -10], [6, -16], [-6, -16]], speed: 3, radius: 0.8 },
@@ -193,8 +193,8 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -26, title: 'The Postmaster\'s Sorting Vault',
     intro: [
-      { s: 'Leela', t: 'The Postmaster\'s vault! It only opens for someone who can sort truth from forgery.' },
-      { s: 'Ānvi', t: 'The forged letter, the carved records, the loom scrap. Your Satchel (Tab) holds what you need.' }
+      { s: 'Lottie', t: 'The Postmaster\'s vault! It only opens for someone who can sort truth from forgery.' },
+      { s: 'Mira', t: 'The forged letter, the carved records, the loom scrap. Your Satchel (Tab) holds what you need.' }
     ],
     locks: [
       { name: 'The Forged Seal', clues: ['clue_header', 'clue_spf'],
@@ -204,7 +204,7 @@ GAME.registerLevel({
           why: '198.51.100.66 is not one of the two listed IPs, and "-all" means every other sender fails (a hard fail). "~all" would have been a soft fail.' } },
       { name: 'The Verdict Lock', clues: ['clue_header', 'clue_spf'],
         challenge: { kind: 'choice', q: 'SPF failed, there is no DKIM signature, and the domain publishes DMARC p=reject. What does the receiving server do?',
-          options: ['Deliver it to the inbox', 'Reject the letter', 'Forward it to Mitra', 'Add 198.51.100.66 to SPF'], answer: 1,
+          options: ['Deliver it to the inbox', 'Reject the letter', 'Forward it to Milo', 'Add 198.51.100.66 to SPF'], answer: 1,
           why: 'Neither SPF nor DKIM passes in alignment, so DMARC fails, and p=reject tells receivers to refuse it. The forger\'s "urgent" letter never reaches a mailbox.' } },
       { name: 'The Journey Lock', clues: [],
         challenge: { kind: 'order', q: 'Put an email\'s journey in order, from writing to reading.',

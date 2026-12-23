@@ -10,53 +10,53 @@ GAME.registerLevel({
   start: [0, 27],
   unlock: 'trace',
   intro: [
-    { s: 'Ānvi', t: 'River lands, {name}. Four waters meet here, and every boat must pick one.' },
-    { s: 'Ānvi', t: 'This village can only reach its own shore. Past the bridge, a router chooses each boat\'s river.' },
-    { s: 'Ānvi', t: 'Vritra\'s coil has muddied the ledgers. Boats circle the whirlpool, and parcels sink.' },
-    { s: 'Ānvi', t: 'A gift for the road: press T for Trace. It draws a dotted route to your next unfinished task.' },
-    { s: 'Ānvi', t: 'Real engineers have the same trick: traceroute shows every hop between here and there.' }
+    { s: 'Mira', t: 'River lands, {name}. Four waters meet here, and every boat must pick one.' },
+    { s: 'Mira', t: 'This village can only reach its own shore. Past the bridge, a router chooses each boat\'s river.' },
+    { s: 'Mira', t: 'Hush\'s coil has muddied the ledgers. Boats circle the whirlpool, and parcels sink.' },
+    { s: 'Mira', t: 'A gift for the road: press T for Trace. It draws a dotted route to your next unfinished task.' },
+    { s: 'Mira', t: 'Real engineers have the same trick: traceroute shows every hop between here and there.' }
   ],
   outro: [
-    { s: 'Kesar', t: 'Ledgers clean, lamps lit, boats on the right rivers. Aye. That\'ll do.' },
-    { if: 'l06_route_hijacked', then: [{ s: 'Varuni', t: 'Kanaka\'s parcels are flowing home again. The rivers forgive. Once.' }],
-      else: [{ s: 'Varuni', t: 'The registry held. Not one parcel of Kanaka\'s went down a liar\'s river.' }] },
-    { s: 'Ānvi', t: 'You matched prefixes, counted TTL and traced hops. That is a router\'s whole working day.' },
-    { s: 'Ānvi', t: 'Next, a tower of seven floors. Every message you have carried was secretly wrapped seven times.' }
+    { s: 'Kenzo', t: 'Ledgers clean, lamps lit, boats on the right rivers. Aye. That\'ll do.' },
+    { if: 'l06_route_hijacked', then: [{ s: 'Marina', t: 'Kanaka\'s parcels are flowing home again. The rivers forgive. Once.' }],
+      else: [{ s: 'Marina', t: 'The registry held. Not one parcel of Kanaka\'s went down a liar\'s river.' }] },
+    { s: 'Mira', t: 'You matched prefixes, counted TTL and traced hops. That is a router\'s whole working day.' },
+    { s: 'Mira', t: 'Next, a tower of seven floors. Every message you have carried was secretly wrapped seven times.' }
   ],
   entities: [
     // ---------- the village (south of the river) ----------
-    { type: 'npc', id: 'moti', model: 'child', label: 'Moti', x: -7, z: 22,
+    { type: 'npc', id: 'moti', model: 'child', label: 'Momo', x: -7, z: 22,
       talk: [
-        { s: 'Moti', t: 'Are you the messenger? My paper boats keep going round and round the whirlpool! Forever!' },
-        { s: 'Ānvi', t: 'Not forever, Moti. Every boat carries lamp-oil for a fixed number of landings. We call it TTL.' },
-        { s: 'Moti', t: 'Also my letter to Grandpa Dev is stuck. Our lane only reaches our lane.' },
-        { s: 'Moti', t: 'The harbourmaster past the bridge sends things everywhere-else. Can you carry it? It\'s by my hut.' }
+        { s: 'Momo', t: 'Are you the messenger? My paper boats keep going round and round the whirlpool! Forever!' },
+        { s: 'Mira', t: 'Not forever, Momo. Every boat carries lamp-oil for a fixed number of landings. We call it TTL.' },
+        { s: 'Momo', t: 'Also my letter to Grandpa Dev is stuck. Our lane only reaches our lane.' },
+        { s: 'Momo', t: 'The harbourmaster past the bridge sends things everywhere-else. Can you carry it? It\'s by my hut.' }
       ],
-      again: [{ s: 'Moti', t: 'Anything not on our lane goes to the harbourmaster. That\'s the rule. I made it a song.' }] },
-    { type: 'courier', id: 'moti_letter', model: 'scroll', label: 'Moti\'s letter', x: -11, z: 18,
-      objective: 'Carry Moti\'s letter to the harbourmaster', item: 'Letter for Grandpa Dev', to: 'kesar',
+      again: [{ s: 'Momo', t: 'Anything not on our lane goes to the harbourmaster. That\'s the rule. I made it a song.' }] },
+    { type: 'courier', id: 'moti_letter', model: 'scroll', label: 'Momo\'s letter', x: -11, z: 18,
+      objective: 'Carry Momo\'s letter to the harbourmaster', item: 'Letter for Grandpa Dev', to: 'kesar',
       learn: { title: 'Default gateway', text: 'A device only talks directly to neighbours on its own network. Everything else goes to its default gateway: the router at the edge, often the .1 address. At home, your Wi-Fi router is your gateway.' } },
     { type: 'sign', id: 'lane_sign', model: 'banner', label: 'Riverside Lane', x: 5, z: 21,
       text: 'Riverside Lane · network 192.168.10.0/24. For anywhere else, ask the harbourmaster past the bridge (gateway 192.168.10.1).' },
     { type: 'clue', id: 'moti_boat', model: 'boat', label: 'Paper boat in the reeds', x: 25, z: 19, scale: 0.5,
-      title: 'Moti\'s second boat', text: 'Crayon on a paper boat: "Launched from Ānvi\'s Windows jewel. Reached the harbour gate with TTL 121."' },
+      title: 'Momo\'s second boat', text: 'Crayon on a paper boat: "Launched from Mira\'s Windows jewel. Reached the harbour gate with TTL 121."' },
     { type: 'clue', id: 'ledger_page', model: 'scroll', label: 'Soggy ledger page', x: -26, z: 20, hidden: 'echo',
-      title: 'Kesar\'s summit ledger', text: '172.16.0.0/12 → Reed · 172.20.0.0/16 → Lotus · 172.20.8.0/22 → Stone · 0.0.0.0/0 → Sea' },
+      title: 'Kenzo\'s summit ledger', text: '172.16.0.0/12 → Reed · 172.20.0.0/16 → Lotus · 172.20.8.0/22 → Stone · 0.0.0.0/0 → Sea' },
 
     // the river bank with one bridge: the only way out of the village network
     { type: 'wall', from: [-32, 14], to: [-3, 14], h: 1 },
     { type: 'wall', from: [3, 14], to: [32, 14], h: 1 },
 
     // ---------- the crossroads ----------
-    { type: 'npc', id: 'kesar', model: 'fisher', label: 'Harbourmaster Kesar', x: 0, z: 8,
+    { type: 'npc', id: 'kesar', model: 'fisher', label: 'Harbourmaster Kenzo', x: 0, z: 8,
       talk: [
-        { s: 'Kesar', t: 'Aye. Kesar, keeper of the crossroads. Every boat bound for anywhere-not-here comes through me.' },
-        { s: 'Kesar', t: 'To this village I\'m the default gateway. In the real Net they\'d call me a router.' },
-        { s: 'Kesar', t: 'I don\'t know where a boat ends up. I only know the NEXT river. That\'s enough. Every keeper does the same.' },
-        { s: 'Kesar', t: 'My ledger says which river leads where. The routing table, your Ānvi calls it. Come read it.' }
+        { s: 'Kenzo', t: 'Aye. Kenzo, keeper of the crossroads. Every boat bound for anywhere-not-here comes through me.' },
+        { s: 'Kenzo', t: 'To this village I\'m the default gateway. In the real Net they\'d call me a router.' },
+        { s: 'Kenzo', t: 'I don\'t know where a boat ends up. I only know the NEXT river. That\'s enough. Every keeper does the same.' },
+        { s: 'Kenzo', t: 'My ledger says which river leads where. The routing table, your Mira calls it. Come read it.' }
       ],
-      again: [{ s: 'Kesar', t: 'Most specific line in the ledger wins. Always. Even when the Sea looks tempting.' }] },
-    { type: 'station', id: 'ledger', model: 'router', label: 'Kesar\'s Ledger', x: 7, z: 5,
+      again: [{ s: 'Kenzo', t: 'Most specific line in the ledger wins. Always. Even when the Sea looks tempting.' }] },
+    { type: 'station', id: 'ledger', model: 'router', label: 'Kenzo\'s Ledger', x: 7, z: 5,
       objective: 'Route the parcels by the ledger',
       teach: [
         { t: 'A router reads each packet\'s destination IP, looks it up in its routing table, and sends it toward the next hop.',
@@ -76,7 +76,7 @@ GAME.registerLevel({
         why: '10.20.5.9 fits /8, /16 and /24, so the /24 (Stone) wins. 198.51.100.4 fits only 0.0.0.0/0, the default route to the Sea.' },
       learn: { title: 'Longest-prefix match', text: 'A routing table lists destination networks and next hops. When several routes match, the router uses the longest prefix (most specific). 0.0.0.0/0, the default route, matches everything and is used when nothing better fits.' },
       give: 'summit_letter' },
-    { type: 'clue', id: 'summit_letter', virtual: true, title: 'Sealed summit letter', text: 'Addressed in gold ink: "To the Heart-Jewel keeper, 172.20.9.14." Kesar says it must leave by the right river.' },
+    { type: 'clue', id: 'summit_letter', virtual: true, title: 'Sealed summit letter', text: 'Addressed in gold ink: "To the Heart-Jewel keeper, 172.20.9.14." Kenzo says it must leave by the right river.' },
     { type: 'sign', id: 'trace_sign', model: 'banner', label: 'Waymark', x: -6, z: 10,
       text: 'Lost? Press T. Trace draws your route hop by hop, like `tracert` on Windows or `traceroute` on Linux.' },
 
@@ -108,7 +108,7 @@ GAME.registerLevel({
 
     // ---------- east: lamp-oil plates, the ping stone, the river spirit ----------
     { type: 'pads', id: 'ttl_plates', label: 'Lamp-Oil Plates', x: 16, z: -2, values: [32, 16, 8, 4, 2, 1], target: 12,
-      prompt: 'Moti\'s boat left a Linux hut with TTL 64 and reached the gate with TTL 52. Light plates adding up to the routers it crossed.',
+      prompt: 'Momo\'s boat left a Linux hut with TTL 64 and reached the gate with TTL 52. Light plates adding up to the routers it crossed.',
       objective: 'Count the hops from the lamp-oil',
       learn: { title: 'TTL (Time To Live)', text: 'Every IPv4 packet carries an 8-bit TTL. Each router subtracts 1; at 0 the packet is dropped and ICMP Time Exceeded goes back to the sender. Linux and macOS start at 64, Windows at 128. In IPv6 it is called Hop Limit.' } },
     { type: 'station', id: 'trace_stone', model: 'jewel', label: 'The Ping Stone', x: 23, z: -14,
@@ -126,24 +126,24 @@ GAME.registerLevel({
         hint: 'Each new probe is allowed one more hop than the last.',
         why: 'Raising TTL one step at a time makes every router on the way announce itself. Your T key, Trace, works the same way.' },
       learn: { title: 'ping & traceroute', text: 'ping = ICMP Echo Request/Reply: alive? round-trip time? traceroute/tracert = raise TTL 1, 2, 3... and collect Time Exceeded replies to map each hop. Windows: `ping`, `tracert`. Linux/macOS: `ping`, `traceroute` or `mtr`.' } },
-    { type: 'npc', id: 'varuni', model: 'spirit', label: 'Varuni of the Waters', x: 12, z: -21,
+    { type: 'npc', id: 'varuni', model: 'spirit', label: 'Marina of the Waters', x: 12, z: -21,
       talk: [
-        { s: 'Varuni', t: 'I am Varuni. Each kingdom on these rivers is an Autonomous System, with its own number, an ASN.' },
-        { s: 'Varuni', t: 'Kingdoms shout which waters they can reach. That shouting is BGP, the Border Gateway Protocol. It stitches the whole internet.' },
-        { s: 'Varuni', t: 'But a shout is not proof. A boat from Dhuli just cried: "Send all of Kanaka\'s parcels through us! We\'re faster!"' },
+        { s: 'Marina', t: 'I am Marina. Each kingdom on these rivers is an Autonomous System, with its own number, an ASN.' },
+        { s: 'Marina', t: 'Kingdoms shout which waters they can reach. That shouting is BGP, the Border Gateway Protocol. It stitches the whole internet.' },
+        { s: 'Marina', t: 'But a shout is not proof. A boat from Dhuli just cried: "Send all of Kanaka\'s parcels through us! We\'re faster!"' },
         { choice: { prompt: 'Dhuli claims the waters of Kanaka. Do the rivers believe it?', options: [
           { text: 'Believe Dhuli. They\'re poor and need the trade.', harmony: 1, seeds: 1, set: { l06_route_hijacked: true },
             reply: [
-              { s: 'Varuni', t: 'Trade booms in Dhuli... and Kanaka\'s parcels vanish down the wrong river.' },
-              { s: 'Ānvi', t: 'A BGP hijack. In 2008 one false announcement made YouTube unreachable around the world for about two hours.' },
-              { s: 'Varuni', t: 'Dhuli\'s elders are ashamed, but grateful. They send you a lotus seed.' }] },
+              { s: 'Marina', t: 'Trade booms in Dhuli... and Kanaka\'s parcels vanish down the wrong river.' },
+              { s: 'Mira', t: 'A BGP hijack. In 2008 one false announcement made YouTube unreachable around the world for about two hours.' },
+              { s: 'Marina', t: 'Dhuli\'s elders are ashamed, but grateful. They send you a lotus seed.' }] },
           { text: 'Check the kingdom registry first.', vigilance: 1, set: { l06_checked_registry: true }, clue: 'registry_seal',
             reply: [
-              { s: 'Varuni', t: 'The registry says those waters belong to Kanaka. Dhuli\'s claim is false.' },
-              { s: 'Ānvi', t: 'Real networks check announcements with route filters and RPKI. Dhuli\'s boatmen glare, but parcels stay safe.' }] }
+              { s: 'Marina', t: 'The registry says those waters belong to Kanaka. Dhuli\'s claim is false.' },
+              { s: 'Mira', t: 'Real networks check announcements with route filters and RPKI. Dhuli\'s boatmen glare, but parcels stay safe.' }] }
         ] } }
       ],
-      again: [{ s: 'Varuni', t: 'Inside a kingdom, OSPF finds the cheapest path. Between kingdoms, BGP decides who to trust.' }] },
+      again: [{ s: 'Marina', t: 'Inside a kingdom, OSPF finds the cheapest path. Between kingdoms, BGP decides who to trust.' }] },
     { type: 'clue', id: 'registry_seal', virtual: true, title: 'Kingdom registry', text: '"The waters 172.20.0.0/16 belong to Kanaka (AS 64512). Dhuli owns none of them."' },
     { type: 'clue', id: 'trace_scrawl', model: 'rock', label: 'Scratched rock', x: 28, z: -25, hidden: 'echo',
       title: 'Carved trace', text: 'tracert 172.20.9.14 → 1 192.168.10.1 2ms · 2 10.0.0.1 9ms · 3 * * * · 4 203.0.113.9 38ms · 5 172.20.9.14 41ms' },
@@ -189,8 +189,8 @@ GAME.registerLevel({
   vault: {
     x: 0, z: -27, title: 'The Harbour Gate',
     intro: [
-      { s: 'Kesar', t: 'The Harbour Gate opens only for someone who can read a river.' },
-      { s: 'Ānvi', t: 'Four locks. Your satchel holds everything they ask about. Press Tab if you need it.' }
+      { s: 'Kenzo', t: 'The Harbour Gate opens only for someone who can read a river.' },
+      { s: 'Mira', t: 'Four locks. Your satchel holds everything they ask about. Press Tab if you need it.' }
     ],
     locks: [
       { name: 'The Ledger Lock', clues: ['ledger_page', 'summit_letter'],
@@ -199,7 +199,7 @@ GAME.registerLevel({
           hint: 'Which ledger lines contain 172.20.9.14? A /22 spans four blocks of the third octet: 172.20.8.0 to 172.20.11.255.',
           why: '172.20.9.14 sits inside the /12, the /16 and the /22. The /22 is the longest match, so the Stone river wins.' } },
       { name: 'The Lamp-Oil Lock', clues: ['moti_boat'],
-        challenge: { kind: 'input', q: 'How many routers did Moti\'s second paper boat cross?', answers: ['7', 'seven'], placeholder: 'a number',
+        challenge: { kind: 'input', q: 'How many routers did Momo\'s second paper boat cross?', answers: ['7', 'seven'], placeholder: 'a number',
           hint: 'Windows jewels start the lamp at 128. Each router burns one.',
           why: 'Windows sends with TTL 128. Arriving with 121 means 7 routers each subtracted 1.' } },
       { name: 'The Carved Trace', clues: ['trace_scrawl'],
@@ -211,7 +211,7 @@ GAME.registerLevel({
       { name: 'The Tide Lock', clues: ['old_rumour'],
         challenge: { kind: 'sort', q: 'Old Bodhi\'s saying is wrong, but sort the river-craft he knows: static or dynamic?',
           buckets: ['Static route', 'Dynamic routing'],
-          items: [['Kesar carves "everything else → Sea" by hand', 0], ['A home router\'s single default route', 0], ['Never changes until someone edits it', 0],
+          items: [['Kenzo carves "everything else → Sea" by hand', 0], ['A home router\'s single default route', 0], ['Never changes until someone edits it', 0],
             ['Lanterns share link costs, recompute paths (OSPF)', 1], ['Kingdoms announce the waters they own (BGP)', 1], ['Heals itself when a river floods', 1]],
           hint: 'Did a person type it, or do routers work it out by talking to each other?',
           why: 'Static routes are hand-written and fixed. OSPF and BGP are dynamic: routers exchange information and adapt. And OSPF picks lowest cost, not fewest hops.' } }

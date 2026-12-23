@@ -12,42 +12,42 @@ GAME.registerLevel({
   start: [0, 26],
   unlock: null,
   intro: [
-    { s: 'Ānvi', t: 'Quiet now, {name}. These are the Listening Stones. They hear every message that crosses the valley.' },
-    { s: 'Shrutī', t: '...shh. a thousand voices a second. and one of them is stealing.' },
-    { s: 'Ānvi', t: 'Someone is smuggling the Stones\' Song out of the valley, a few words at a time. Find out who, and how.' },
-    { s: 'Ānvi', t: 'Listening is power. Use it only with permission: a capture is full of people\'s private words.' }
+    { s: 'Mira', t: 'Quiet now, {name}. These are the Listening Stones. They hear every message that crosses the valley.' },
+    { s: 'Juno', t: '...shh. a thousand voices a second. and one of them is stealing.' },
+    { s: 'Mira', t: 'Someone is smuggling the Stones\' Song out of the valley, a few words at a time. Find out who, and how.' },
+    { s: 'Mira', t: 'Listening is power. Use it only with permission: a capture is full of people\'s private words.' }
   ],
   outro: [
-    { s: 'Shrutī', t: '...the song stays. the smuggler\'s desk is dark. you listened well.' },
-    { s: 'Gaṇaka', t: 'Fifty-two megabytes out, four kilobytes in. I knew the envelopes were wrong. Numbers whisper.' },
-    { s: 'Ānvi', t: 'Next, the Hall of Seals, {name}: who may speak at all, and how they prove it. Mind the masked one there.' }
+    { s: 'Juno', t: '...the song stays. the smuggler\'s desk is dark. you listened well.' },
+    { s: 'Gus', t: 'Fifty-two megabytes out, four kilobytes in. I knew the envelopes were wrong. Numbers whisper.' },
+    { s: 'Mira', t: 'Next, the Hall of Seals, {name}: who may speak at all, and how they prove it. Mind the masked one there.' }
   ],
   entities: [
     // ---------------- South: arrival ----------------
-    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Ānvi (in a jewel)', x: -7, z: 24,
+    { type: 'npc', id: 'anvi', model: 'spirit', label: 'Mira (in a jewel)', x: -7, z: 24,
       talk: [
-        { s: 'Ānvi', t: 'Real analysts capture at a SPAN (mirror) port or a network TAP, so they see traffic without being in its way.' },
-        { s: 'Ānvi', t: 'Cipher Sight (R) shows what is sealed. Gaṇaka seals his best notes. Echo (Q) wakes humming stones.' }
+        { s: 'Mira', t: 'Real analysts capture at a SPAN (mirror) port or a network TAP, so they see traffic without being in its way.' },
+        { s: 'Mira', t: 'Cipher Sight (R) shows what is sealed. Gus seals his best notes. Echo (Q) wakes humming stones.' }
       ],
-      again: [{ s: 'Ānvi', t: 'Filter first, then look. A capture without a filter is an ocean.' }] },
+      again: [{ s: 'Mira', t: 'Filter first, then look. A capture without a filter is an ocean.' }] },
 
     // ---------------- The stone circle (centre) ----------------
-    { type: 'npc', id: 'shruti', model: 'sage', label: 'Shrutī the Listener', x: 4, z: 11,
+    { type: 'npc', id: 'shruti', model: 'sage', label: 'Juno the Listener', x: 4, z: 11,
       talk: [
-        { s: 'Shrutī', t: '...too many voices, {name}. a listener\'s whole art is the filter.' },
-        { s: 'Shrutī', t: 'learn both tongues of filtering at my tablets. then bring me mīnu\'s catch, the pcap.' },
-        { s: 'Shrutī', t: '...and decide something for me. the stones could keep EVERYTHING. should they?' },
+        { s: 'Juno', t: '...too many voices, {name}. a listener\'s whole art is the filter.' },
+        { s: 'Juno', t: 'learn both tongues of filtering at my tablets. then bring me mīnu\'s catch, the pcap.' },
+        { s: 'Juno', t: '...and decide something for me. the stones could keep EVERYTHING. should they?' },
         { choice: { prompt: 'What should the Listening Stones keep?', options: [
           { text: 'Every packet, forever: full capture', vigilance: 1, harmony: -1, seeds: 1, set: { l18_full_capture: true },
-            reply: [{ s: 'Shrutī', t: '...every whisper, kept. we will never miss an attack. the villagers will speak less freely.' },
-                    { s: 'Shrutī', t: 'take a seed. you will need fewer hints with so much to read.' }] },
+            reply: [{ s: 'Juno', t: '...every whisper, kept. we will never miss an attack. the villagers will speak less freely.' },
+                    { s: 'Juno', t: 'take a seed. you will need fewer hints with so much to read.' }] },
           { text: 'Only flows and Zeek logs, never contents', harmony: 1, set: { l18_metadata_only: true },
-            reply: [{ s: 'Shrutī', t: '...envelopes, not letters. kinder. lighter. we may miss what an attacker actually sent.' }] },
+            reply: [{ s: 'Juno', t: '...envelopes, not letters. kinder. lighter. we may miss what an attacker actually sent.' }] },
           { text: 'Full capture, 7 days rolling, every access logged', vigilance: 1, seeds: -1, set: { l18_rolling: true },
-            reply: [{ s: 'Shrutī', t: '...a week of memory, and a record of who listened. disks cost a seed. fair.' }] }
+            reply: [{ s: 'Juno', t: '...a week of memory, and a record of who listened. disks cost a seed. fair.' }] }
         ] } }
       ],
-      again: [{ s: 'Shrutī', t: '...capture filters choose what to keep. display filters choose what to see.' }] },
+      again: [{ s: 'Juno', t: '...capture filters choose what to keep. display filters choose what to see.' }] },
 
     { type: 'station', id: 'filter_stone', model: 'altar', label: 'Tablets of Filtering', x: 0, z: 3,
       objective: 'Sort the two tongues of filtering',
@@ -59,7 +59,7 @@ GAME.registerLevel({
         { t: 'Display filters (Wireshark) only HIDE packets afterwards. Change them freely.',
           d: { type: 'table', rows: [['Display filter', 'Shows'], ['ip.addr == 10.18.0.7', 'to or from that host'], ['tcp.port == 443', 'HTTPS (TLS)'], ['dns', 'DNS only'], ['http.request', 'HTTP requests'], ['!(arp or icmp)', 'hide the chatter']] } }
       ],
-      challenge: { kind: 'sort', q: 'Shrutī\'s tablets are mixed up. Sort each filter by its language.',
+      challenge: { kind: 'sort', q: 'Juno\'s tablets are mixed up. Sort each filter by its language.',
         buckets: ['Capture filter (BPF)', 'Display filter (Wireshark)'],
         items: [
           ['tcp port 443', 0],
@@ -77,30 +77,30 @@ GAME.registerLevel({
 
     { type: 'hazard', id: 'eel_centre', kind: 'noise', path: [[-9, -9], [9, -9]], speed: 3, radius: 0.8, chase: 5 },
 
-    // ---------------- West: Mīnu's river ----------------
-    { type: 'npc', id: 'minu', model: 'fisher', label: 'Mīnu the Fisher', x: -19, z: 17,
+    // ---------------- West: Finn's river ----------------
+    { type: 'npc', id: 'minu', model: 'fisher', label: 'Finn the Fisher', x: -19, z: 17,
       talk: [
-        { s: 'Mīnu', t: 'Ho! Want a catch? My net is tcpdump. Cast it on the right interface, -i eth0, and haul!' },
-        { s: 'Mīnu', t: 'Use a capture filter or you\'ll drown. "port 53" catches only the DNS fish.' },
-        { s: 'Mīnu', t: 'Take my catch, stones.pcap, to Shrutī. Mind the noise-eels by the water.' },
-        { s: 'Mīnu', t: 'Shrutī says my old fishing-rights door "leaks". Pah! Who would listen to a fisherman?' }
+        { s: 'Finn', t: 'Ho! Want a catch? My net is tcpdump. Cast it on the right interface, -i eth0, and haul!' },
+        { s: 'Finn', t: 'Use a capture filter or you\'ll drown. "port 53" catches only the DNS fish.' },
+        { s: 'Finn', t: 'Take my catch, stones.pcap, to Juno. Mind the noise-eels by the water.' },
+        { s: 'Finn', t: 'Juno says my old fishing-rights door "leaks". Pah! Who would listen to a fisherman?' }
       ],
-      again: [{ s: 'Mīnu', t: '-w writes the catch to a file, -r reads it back. -nn: no names, just numbers. Fast!' }] },
+      again: [{ s: 'Finn', t: '-w writes the catch to a file, -r reads it back. -nn: no names, just numbers. Fast!' }] },
 
-    { type: 'courier', id: 'pcap_run', model: 'chest', label: 'Mīnu\'s catch', x: -24, z: 12,
-      objective: 'Carry the pcap to Shrutī', item: 'stones.pcap (from tcpdump -w)', to: 'shruti',
+    { type: 'courier', id: 'pcap_run', model: 'chest', label: 'Finn\'s catch', x: -24, z: 12,
+      objective: 'Carry the pcap to Juno', item: 'stones.pcap (from tcpdump -w)', to: 'shruti',
       learn: { title: 'Capture workflow', text: 'Capture where the traffic is (SPAN/mirror port or a TAP, often tcpdump on a headless sensor), save a .pcap, then analyse it on your desk in Wireshark. Capture only with permission: packets hold private data.' } },
 
     { type: 'hazard', id: 'eel_river', kind: 'noise', path: [[-27, 7], [-13, 7]], speed: 3, radius: 0.8 },
 
-    { type: 'station', id: 'tcpdump_line', model: 'terminal', label: 'Mīnu\'s Reading Stone', x: -16, z: 0,
+    { type: 'station', id: 'tcpdump_line', model: 'terminal', label: 'Finn\'s Reading Stone', x: -16, z: 0,
       objective: 'Read a line of tcpdump',
       teach: [
         { t: 'On a server: sudo tcpdump -i eth0 -nn port 53. -i = interface, -nn = no name/port lookups, -w file.pcap = save, -r = read.' },
         { t: 'Each line: time, protocol, src.port > dst.port, then details. For DNS: query ID, record type, name.',
-          d: { type: 'table', rows: [['Part', 'Value'], ['Time', '19:01:52.208'], ['Source', '10.18.0.12.40333'], ['Destination', '10.18.0.53.53'], ['DNS', '1771+ A? temple.meru.example.']] } }
+          d: { type: 'table', rows: [['Part', 'Value'], ['Time', '19:01:52.208'], ['Source', '10.18.0.12.40333'], ['Destination', '10.18.0.53.53'], ['DNS', '1771+ A? temple.lumen.example.']] } }
       ],
-      challenge: { kind: 'fields', q: 'Read Mīnu\'s catch: 19:01:52.208 IP 10.18.0.12.40333 > 10.18.0.53.53: 1771+ A? temple.meru.example. (37)',
+      challenge: { kind: 'fields', q: 'Read Finn\'s catch: 19:01:52.208 IP 10.18.0.12.40333 > 10.18.0.53.53: 1771+ A? temple.lumen.example. (37)',
         fields: [
           { label: 'Who asked (source IP)', options: ['10.18.0.53', '10.18.0.12', '40333'], answer: 1 },
           { label: 'The source port 40333 is…', options: ['ephemeral (random, high)', 'well-known (a service)'], answer: 0 },
@@ -122,22 +122,22 @@ GAME.registerLevel({
         d: { type: 'table', rows: [['Dir', 'Follow TCP Stream'], ['S→C', '220 Stones FTP ready'], ['C→S', 'USER minu'], ['S→C', '331 Password required for minu'], ['C→S', 'PASS saltwater42'], ['S→C', '230 Login successful']] },
         answers: ['saltwater42'], placeholder: 'the password',
         hint: 'The client says USER first, then PASS.',
-        why: 'FTP sends USER and PASS in cleartext: anyone on the path can read them. Use SFTP or FTPS. (Poor Mīnu uses that one everywhere.)' },
+        why: 'FTP sends USER and PASS in cleartext: anyone on the path can read them. Use SFTP or FTPS. (Poor Finn uses that one everywhere.)' },
       learn: { title: 'Follow TCP Stream', text: 'Wireshark: right-click → Follow → TCP Stream rebuilds a conversation (filter tcp.stream eq N). Cleartext protocols (FTP, Telnet, HTTP, POP3) expose credentials to anyone capturing. Filter: ftp.request.command == "PASS".' } },
 
     { type: 'clue', id: 'l18_echo_name', model: 'scroll', label: 'Humming stone', x: -26, z: -25, hidden: 'echo',
       title: 'What the humming stone repeats',
       text: '"...onxw4zy.coil-silence.example... ozsxe43fge.coil-silence.example... again... and again... always TXT..."' },
 
-    // ---------------- East: Gaṇaka's tally ----------------
-    { type: 'npc', id: 'ganaka', model: 'monk', label: 'Gaṇaka the Tally-Keeper', x: 20, z: 13,
+    // ---------------- East: Gus's tally ----------------
+    { type: 'npc', id: 'ganaka', model: 'monk', label: 'Gus the Tally-Keeper', x: 20, z: 13,
       talk: [
-        { s: 'Gaṇaka', t: 'Gaṇaka, late of the Hall of Numbers! Promoted. Now I count envelopes: 41,000 flows tonight. Not one 256, I checked.' },
-        { s: 'Gaṇaka', t: 'I never read the letters, only the envelopes: who, whom, when, how much. That is NetFlow. Light my four exporter stones.' },
-        { s: 'Gaṇaka', t: 'Zeek keeps finer ledgers: one log per kind of talk. My shelves are by the north-east path.' },
-        { s: 'Gaṇaka', t: 'One desk sends far more than it receives. Numbers do not lie, but they do whisper.' }
+        { s: 'Gus', t: 'Gus, late of the Hall of Numbers! Promoted. Now I count envelopes: 41,000 flows tonight. Not one 256, I checked.' },
+        { s: 'Gus', t: 'I never read the letters, only the envelopes: who, whom, when, how much. That is NetFlow. Light my four exporter stones.' },
+        { s: 'Gus', t: 'Zeek keeps finer ledgers: one log per kind of talk. My shelves are by the north-east path.' },
+        { s: 'Gus', t: 'One desk sends far more than it receives. Numbers do not lie, but they do whisper.' }
       ],
-      again: [{ s: 'Gaṇaka', t: 'Downloads are normal. A desk that SENDS a mountain? Ask why.' }] },
+      again: [{ s: 'Gus', t: 'Downloads are normal. A desk that SENDS a mountain? Ask why.' }] },
 
     { type: 'beacons', id: 'flow_stones', label: 'Exporter Stones', points: [[12, -10], [24, -10], [24, 2], [12, 2]],
       shape: 'star', hub: [18, -4],
@@ -168,10 +168,10 @@ GAME.registerLevel({
 
     { type: 'clue', id: 'l18_cdn_note', model: 'scroll', label: 'Edge-keeper\'s note', x: 26, z: 20,
       title: 'Edge-keeper\'s note',
-      text: 'Names like x7f3.edge.cdn.meru.example look random, but that is our own content network. Harmless. Don\'t panic at those.' },
+      text: 'Names like x7f3.edge.cdn.lumen.example look random, but that is our own content network. Harmless. Don\'t panic at those.' },
 
-    { type: 'clue', id: 'l18_sight_rule', model: 'scroll', label: 'Gaṇaka\'s sealed rule', x: 26, z: -26, hidden: 'sight',
-      title: 'Gaṇaka\'s rule (sealed)',
+    { type: 'clue', id: 'l18_sight_rule', model: 'scroll', label: 'Gus\'s sealed rule', x: 26, z: -26, hidden: 'sight',
+      title: 'Gus\'s rule (sealed)',
       text: 'Downloads are normal. When a desk SENDS far more than it receives, ask why. Compare orig_bytes with resp_bytes.' },
 
     // vault vestibule
@@ -212,20 +212,20 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -26, title: 'The Seal of the Silent Song',
-    intro: [{ s: 'Shrutī', t: '...four locks. each one is a question an analyst asks. find the smuggler and seal the song.' }],
+    intro: [{ s: 'Juno', t: '...four locks. each one is a question an analyst asks. find the smuggler and seal the song.' }],
     locks: [
       { name: 'Lock of the Whispered Name', clues: ['l18_echo_name'],
         challenge: { kind: 'fields', q: 'Build the Wireshark display filter that shows ONLY the DNS queries for the domain the humming stone repeats.',
           fields: [
             { label: 'Field', options: ['ip.addr', 'http.host', 'dns.qry.name'], answer: 2 },
             { label: 'Operator', options: ['==', 'contains', '>'], answer: 1 },
-            { label: 'Value', options: ['"temple.meru"', '"coil-silence"', '"10.18.0.23"'], answer: 1 }
+            { label: 'Value', options: ['"temple.lumen"', '"coil-silence"', '"10.18.0.23"'], answer: 1 }
           ],
           hint: 'The labels change every time, only the end stays the same. Which operator matches a part of a name?',
           why: 'dns.qry.name contains "coil-silence" catches every subdomain. == would need each exact name. (onxw4zy is base32 for "song".)' } },
       { name: 'Lock of the Smuggler', clues: ['l18_echo_name', 'l18_cdn_note'],
-        challenge: { kind: 'input', q: 'Gaṇaka\'s Zeek dns.log. Which desk is smuggling the song out inside DNS queries?',
-          d: { type: 'table', rows: [['time', 'id.orig_h', 'query', 'qtype'], ['19:02:11', '10.18.0.12', 'temple.meru.example', 'A'], ['19:02:14', '10.18.0.23', 'onxw4zy.coil-silence.example', 'TXT'], ['19:02:15', '10.18.0.41', 'x7f3.edge.cdn.meru.example', 'A'], ['19:02:15', '10.18.0.23', 'ozsxe43fge.coil-silence.example', 'TXT'], ['19:02:16', '10.18.0.23', 'ozsxe43fgi.coil-silence.example', 'TXT']] },
+        challenge: { kind: 'input', q: 'Gus\'s Zeek dns.log. Which desk is smuggling the song out inside DNS queries?',
+          d: { type: 'table', rows: [['time', 'id.orig_h', 'query', 'qtype'], ['19:02:11', '10.18.0.12', 'temple.lumen.example', 'A'], ['19:02:14', '10.18.0.23', 'onxw4zy.coil-silence.example', 'TXT'], ['19:02:15', '10.18.0.41', 'x7f3.edge.cdn.lumen.example', 'A'], ['19:02:15', '10.18.0.23', 'ozsxe43fge.coil-silence.example', 'TXT'], ['19:02:16', '10.18.0.23', 'ozsxe43fgi.coil-silence.example', 'TXT']] },
           answers: ['10.18.0.23'], placeholder: 'an IP address',
           hint: 'Two hosts ask for random-looking names. Your notes say which of those is harmless.',
           why: 'Data hidden in subdomain labels, TXT queries again and again to one new domain: DNS tunnelling. The CDN names are just our CDN.' } },
