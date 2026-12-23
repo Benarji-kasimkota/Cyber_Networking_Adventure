@@ -1,0 +1,818 @@
+// ===== D. Game flow: state, saving, dialogue, trials, vaults, rewards, menus, ending =====
+const LEVELS = [];
+const SAVE_KEY = 'indrajala-save-v1';
+const AUTO = !!window.__AUTO; // headless test mode: dialogue resolves instantly
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const T = s => esc(CORE.fmt(s, S));
+const fmt = s => CORE.fmt(s, S);
+const ACTS = [null, { name: 'Act I · The Silent Villages', guildNote: 'Learn how the Net is woven' }, { name: 'Act II · The Guarded Roads', guildNote: 'Learn to keep the Net safe' }, { name: 'Act III · The Coil of Silence', guildNote: 'Face Hush with every tool you have' }];
+const GUILD_COLOR = { Conch: '#ef476f', Lotus: '#ff5d8f', Peacock: '#118ab2', Banyan: '#2a9d8f', Monsoon: '#3a86ff', Garuda: '#fb8500' };
+const RANKS = [[0, 'Lamp-lighter'], [150, 'Knot-tier'], [400, 'Link runner'], [800, 'Packet pilgrim'], [1300, 'Route sage'], [2000, 'Net guardian'], [2800, 'Jewel weaver']];
+const AV_UNLOCK = { owl: 6, golem: 11, dancer: 16, auto: 21 }, HAT_UNLOCK = { turban: 3, cone: 8, crown: 13 }, MARK_UNLOCK = { sash: 5, dots: 10, cape: 20 };
+
+function defaultState() {
+  return { v: 1, name: 'Kai', avatar: { body: 'courier', shade: 0, hat: 'none', mark: 'plain' }, level: 1, maxLevel: 1,
+    harmony: 0, vigilance: 0, seeds: 3, flags: {}, choicesMade: {}, codex: [], stars: {}, light: 0, streak: 0, bestStreak: 0,
+    settings: { master: 0.8, music: 0.5, sfx: 0.8, muted: false, pulse: false, reduce: false, theme: 'auto' }, lvl: null, playMs: 0, started: false, done: false, ending: null, endings: [] };
+}
+function freshLvl(id) { return { id, solved: {}, clues: [], revealed: {}, courier: {}, pads: {}, beacons: {}, talked: {}, locks: {}, mistakes: 0, hints: 0, light: 0, introDone: false }; }
+let S = defaultState();
+const F = { overlay: 0, dialog: false, started: false, sessionMs: 0, breakShown: false, fx: [], carryMesh: null };
+
+// ---------- save ----------
+// Three layers, newest wins: this device (localStorage), the page's live snapshot (claude.hot),
+// and a private per-player save in the artifact's database, so the journey follows the player.
+const CLOUD = { ref: null, busy: false, timer: 0, last: '', lastAt: 0, ready: false };
+function save() {
+  S.savedAt = Date.now();
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { }
+  cloudSchedule();
+}
+function learnText(level, title) {
+  const L = levelById(level); if (!L) return '';
+  for (const e of L.entities || []) { if (e.learn && e.learn.title === title) return e.learn.text; }
+  return '';
+}
+function rehydrate(d) {
+  if (d && Array.isArray(d.codex)) d.codex = d.codex.map(c => (c && c.text) ? c : Object.assign({}, c, { text: learnText(c.level, c.title) }));
+  return d;
+}
+function adopt(d) {
+  if (!d || d.v !== 1) return false;
+  const base = defaultState(); rehydrate(d);
+  S = Object.assign(base, d); S.settings = Object.assign(base.settings, d.settings || {}); S.avatar = Object.assign(base.avatar, d.avatar || {});
+  return true;
+}
+function readLocal() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; } }
+function loadSaved(data) {
+  const a = data && data.S, b = readLocal();
+  // pick the newer of the live snapshot and this device's save
+  const pick = (a && b) ? (((b.savedAt || 0) > (a.savedAt || 0)) ? b : a) : (a || b);
+  adopt(pick);
+}
+function cloudPack() {
+  const o = JSON.parse(JSON.stringify(S));
+  o.codex = (S.codex || []).map(c => ({ title: c.title, level: c.level })); // the text comes back from the levels
+  return JSON.stringify(o);
+}
+function cloudSchedule() {
+  if (!CLOUD.ref) return;
+  clearTimeout(CLOUD.timer);
+  const wait = Math.max(2500, 8000 - (Date.now() - CLOUD.lastAt));
+  CLOUD.timer = setTimeout(cloudPush, wait);
+}
+async function cloudPush() {
+  if (!CLOUD.ref || !S.started) return;
+  if (CLOUD.busy) { cloudSchedule(); return; } // one write at a time
+  const json = cloudPack();
+  if (json === CLOUD.last) return; // only on change
+  CLOUD.busy = true;
+  try { await CLOUD.ref.set({ json, savedAt: S.savedAt || Date.now(), level: S.level }); CLOUD.last = json; CLOUD.lastAt = Date.now(); }
+  catch (e) { /* offline or refused: this device's save still holds */ }
+  CLOUD.busy = false;
+}
+async function cloudInit() {
+  try {
+    if (HEADLESS || !window.claude || typeof window.claude.use !== 'function') return;
+    const [db, user] = await Promise.all([window.claude.use('db'), window.claude.use('user')]);
+    if (!db || !user) return;
+    const id = await user.id(); if (!id) return;
+    const ref = db.doc('data/users/' + id + '/journey');
+    let snap = null;
+    for (let i = 0; i < 3 && !snap; i++) {
+      try { snap = await ref.get(); } catch (e) { snap = null; await new Promise(r => setTimeout(r, 3000)); }
+      if (snap && !snap.exists && snap.metadata && snap.metadata.fromCache) { snap = null; await new Promise(r => setTimeout(r, 3000)); }
+    }
+    if (!snap) return; // could not tell what is stored: never overwrite it
+    let remote = null;
+    if (snap.exists) { try { remote = JSON.parse(snap.data().json); } catch (e) { remote = null; } }
+    CLOUD.ref = ref; CLOUD.ready = true;
+    if (remote && (remote.savedAt || 0) > (S.savedAt || 0) && !F.started) {
+      // a newer journey from another visit: take it, quietly, before play begins
+      const keepSettings = !!S.started ? null : S.settings;
+      adopt(remote); if (keepSettings && !remote.settings) S.settings = keepSettings;
+      try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { }
+      CLOUD.last = cloudPack();
+      applyTheme(); applyVolumes();
+      if (F.onTitle) titleScreen();
+    } else if (remote) {
+      CLOUD.last = snap.data().json;
+      if ((S.savedAt || 0) > (remote.savedAt || 0)) cloudSchedule();
+    } else if (S.started) cloudSchedule();
+  } catch (e) { }
+}
+// keep the spot where the player stands, so Continue drops them back right there
+function trackSpot(dt) {
+  if (!F.started || !S.lvl || !W.L || S.lvl.id !== W.L.id) return;
+  F.spotT = (F.spotT || 0) + dt; if (F.spotT < 2) return; F.spotT = 0;
+  const x = Math.round(W.px * 10) / 10, z = Math.round(W.pz * 10) / 10, f = Math.round(W.face * 100) / 100;
+  if (S.lvl.px === x && S.lvl.pz === z) return;
+  S.lvl.px = x; S.lvl.pz = z; S.lvl.face = f; save();
+}
+function flushSave() { if (!S.started) return; try { localStorage.setItem(SAVE_KEY, JSON.stringify(S)); } catch (e) { } if (CLOUD.ref) { clearTimeout(CLOUD.timer); cloudPush(); } }
+if (!HEADLESS) {
+  try { document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') flushSave(); }); window.addEventListener('pagehide', flushSave); } catch (e) { }
+}
+try { window.claude && window.claude.hot && window.claude.hot.snapshot(() => ({ S })); } catch (e) { }
+
+// ---------- theme: light, dark, or follow the device ----------
+function wantsDark() {
+  const t = (S.settings && S.settings.theme) || 'auto';
+  if (t === 'dark') return true; if (t === 'light') return false;
+  try { return !!(window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches); } catch (e) { return false; }
+}
+function applyTheme(rebuild) {
+  const d = wantsDark(), changed = d !== UI_DARK;
+  UI_DARK = d;
+  try { document.body.classList.toggle('dark', d); document.documentElement.style.colorScheme = d ? 'dark' : 'light'; } catch (e) { }
+  if (rebuild && changed && W.L) {
+    const x = W.px, z = W.pz, f = W.face, cd = W.camDist, cp = W.camPitch, cy = W.camYaw;
+    buildLevel(W.L);
+    W.camDist = cd; W.camPitch = cp; W.camYaw = cy;
+    if (F.started) { W.px = x; W.pz = z; W.face = f; placeAvatar(); vaultReady(allRequiredDone()); const c = carrying(); if (c) showCarry(c); }
+    if (W.L) setAccent(W.L);
+  }
+}
+try { window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => applyTheme(true)); } catch (e) { }
+
+// ---------- helpers ----------
+const L_ = () => W.L;
+function levelById(id) { return LEVELS[id - 1]; }
+function entityById(id) { return W.L.entities.find(e => e.id === id); }
+function clueDef(id) { return W.L.entities.find(e => e.type === 'clue' && e.id === id); }
+function cleared() { return Object.keys(S.stars).length; }
+function rankOf(l) { let r = RANKS[0][1]; RANKS.forEach(([n, t]) => { if (l >= n) r = t; }); return r; }
+function guildOf(L) { const m = /Guild of the (\w+)/.exec(L.designer || ''); return m ? m[1] : 'Conch'; }
+function setAccent(L) {
+  const c = GUILD_COLOR[guildOf(L)] || '#ef476f';
+  document.documentElement.style.setProperty('--accent', c);
+  document.documentElement.style.setProperty('--glow', '#' + PAL.glow.toString(16).padStart(6, '0'));
+}
+const TOTAL_CHOICES = () => LEVELS.reduce((n, L) => n + countChoices(L), 0);
+function countChoices(L) {
+  let n = 0; const walk = st => (st || []).forEach(s => { if (s.choice) n++; if (s.then) walk(s.then); if (s.else) walk(s.else); if (s.choice) s.choice.options.forEach(o => walk(o.reply)); });
+  L.entities.forEach(e => { if (e.type === 'npc') { walk(e.talk); } }); return n;
+}
+
+// ---------- toasts, prompt, hud ----------
+function toast(msg, kind) {
+  if (HEADLESS) { F.lastToast = msg; return; }
+  const t = document.createElement('div'); t.className = 'toast' + (kind ? ' ' + kind : ''); t.textContent = CORE.fmt(msg, S);
+  $('toasts').appendChild(t); setTimeout(() => t.classList.add('out'), 3200); setTimeout(() => t.remove(), 3800);
+  while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
+}
+function promptFor(r) {
+  if (!r) return '';
+  const e = r.e, lab = e.label || '';
+  if (r.type === 'npc') { const c = carrying(); if (c && c.to === e.id) return `Deliver ${c.item} to ${lab}`; return `Talk to ${lab}`; }
+  if (r.type === 'station') return S.lvl.solved[e.id] ? `Review ${lab}` : `Begin: ${lab}`;
+  if (r.type === 'clue') return `Pick up ${lab || 'clue'}`;
+  if (r.type === 'courier') return `Pick up ${lab}`;
+  if (r.type === 'sign') return `Read ${lab || 'sign'}`;
+  if (r.type === 'vault') return allRequiredDone() ? `Enter ${e.label}` : `${e.label} (sealed)`;
+  return '';
+}
+function prompt(r) {
+  if (HEADLESS) return;
+  const p = $('prompt'), txt = promptFor(r);
+  if (!txt) { p.classList.remove('on'); return; }
+  p.innerHTML = `<kbd>Space</kbd> ${esc(txt)}`; p.classList.add('on');
+}
+function carrying() { const id = Object.keys(S.lvl.courier).find(k => S.lvl.courier[k] === 'carry'); return id ? entityById(id) : null; }
+function allRequiredDone() { return CORE.requiredOf(W.L).every(e => S.lvl.solved[e.id]); }
+function hud() {
+  if (HEADLESS) return;
+  if (!W.L || !S.lvl || !F.started) { ['hud-level', 'hud-stats', 'hud-abil'].forEach(id => ($(id).innerHTML = '')); return; } // title screen, studio before level 1
+  const L = W.L, req = CORE.requiredOf(L), opt = CORE.objectivesOf(L).filter(e => e.required === false);
+  const done = req.filter(e => S.lvl.solved[e.id]).length;
+  const items = req.map(e => `<li class="${S.lvl.solved[e.id] ? 'ok' : ''}">${esc(e.objective || e.label)}</li>`).join('')
+    + opt.map(e => `<li class="opt ${S.lvl.solved[e.id] ? 'ok' : ''}">${esc(e.objective || e.label)} <i>(optional)</i></li>`).join('')
+    + `<li class="vault ${allRequiredDone() ? 'ready' : ''}">${allRequiredDone() ? 'Open' : 'Then open'} ${esc(L.vault.title)}</li>`;
+  const c = carrying();
+  $('hud-level').innerHTML = `<div class="lv">Level ${L.id} · ${esc(L.title)}</div><div class="prog"><b style="width:${req.length ? done / req.length * 100 : 0}%"></b></div><ul>${items}</ul>`
+    + (c ? `<div class="carry">Carrying: ${esc(c.item)}</div>` : '');
+  const bars = [0, 1, 2, 3, 4].map(i => `<i class="${i < W.signal ? 'on' : ''}"></i>`).join('');
+  $('hud-stats').innerHTML = `<div class="sig" title="Signal">${bars}</div><div title="Lotus seeds (hints)">✿ ${S.seeds}</div><div title="Light">✦ ${S.light}</div>`
+    + (S.streak > 1 ? `<div class="streak">×${S.streak} streak</div>` : '');
+  $('hud-abil').innerHTML = Object.keys(ABILITY_KEYS).filter(hasAbility).map(a => {
+    const cd = a === 'dash' ? W.dashCd : a === 'sight' ? 0 : W.cd[a];
+    return `<div class="ab ${a === 'sight' && W.sight ? 'act' : ''} ${cd > 0 ? 'cd' : ''}"><kbd>${ABILITY_KEYS[a]}</kbd>${ABILITY_INFO[a].name}</div>`;
+  }).join('') + `<div class="ab dim"><kbd>Tab</kbd>Satchel</div><div class="ab dim"><kbd>H</kbd>Help</div>`;
+}
+
+// ---------- particles & screen effects ----------
+function burst(x, y, z, n) {
+  if (HEADLESS || S.settings.reduce) return;
+  for (let i = 0; i < (n || 14); i++) {
+    const m = new THREE.Mesh(G.oct(0.12), mat(i % 2 ? 'glow' : 3, { glow: 0.8 }));
+    m.position.set(x, y, z); W.root.add(m);
+    F.fx.push({ m, vx: rand(-3, 3), vy: rand(2, 6), vz: rand(-3, 3), t: 0 });
+  }
+}
+function tickFx(dt) {
+  F.fx = F.fx.filter(p => { p.t += dt; p.vy -= 9 * dt; p.m.position.x += p.vx * dt; p.m.position.y += p.vy * dt; p.m.position.z += p.vz * dt; p.m.rotation.y += dt * 5; if (p.t > 1.1) { W.root.remove(p.m); return false; } return true; });
+  if (F.carryMesh) { F.carryMesh.position.set(W.px, 2.9 + Math.sin(W.time * 3) * 0.1, W.pz); F.carryMesh.rotation.y = W.time; }
+  if (F.started && FLOW.playing()) {
+    trackSpot(dt);
+    S.playMs += dt * 1000; F.sessionMs += dt * 1000;
+    if (!F.breakShown && F.sessionMs > 45 * 60000) { F.breakShown = true; toast('You have been weaving for 45 minutes. A stretch and some water? Your progress is saved.', 'calm'); }
+    F.hudT = (F.hudT || 0) + dt; if (F.hudT > 0.25) { F.hudT = 0; hud(); }
+  }
+}
+function flash() { if (HEADLESS) return; const f = $('flash'); f.classList.remove('on'); void f.offsetWidth; f.classList.add('on'); }
+
+// ---------- overlays ----------
+function openPanel(html, opt) {
+  opt = opt || {};
+  F.overlay++; clearKeys();
+  if (HEADLESS) return { el: null, close: () => { F.overlay = Math.max(0, F.overlay - 1); } };
+  const wrap = document.createElement('div'); wrap.className = 'ov ' + (opt.cls || '');
+  wrap.innerHTML = `<div class="panel ${opt.wide ? 'wide' : ''}">${opt.closable !== false ? '<button class="x" aria-label="Close">×</button>' : ''}<div class="pin">${html}</div></div>`;
+  $('overlays').appendChild(wrap);
+  let closed = false;
+  const close = () => { if (closed) return; closed = true; wrap.remove(); F.overlay = Math.max(0, F.overlay - 1); if (opt.onClose) opt.onClose(); hud(); };
+  const x = wrap.querySelector('.x'); if (x) x.onclick = () => { sfx('click'); close(); };
+  wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && opt.closable !== false) { e.stopPropagation(); close(); } });
+  wrap._close = close; wrap._closable = opt.closable !== false;
+  const pan = wrap.querySelector('.panel'); pan.tabIndex = -1;
+  setTimeout(() => { if (closed) return; const f = wrap.querySelector('[autofocus]') || wrap.querySelector('.primary') || wrap.querySelector('button:not(.x)') || pan; f.focus(); }, 30); // in that order, not document order
+  return { el: wrap.querySelector('.pin'), close, wrap };
+}
+function topPanel() { const o = $('overlays'); return o && o.lastElementChild; }
+
+// ---------- dialogue ----------
+function say(s, t) {
+  if (AUTO || HEADLESS) { F.lastLine = CORE.fmt(t, S); return Promise.resolve(); }
+  return new Promise(res => {
+    F.dialog = true; clearKeys();
+    const box = $('dlg'); box.classList.add('on');
+    const full = CORE.fmt(t, S);
+    box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div><div class="more">Space ▸</div>`;
+    const tx = box.querySelector('.txt');
+    let i = 0, done = false;
+    const tick = setInterval(() => { i += 2; tx.textContent = full.slice(0, i); if (i >= full.length) { clearInterval(tick); done = true; } }, 14);
+    const next = e => {
+      if (e && e.type === 'keydown' && !['Space', 'Enter', 'NumpadEnter'].includes(e.code)) return;
+      if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (e && e.repeat) return; // a held key must not race through every line
+      if (!done) { clearInterval(tick); tx.textContent = full; done = true; return; }
+      window.removeEventListener('keydown', next, true); box.removeEventListener('click', next);
+      box.classList.remove('on'); F.dialog = false; sfx('click'); res();
+    };
+    setTimeout(() => { window.addEventListener('keydown', next, true); box.addEventListener('click', next); }, 120);
+  });
+}
+function choose(prompt, options) {
+  if (AUTO || HEADLESS) {
+    const pol = window.__CHOICE; let i = typeof pol === 'function' ? pol(prompt, options, S) : 0;
+    i = Math.max(0, Math.min(options.length - 1, i | 0)); return Promise.resolve(i);
+  }
+  return new Promise(res => {
+    F.dialog = true; clearKeys();
+    const box = $('dlg'); box.classList.add('on', 'choice');
+    box.innerHTML = `<div class="who">Your choice</div><div class="txt">${T(prompt)}</div><div class="opts">${options.map((o, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${T(o.text)}</button>`).join('')}</div>`;
+    let picked = false; const shown = Date.now();
+    const pick = i => { if (picked) return; picked = true; window.removeEventListener('keydown', key, true); box.classList.remove('on', 'choice'); F.dialog = false; sfx('click'); res(i); };
+    const key = e => {
+      const n = /^(Digit|Numpad)[1-9]$/.test(e.code) ? +e.code.slice(-1) : parseInt(e.key, 10); // e.code: digits need Shift on AZERTY
+      const bs = [...box.querySelectorAll('.opt')], at = bs.indexOf(document.activeElement);
+      if (n >= 1 && n <= options.length) { e.preventDefault(); e.stopPropagation(); pick(n - 1); }
+      else if (e.code === 'ArrowDown' || e.code === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); const b = bs[at < 0 ? 0 : (at + (e.code === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length]; if (b) b.focus(); }
+      else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+        e.preventDefault(); e.stopPropagation();
+        // a focused option picks, but not with the key mash that skipped the line before the choice
+        if (!e.repeat && at >= 0 && Date.now() - shown > 450) pick(+bs[at].dataset.i);
+      }
+    };
+    box.querySelectorAll('.opt').forEach(b => (b.onclick = () => pick(+b.dataset.i)));
+    setTimeout(() => { if (picked) return; window.addEventListener('keydown', key, true); const b = box.querySelector('.opt'); if (b) b.focus(); }, 120);
+  });
+}
+async function runScript(steps, ctx) {
+  ctx = ctx || { key: 'x', n: 0 };
+  for (const st of steps || []) await runStep(st, ctx);
+}
+async function runStep(st, ctx) {
+  if (st.choice) {
+    const key = `${W.L.id}:${ctx.key}:${ctx.n++}`;
+    const i = await choose(st.choice.prompt, st.choice.options);
+    const o = st.choice.options[i];
+    const first = CORE.applyOption(S, o, key);
+    if (first) {
+      const bits = [];
+      if (o.harmony > 0) bits.push('Care grows'); if (o.vigilance > 0) bits.push('Caution grows');
+      if (o.harmony < 0) bits.push('Care fades'); if (o.vigilance < 0) bits.push('Caution fades');
+      if (o.seeds > 0) bits.push(`+${o.seeds} lotus seed`); if (o.seeds < 0) bits.push(`${o.seeds} lotus seed`);
+      if (bits.length) toast(bits.join(' · '), 'choice');
+    }
+    if (o.clue) giveClue(o.clue);
+    save();
+    await runScript(o.reply, ctx);
+    return;
+  }
+  if (st.if) { await runScript(CORE.flagTrue(S, st.if) ? st.then : st.else, ctx); return; }
+  if (st.give) { giveClue(st.give); return; }
+  if (st.solve) { const e = entityById(st.solve); if (e) completeObjective(e); return; }
+  if (st.t != null) await say(st.s || '', st.t);
+}
+
+// ---------- interactions ----------
+function giveClue(id) {
+  if (S.lvl.clues.includes(id)) return;
+  const c = clueDef(id); if (!c) return;
+  S.lvl.clues.push(id); sfx('clue');
+  const r = W.byId[id]; if (r && r.obj) r.obj.visible = false;
+  toast(`Clue added to your satchel: ${c.title}`, 'clue'); save();
+}
+let busy = false;
+async function interact(r) {
+  if (!r || busy || !FLOW.playing()) return;
+  busy = true;
+  try {
+    const e = r.e, lv = S.lvl;
+    if (r.type === 'npc') {
+      const c = carrying();
+      if (c && c.to === e.id) { await deliver(c); return; }
+      const first = !lv.talked[e.id];
+      lv.talked[e.id] = true;
+      if (first || !e.again) await runScript(first ? e.talk : [e.talk.filter(s => s.t).slice(-1)[0]].filter(Boolean), { key: e.id, n: 0 });
+      else await runScript(e.again, { key: e.id + '~', n: 0 });
+      if (e.objective && !lv.solved[e.id]) completeObjective(e);
+      save();
+    } else if (r.type === 'station') {
+      if (lv.solved[e.id]) await reviewCard(e); else await openStation(e);
+    } else if (r.type === 'clue') {
+      if (e.hidden === 'sight' && !W.sight) return;
+      giveClue(e.id); clueCard(e);
+    } else if (r.type === 'courier') {
+      if (carrying()) { toast('Your hands are full. Deliver what you carry first.'); return; }
+      lv.courier[e.id] = 'carry'; r.obj.visible = false; sfx('pickup');
+      const to = entityById(e.to);
+      toast(`Picked up ${e.item}. Carry it to ${to ? to.label : e.to}.`);
+      showCarry(e); hud(); save();
+    } else if (r.type === 'sign') {
+      await say(e.label || 'Sign', e.text);
+    } else if (r.type === 'vault') {
+      if (!allRequiredDone()) {
+        const left = CORE.requiredOf(W.L).filter(x => !lv.solved[x.id]).length;
+        await say('Mira', `The seal will not open yet. ${left} trial${left > 1 ? 's' : ''} still wait. Press T to trace the way, if you can.`);
+      } else await openVault();
+    }
+  } finally { busy = false; W.near = null; }
+}
+function showCarry(e) {
+  if (HEADLESS) return;
+  if (F.carryMesh) W.root.remove(F.carryMesh);
+  F.carryMesh = e ? makeModel(e.model || 'scroll') : null;
+  if (F.carryMesh) { F.carryMesh.scale.setScalar(0.6); W.root.add(F.carryMesh); }
+}
+async function deliver(c) {
+  S.lvl.courier[c.id] = 'done'; showCarry(null); sfx('deliver');
+  await say(entityById(c.to).label || 'Receiver', `${c.item}, delivered. Thank you, {name}.`);
+  completeObjective(c);
+}
+function completeObjective(e) {
+  if (S.lvl.solved[e.id]) return;
+  S.lvl.solved[e.id] = true;
+  markSolvedVisual(e.id);
+  const gain = S.stars[W.L.id] ? 2 : 10; S.light += gain; S.lvl.light += gain;
+  if (e.learn) addCodex(e.learn);
+  sfx('objective');
+  const pos = e.x != null ? [e.x, e.z] : e.points ? e.points[e.points.length - 1] : [W.px, W.pz];
+  burst(pos[0], 2.2, pos[1], 22);
+  if (e.give) giveClue(e.give);
+  if (allRequiredDone()) { vaultReady(true); setTimeout(() => toast(`Every trial is done! ${W.L.vault.title} is ready. Follow the gold marker, or press T.`, 'big'), 600); }
+  else toast(`Trial complete: ${e.objective || e.label}`, 'good');
+  if (e.learn && (e.type === 'pads' || e.type === 'beacons' || e.type === 'courier' || e.type === 'npc')) learnCard(e.learn);
+  hud(); save();
+}
+function addCodex(learn) {
+  if (!S.codex.some(c => c.title === learn.title && c.level === W.L.id)) S.codex.push({ title: learn.title, text: learn.text, level: W.L.id });
+}
+function reward(res) {
+  const firstTry = res.mistakes === 0 && !res.hinted;
+  S.lvl.mistakes += res.mistakes; if (res.hinted) S.lvl.hints++;
+  if (firstTry) { S.streak++; S.bestStreak = Math.max(S.bestStreak, S.streak); } else S.streak = 0;
+  AUDIO.streak = S.streak;
+  const bonus = firstTry ? 5 + Math.min(S.streak, 5) * 3 : 0;
+  S.light += bonus; S.lvl.light += bonus;
+  if (firstTry && S.streak >= 2) toast(`First try! ×${S.streak} streak, +${bonus} light`, 'streak');
+}
+function challengeHost(el, ch, onDone) {
+  audioPuzzle(true);
+  const m = mountChallenge(el, ch, {
+    canHint: () => S.seeds > 0,
+    useHint: () => { S.seeds = Math.max(0, S.seeds - 1); hud(); save(); },
+    onMistake: () => { },
+    onSolved: res => { audioPuzzle(false); reward(res); onDone(res); }
+  });
+  return m;
+}
+function slidesHTML(e, i) {
+  const s = e.teach[i];
+  return `<div class="kicker">${esc(e.label)} · ${i + 1} of ${e.teach.length}</div><p class="teach">${T(s.t)}</p>${s.d ? `<div class="ui-diag-wrap">${svgDiagram(s.d)}</div>` : ''}
+    <div class="row"><button class="btn ghost" data-a="back" ${i ? '' : 'disabled'}>Back</button><button class="btn primary" data-a="next">${i + 1 < e.teach.length ? 'Next' : 'Try it'}</button></div>`;
+}
+function openStation(e) {
+  return new Promise(res => {
+    if (HEADLESS) { res(); return; }
+    const P = openPanel('', { cls: 'station', wide: true, onClose: () => { if (mounted) mounted.destroy(); audioPuzzle(false); res(); } });
+    let i = 0, mounted = null;
+    const head = `<h2>${esc(e.objective || e.label)}</h2>`;
+    const show = () => {
+      if (i < e.teach.length) {
+        P.el.innerHTML = head + slidesHTML(e, i);
+        P.el.querySelector('[data-a=back]').onclick = () => { sfx('click'); i = Math.max(0, i - 1); show(); };
+        P.el.querySelector('[data-a=next]').onclick = () => { sfx('click'); i++; show(); };
+        P.el.querySelector('[data-a=next]').focus();
+      } else {
+        P.el.innerHTML = head + '<div class="chal"></div>';
+        mounted = challengeHost(P.el.querySelector('.chal'), e.challenge, () => {
+          const learn = e.learn; mounted.destroy(); mounted = null;
+          P.close(); completeObjective(e); if (learn) learnCard(learn);
+        });
+      }
+    };
+    show();
+  });
+}
+function learnCard(learn) {
+  if (HEADLESS || AUTO) return Promise.resolve();
+  return new Promise(res => {
+    const P = openPanel(`<div class="kicker">New in your Codex</div><h2>${T(learn.title)}</h2><p class="learn">${T(learn.text)}</p><div class="row"><button class="btn primary">Got it</button></div>`, { cls: 'learncard', onClose: res });
+    P.el.querySelector('.primary').onclick = () => { sfx('click'); P.close(); };
+  });
+}
+function reviewCard(e) { return e.learn ? learnCard(e.learn) : Promise.resolve(); }
+function clueCard(c) {
+  if (HEADLESS || AUTO) return;
+  const P = openPanel(`<div class="kicker">Clue · in your satchel</div><h2>${T(c.title)}</h2><p class="cluetxt">${T(c.text)}</p><div class="row"><button class="btn primary">Keep it</button></div>`, { cls: 'cluecard' });
+  P.el.querySelector('.primary').onclick = () => { sfx('click'); P.close(); };
+}
+
+// ---------- the vault (escape room) ----------
+async function openVault() {
+  const v = W.L.vault;
+  if (!S.lvl.vaultIntro) { await runScript(v.intro, { key: 'vault', n: 0 }); S.lvl.vaultIntro = true; }
+  if (HEADLESS) return;
+  if (v.locks.every((x, k) => S.lvl.locks[k])) { await finishLevel(); return; } // all open already: no way out of the vault otherwise
+  return new Promise(res => {
+    const P = openPanel('', { cls: 'vault', wide: true, onClose: () => { if (m) m.destroy(); audioPuzzle(false); res(); } });
+    let m = null;
+    const list = () => {
+      const open = v.locks.filter((l, i) => S.lvl.locks[i]).length;
+      P.el.innerHTML = `<div class="kicker">Escape room · ${open} of ${v.locks.length} locks open</div><h2>${esc(v.title)}</h2>
+        <div class="vgrid"><div class="locks">${v.locks.map((l, i) => `<button class="lock ${S.lvl.locks[i] ? 'open' : ''}" data-i="${i}" ${S.lvl.locks[i] ? 'disabled' : ''}><span class="ic">${S.lvl.locks[i] ? '◇' : '◆'}</span><b>${esc(l.name)}</b><small>${S.lvl.locks[i] ? 'Open' : 'Sealed: solve it'}</small></button>`).join('')}</div>
+        <div class="satchel"><h3>Satchel</h3>${satchelHTML()}</div></div>`;
+      P.el.querySelectorAll('.lock').forEach(b => (b.onclick = () => { sfx('click'); lock(+b.dataset.i); }));
+    };
+    const lock = i => {
+      const l = v.locks[i];
+      P.el.innerHTML = `<div class="kicker">${esc(v.title)}</div><h2>${esc(l.name)}</h2><div class="vgrid"><div class="chal"></div><div class="satchel"><h3>Satchel</h3>${satchelHTML()}</div></div><div class="row"><button class="btn ghost back">Back to the locks</button></div>`;
+      P.el.querySelector('.back').onclick = () => { if (m) m.destroy(); m = null; audioPuzzle(false); list(); };
+      m = challengeHost(P.el.querySelector('.chal'), l.challenge, () => {
+        m.destroy(); m = null; openLock(i);
+        if (v.locks.every((x, k) => S.lvl.locks[k])) { P.close(); finishLevel(); } else list();
+      });
+    };
+    list();
+  });
+}
+function openLock(i) {
+  if (S.lvl.locks[i]) return;
+  S.lvl.locks[i] = true; sfx('open');
+  const g = S.stars[W.L.id] ? 5 : 25; S.light += g; S.lvl.light += g; toast(`Lock open: ${W.L.vault.locks[i].name} (+${g} light)`, 'good'); save();
+}
+function satchelHTML() {
+  const cl = S.lvl.clues.map(clueDef).filter(Boolean);
+  if (!cl.length) return '<p class="muted">No clues yet. Explore, talk to people, and try Echo (Q) or Cipher Sight (R) when you have them.</p>';
+  return cl.map(c => `<div class="clue"><b>${T(c.title)}</b><p>${T(c.text)}</p></div>`).join('');
+}
+function starsFor(lv) { const m = lv.mistakes + lv.hints * 2; return m <= 1 && !lv.hints ? 3 : m <= 4 ? 2 : 1; }
+async function finishLevel() {
+  const L = W.L, lv = S.lvl;
+  sfx('level'); burst(L.vault.x, 3, L.vault.z, 40);
+  const stars = starsFor(lv);
+  S.stars[L.id] = Math.max(S.stars[L.id] || 0, stars);
+  S.maxLevel = Math.max(S.maxLevel, Math.min(LEVELS.length, L.id + 1));
+  save();
+  await runScript(L.outro, { key: 'outro', n: 0 });
+  if (L.id === LEVELS.length) { await ending(); return; }
+  const learned = S.codex.filter(c => c.level === L.id);
+  const unlocks = [];
+  const n = cleared();
+  Object.entries(AV_UNLOCK).forEach(([k, v]) => { if (v === n + 1 || v === L.id + 1) unlocks.push(AVATARS.find(a => a.id === k).name); });
+  Object.entries(HAT_UNLOCK).forEach(([k, v]) => { if (v === L.id + 1) unlocks.push(HATS.find(a => a.id === k).name); });
+  Object.entries(MARK_UNLOCK).forEach(([k, v]) => { if (v === L.id + 1) unlocks.push(MARKS.find(a => a.id === k).name); });
+  F.lastFinished = L.id;
+  if (HEADLESS || AUTO) { S.level = L.id + 1; S.lvl = null; save(); return; }
+  const P = openPanel(`<div class="kicker">Level ${L.id} complete</div><h2>${esc(L.title)}</h2>
+    <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>
+    <div class="stats"><div><b>+${lv.light}</b>light</div><div><b>${S.bestStreak}</b>best streak</div><div><b>${rankOf(S.light)}</b>rank</div></div>
+    <h3>What you can do now</h3><ul class="learned">${learned.map(c => `<li><b>${T(c.title)}</b></li>`).join('')}</ul>
+    ${unlocks.length ? `<p class="unlock">Unlocked in the avatar studio: ${unlocks.map(esc).join(', ')}</p>` : ''}
+    <div class="row"><button class="btn ghost" data-a="sel">Choose a level</button><button class="btn primary" data-a="next">Next level</button></div>`, { cls: 'done', closable: false });
+  P.el.querySelector('[data-a=next]').onclick = () => { sfx('click'); P.close(); startLevel(L.id + 1); };
+  P.el.querySelector('[data-a=sel]').onclick = () => { sfx('click'); P.close(); levelSelect(); };
+}
+
+// ---------- ending ----------
+async function ending() {
+  const L = W.L, key = CORE.endingOf(S, TOTAL_CHOICES());
+  S.ending = key; S.done = true; if (!S.endings.includes(key)) S.endings.push(key); save();
+  const E = L.endings || {};
+  await runScript(E[key], { key: 'end', n: 0 });
+  const redeemed = CORE.flagTrue(S, 'chhaya_redeemed');
+  await runScript(redeemed ? E.chhaya_redeemed : E.chhaya_lost, { key: 'end2', n: 0 });
+  F.endingKey = key;
+  if (HEADLESS || AUTO) return;
+  const totalStars = Object.values(S.stars).reduce((a, b) => a + b, 0);
+  const P = openPanel(`<div class="kicker">The ending you wove</div><h1 class="endt">${esc(CORE.ENDINGS[key].title)}</h1><p class="lead">${esc(CORE.ENDINGS[key].tone)}</p>
+    <p>${redeemed ? 'Nox stands at the edge knot now, listening for storms.' : 'Nox stayed in the dark. The Net now goes looking for lost messengers.'}</p>
+    <div class="stats"><div><b>${S.light}</b>light</div><div><b>${totalStars}/90</b>stars</div><div><b>${S.codex.length}</b>concepts in your Codex</div><div><b>${S.bestStreak}</b>best streak</div></div>
+    <p class="muted">There are four endings. ${S.endings.length} found. Your choices about care and caution shaped this one: replay any level from the level menu to try another path.</p>
+    <details class="credits"><summary>Credits: who made this</summary>${creditsHTML()}</details>
+    <div class="row"><button class="btn ghost" data-a="codex">Open my Codex</button><button class="btn ghost" data-a="sel">Choose a level</button><button class="btn primary" data-a="title">Back to the title</button></div>`, { cls: 'ending', wide: true, closable: false });
+  P.el.querySelector('[data-a=codex]').onclick = () => { codexPanel('codex'); };
+  P.el.querySelector('[data-a=sel]').onclick = () => { P.close(); levelSelect(); };
+  P.el.querySelector('[data-a=title]').onclick = () => { P.close(); titleScreen(); };
+}
+function creditsHTML() {
+  const g = {}; LEVELS.forEach(L => { const k = L.designer || 'Unknown'; (g[k] = g[k] || []).push(L.id); });
+  return `<p><b>Director and engine:</b> Claude, as project director, lead engineer and integrator</p>
+    <p><b>Review leads:</b> the Accuracy &amp; Learning Lead and the Game &amp; Story Lead</p>
+    <p><b>Level guilds:</b></p><ul>${Object.entries(g).map(([k, v]) => `<li>${esc(k)}: levels ${v[0]}–${v[v.length - 1]}</li>`).join('')}</ul>
+    <p><b>Guild competition</b> (story, creativity and detail, judged by the Game &amp; Story Lead): 1st Conch 26/30 · then Peacock, Banyan and Garuda 25 · Lotus and Monsoon 24</p>
+    <p><b>Interface:</b> the UI engineer · <b>Testing:</b> the QA engineer</p><p><b>Client:</b> you</p>`;
+}
+
+// ---------- level start ----------
+async function startLevel(id, resume) {
+  const L = levelById(id); if (!L) return;
+  S.level = id; S.maxLevel = Math.max(S.maxLevel, id);
+  if (!resume || !S.lvl || S.lvl.id !== id) S.lvl = freshLvl(id);
+  closeAll();
+  buildLevel(L);
+  setAccent(L); musicStart(L);
+  F.started = true; S.started = true; save();
+  if (resume && typeof S.lvl.px === 'number' && !CORE.blocked(L, W.ob, S.lvl.px, S.lvl.pz, 0.45)) {
+    W.px = S.lvl.px; W.pz = S.lvl.pz; if (typeof S.lvl.face === 'number') W.face = S.lvl.face; placeAvatar();
+  }
+  vaultReady(allRequiredDone());
+  const c = carrying(); if (c) showCarry(c);
+  hud();
+  if (!S.lvl.introDone) {
+    await levelCard(L);
+    await runScript(L.intro, { key: 'intro', n: 0 });
+    if (L.unlock) await abilityCard(L.unlock);
+    S.lvl.introDone = true; save();
+  }
+  hud();
+}
+function levelCard(L) {
+  if (HEADLESS || AUTO) return Promise.resolve();
+  return new Promise(res => {
+    const act = ACTS[Math.ceil(L.id / 10)];
+    const P = openPanel(`<div class="kicker">${esc(act.name)} · Level ${L.id} of ${LEVELS.length}</div><h1>${esc(L.title)}</h1><p class="realm">${esc(L.realm)}</p>
+      <p class="concept"><b>You will learn:</b> ${esc(L.concept)}</p><p class="muted">Designed by the ${esc(L.designer)}</p>
+      <div class="row"><button class="btn primary">Begin</button></div>`, { cls: 'levelcard', onClose: res, closable: false });
+    P.el.querySelector('.primary').onclick = () => { sfx('click'); audioInit(); P.close(); };
+  });
+}
+function abilityCard(a) {
+  if (HEADLESS || AUTO) return Promise.resolve();
+  sfx('unlock');
+  return new Promise(res => {
+    const I = ABILITY_INFO[a];
+    const P = openPanel(`<div class="kicker">New ability</div><h1>${esc(I.name)} <kbd class="big">${ABILITY_KEYS[a]}</kbd></h1><p class="lead">${esc(I.what)}</p><p class="muted">In the real world: ${esc(I.real)}</p><div class="row"><button class="btn primary">Try it</button></div>`, { cls: 'ability', onClose: res });
+    P.el.querySelector('.primary').onclick = () => { sfx('click'); P.close(); };
+  });
+}
+function closeAll() { if (HEADLESS) { F.overlay = 0; return; } [...$('overlays').children].forEach(w => w._close ? w._close() : w.remove()); F.overlay = 0; }
+function signalLost() {
+  sfx('lost'); toast('Signal lost! You reconnect at the start. Your solved trials stay solved.', 'bad');
+  respawn(false); hud();
+}
+
+// ---------- menus ----------
+function titleScreen() {
+  closeAll(); F.started = false; W.near = null; prompt(null);
+  const L = levelById(Math.min(S.level, LEVELS.length));
+  buildLevel(L); W.camDist = 20; W.camPitch = 0.55;
+  if (HEADLESS) return;
+  const has = S.started;
+  const CL = levelById(Math.min(S.level, LEVELS.length));
+  const where = has ? `Level ${S.level} · ${CL.title}` : '';
+  const P = openPanel(`<div class="title-art">◆</div><h1 class="game">Indrajāla</h1><p class="sub">The Jewel Net</p>
+    ${has ? `<p class="lead">Welcome back, ${esc(S.name)}. Your journey is saved right where you left it.</p>` : `<p class="lead">A 3D adventure where you learn networking and cyber security, from your very first packet to stopping Hush, the serpent of silence.</p>`}
+    <div class="col">${has ? `<button class="btn primary" data-a="cont" autofocus>Continue<span class="btn-sub">${esc(where)}</span></button>` : ''}
+    <button class="btn ${has ? 'ghost' : 'primary'}" data-a="new">${has ? 'Start a new journey' : 'Begin the journey'}</button>
+    ${S.maxLevel > 1 ? '<button class="btn ghost" data-a="sel">Choose a level</button>' : ''}
+    <button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="set">Sound and settings</button></div>
+    <p class="muted small">30 levels · 3 acts · 4 endings · your progress saves by itself</p>`, { cls: 'title', closable: false, onClose: () => { F.onTitle = false; } });
+  F.onTitle = true;
+  const on = (a, f) => { const b = P.el.querySelector(`[data-a=${a}]`); if (b) b.onclick = () => { audioInit(); sfx('click'); f(); }; };
+  on('cont', () => { P.close(); startLevel(S.level, true); });
+  on('new', () => {
+    if (has) { confirmBox('Start again from level 1? Your current journey will be replaced.', () => { const keep = S.settings; S = defaultState(); S.settings = keep; save(); P.close(); studio(true); }); }
+    else { P.close(); studio(true); }
+  });
+  on('sel', () => levelSelect());
+  on('help', () => helpPanel());
+  on('set', () => settingsPanel());
+}
+function confirmBox(msg, yes) {
+  const P = openPanel(`<p class="lead">${esc(msg)}</p><div class="row"><button class="btn ghost" data-a="no" autofocus>Keep my journey</button><button class="btn primary" data-a="yes">Start again</button></div>`, { cls: 'confirm' });
+  P.el.querySelector('[data-a=no]').onclick = () => P.close();
+  P.el.querySelector('[data-a=yes]').onclick = () => { P.close(); yes(); };
+}
+function studio(isNew) {
+  if (HEADLESS) return;
+  const n = cleared();
+  const cam0 = { d: W.camDist, p: W.camPitch, y: W.camYaw };
+  W.camDist = 5.5; W.camPitch = 0.3; W.camYaw = 0.5;
+  const P = openPanel('', { cls: 'studio', closable: !isNew, onClose: () => { W.camDist = isNew ? 14 : cam0.d; W.camPitch = isNew ? 0.72 : cam0.p; W.camYaw = isNew ? 0 : cam0.y; } });
+  const opt = (arr, cur, unlock, key, label) => `<div class="pick"><span class="lab">${label}</span>${arr.map(a => {
+    const lock = unlock[a.id] && n + 1 < unlock[a.id];
+    return `<button class="chip ${cur === a.id ? 'sel' : ''}" data-k="${key}" data-v="${a.id}" ${lock ? 'disabled title="Unlocks after level ' + (unlock[a.id] - 1) + '"' : ''}>${esc(a.name)}${lock ? ' 🔒' : ''}</button>`;
+  }).join('')}</div>`;
+  const draw = () => {
+    P.el.innerHTML = `<div class="kicker">Avatar studio</div><h2>Who carries the messages?</h2>
+      <label class="name">Your name <input id="pname" maxlength="16" value="${esc(S.name)}" autocomplete="off"></label>
+      ${opt(AVATARS, S.avatar.body, AV_UNLOCK, 'body', 'Body')}
+      <div class="pick"><span class="lab">Colour</span>${SHADES.map(s => `<button class="sw ${S.avatar.shade === s.id ? 'sel' : ''}" data-k="shade" data-v="${s.id}" title="${s.name}" style="background:#${s.robe.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
+      ${opt(HATS, S.avatar.hat, HAT_UNLOCK, 'hat', 'Hat')}${opt(MARKS, S.avatar.mark, MARK_UNLOCK, 'mark', 'Mark')}
+      <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. Press C in the field to come back here.</p>
+      <div class="row"><button class="btn primary" data-a="go">${isNew ? 'Set out' : 'Done'}</button></div>`;
+    P.el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { sfx('click'); const k = b.dataset.k; S.avatar[k] = k === 'shade' ? +b.dataset.v : b.dataset.v; rebuildAvatar(); draw(); }));
+    const inp = P.el.querySelector('#pname'); inp.oninput = () => { S.name = inp.value.trim() || 'Kai'; save(); };
+    P.el.querySelector('[data-a=go]').onclick = () => { sfx('click'); S.name = inp.value.trim() || 'Kai'; save(); P.close(); if (isNew) startLevel(1); };
+  };
+  draw();
+}
+function rebuildAvatar() {
+  if (!W.root) return;
+  if (W.avatar) W.root.remove(W.avatar);
+  W.avatar = makeAvatar(S.avatar); W.root.add(W.avatar); W.avatar.add(W.shield); placeAvatar(); save();
+}
+function levelSelect() {
+  if (HEADLESS) return;
+  const P = openPanel(`<div class="kicker">Choose a level</div><h2>The Jewel Net</h2>${[1, 2, 3].map(a => `<h3>${esc(ACTS[a].name)}</h3><div class="lgrid">${LEVELS.slice((a - 1) * 10, a * 10).map(L => {
+    const lock = L.id > S.maxLevel, st = S.stars[L.id] || 0;
+    return `<button class="lv" data-i="${L.id}" ${lock ? 'disabled' : ''}><span class="n">${L.id}</span><b>${esc(L.title)}</b><small>${esc(L.concept)}</small><span class="st">${lock ? 'Locked' : '★'.repeat(st) + '☆'.repeat(3 - st)}</span></button>`;
+  }).join('')}</div>`).join('')}`, { cls: 'select', wide: true });
+  P.el.querySelectorAll('.lv').forEach(b => (b.onclick = () => { sfx('click'); P.close(); startLevel(+b.dataset.i, +b.dataset.i === S.level); }));
+}
+function helpPanel() {
+  if (HEADLESS) return;
+  const ab = Object.keys(ABILITY_KEYS).map(a => `<tr class="${W.L && hasAbility(a) ? '' : 'lock'}"><td><kbd>${ABILITY_KEYS[a]}</kbd></td><td><b>${ABILITY_INFO[a].name}</b> ${esc(ABILITY_INFO[a].what)}${W.L && hasAbility(a) ? '' : ` <i>(level ${UNLOCK_AT[a]})</i>`}</td></tr>`).join('');
+  openPanel(`<div class="kicker">How to play</div><h2>Controls</h2><table class="keys">
+    <tr><td><kbd>↑ ↓ ← →</kbd> or <kbd>WASD</kbd></td><td>Walk. Up moves away from the camera.</td></tr>
+    <tr><td><kbd>Space</kbd></td><td>Talk, pick up, begin a trial, open the vault</td></tr>
+    <tr><td><kbd>Z</kbd> <kbd>X</kbd> or drag</td><td>Turn the camera · <kbd>+</kbd> <kbd>−</kbd> or wheel to zoom</td></tr>
+    <tr><td><kbd>Tab</kbd></td><td>Satchel, Codex and journey</td></tr><tr><td><kbd>C</kbd></td><td>Avatar studio</td></tr>
+    <tr><td><kbd>M</kbd></td><td>Mute or unmute</td></tr><tr><td><kbd>Esc</kbd></td><td>Menu and settings</td></tr>${ab}</table>
+    <h3>How a level works</h3><p>Finish the glowing trials (gold diamonds), gather clues, then solve the escape room at the vault. Lotus seeds buy hints. Hazards cost signal bars, but you never lose progress.</p>
+    <p>Your choices with people change the ending. There are four.</p>`, { cls: 'help', wide: true });
+}
+function settingsPanel() {
+  if (HEADLESS) return;
+  const st = S.settings;
+  const th = st.theme || 'auto';
+  const P = openPanel(`<div class="kicker">Settings</div><h2>Look, sound and comfort</h2>
+    <div class="pick theme-pick"><span class="lab">Theme</span>${[['light', '☀ Light'], ['dark', '☾ Dark'], ['auto', 'Match my device']].map(([v, n]) => `<button class="chip ${th === v ? 'sel' : ''}" data-theme="${v}">${n}</button>`).join('')}</div>
+    <label class="sl">Main volume <input type="range" id="s-master" min="0" max="1" step="0.05" value="${st.master}"></label>
+    <label class="sl">Music: drone, tanpura and bells <input type="range" id="s-music" min="0" max="1" step="0.05" value="${st.music}"></label>
+    <label class="sl">Effects: chimes and temple bells <input type="range" id="s-sfx" min="0" max="1" step="0.05" value="${st.sfx}"></label>
+    <label class="tg"><input type="checkbox" id="s-muted" ${st.muted ? 'checked' : ''}> Mute everything (M)</label>
+    <label class="tg"><input type="checkbox" id="s-pulse" ${st.pulse ? 'checked' : ''}> Soft stereo hum under puzzles (best with headphones)</label>
+    <label class="tg"><input type="checkbox" id="s-reduce" ${st.reduce ? 'checked' : ''}> Fewer sparkles and effects</label>
+    <div class="row"><button class="btn primary" data-a="ok">Done</button></div>`, { cls: 'settings' });
+  const bind = (id, k, num) => { const i = P.el.querySelector('#' + id); i.oninput = i.onchange = () => { audioInit(); st[k] = num ? +i.value : i.checked; applyVolumes(); save(); }; };
+  bind('s-master', 'master', 1); bind('s-music', 'music', 1); bind('s-sfx', 'sfx', 1); bind('s-muted', 'muted'); bind('s-pulse', 'pulse'); bind('s-reduce', 'reduce');
+  P.el.querySelectorAll('[data-theme]').forEach(b => b.onclick = () => {
+    sfx('click'); st.theme = b.dataset.theme; save(); applyTheme(true);
+    P.el.querySelectorAll('[data-theme]').forEach(x => x.classList.toggle('sel', x === b));
+  });
+  P.el.querySelector('[data-a=ok]').onclick = () => { sfx('click'); P.close(); };
+}
+function menuPanel() {
+  const P = openPanel(`<div class="kicker">Paused</div><h2>${esc(W.L.title)}</h2><div class="col">
+    <button class="btn primary" data-a="res">Resume</button><button class="btn ghost" data-a="codex">Satchel and Codex</button>
+    <button class="btn ghost" data-a="ava">Avatar studio</button><button class="btn ghost" data-a="set">Sound and settings</button>
+    <button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="sel">Choose a level</button>
+    <button class="btn ghost" data-a="restart">Restart this level</button><button class="btn ghost" data-a="title">Title screen</button></div>`, { cls: 'menu' });
+  const on = (a, f) => (P.el.querySelector(`[data-a=${a}]`).onclick = () => { sfx('click'); f(); });
+  on('res', () => P.close()); on('codex', () => codexPanel()); on('ava', () => studio(false)); on('set', () => settingsPanel());
+  on('help', () => helpPanel()); on('sel', () => { P.close(); levelSelect(); });
+  on('restart', () => { P.close(); S.lvl = null; startLevel(W.L.id); });
+  on('title', () => { P.close(); titleScreen(); });
+}
+function codexPanel(tab) {
+  if (HEADLESS) return;
+  const P = openPanel('', { cls: 'codex', wide: true });
+  const draw = t => {
+    const tabs = `<div class="tabs">${[['satchel', 'Satchel'], ['codex', 'Codex'], ['journey', 'Journey']].map(([k, n]) => `<button class="tab ${t === k ? 'sel' : ''}" data-t="${k}">${n}</button>`).join('')}</div>`;
+    let body = '';
+    if (t === 'satchel') body = `<h2>Satchel · level ${W.L.id}</h2>${satchelHTML()}${carrying() ? `<p><b>Carrying:</b> ${esc(carrying().item)}</p>` : ''}`;
+    if (t === 'codex') {
+      const by = {}; S.codex.forEach(c => (by[c.level] = by[c.level] || []).push(c));
+      body = `<h2>Codex · ${S.codex.length} concepts</h2><input class="find" placeholder="Search your Codex" aria-label="Search your Codex"><div class="cx">${Object.keys(by).sort((a, b) => a - b).map(l => `<h3>Level ${l} · ${esc(levelById(+l).title)}</h3>${by[l].map(c => `<div class="card"><b>${T(c.title)}</b><p>${T(c.text)}</p></div>`).join('')}`).join('') || '<p class="muted">Finish trials to fill your Codex.</p>'}</div>`;
+    }
+    if (t === 'journey') {
+      const stars = Object.values(S.stars).reduce((a, b) => a + b, 0);
+      body = `<h2>Your journey</h2><div class="stats"><div><b>${rankOf(S.light)}</b>rank</div><div><b>${S.light}</b>light</div><div><b>${stars}/90</b>stars</div><div><b>${S.bestStreak}</b>best streak</div></div>
+        <div class="meters"><div>Care <span class="m"><b style="width:${Math.min(100, Math.max(0, S.harmony) * 9)}%"></b></span></div><div>Caution <span class="m"><b style="width:${Math.min(100, Math.max(0, S.vigilance) * 9)}%"></b></span></div></div>
+        <p class="muted">Care grows when you help people; caution grows when you protect secrets and check before you trust. Both shape your ending.</p>`;
+    }
+    P.el.innerHTML = tabs + body;
+    P.el.querySelectorAll('.tab').forEach(b => (b.onclick = () => { sfx('click'); draw(b.dataset.t); }));
+    const f = P.el.querySelector('.find');
+    if (f) f.oninput = () => { const q = f.value.toLowerCase(); P.el.querySelectorAll('.cx .card').forEach(c => (c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none')); };
+  };
+  draw(tab || 'satchel');
+}
+
+// ---------- global keys ----------
+if (!HEADLESS) window.addEventListener('keydown', e => {
+  audioInit();
+  const typing = !!(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName));
+  if (e.code === 'KeyM' && !typing) { S.settings.muted = !S.settings.muted; applyVolumes(); save(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
+  if (!FLOW.playing()) {
+    if (e.code === 'Tab' && F.overlay && !typing && topPanel() && topPanel().classList.contains('codex')) { e.preventDefault(); topPanel()._close(); }
+    // Esc with focus outside the panel (e.g. on the page body) still closes the top panel
+    else if (e.code === 'Escape' && F.overlay && !F.dialog && topPanel() && topPanel()._closable) { e.preventDefault(); topPanel()._close(); }
+    return;
+  }
+  if (e.code === 'Tab') { e.preventDefault(); codexPanel(); }
+  else if (e.code === 'Escape') { menuPanel(); }
+  else if (e.code === 'KeyH') { helpPanel(); }
+  else if (e.code === 'KeyC') { studio(false); }
+});
+
+// ---------- touch controls ----------
+function setupTouch() {
+  if (HEADLESS || !('ontouchstart' in window || navigator.maxTouchPoints > 0)) return;
+  document.body.classList.add('touch');
+  const pad = $('tpad'), knob = pad.querySelector('i');
+  let id = null, cx = 0, cy = 0;
+  pad.addEventListener('pointerdown', e => { id = e.pointerId; const r = pad.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; pad.setPointerCapture(id); move(e); });
+  const move = e => { if (e.pointerId !== id) return; let dx = (e.clientX - cx) / 50, dy = (e.clientY - cy) / 50; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } W.touch = { x: dx, y: -dy }; knob.style.transform = `translate(${dx * 34}px,${dy * 34}px)`; };
+  pad.addEventListener('pointermove', move);
+  const end = () => { id = null; W.touch = null; knob.style.transform = ''; };
+  pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
+  document.querySelectorAll('#tbtns [data-b]').forEach(b => b.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); audioInit(); if (!FLOW.playing()) return;
+    const k = b.dataset.b;
+    if (k === 'act') interactNear(); else if (k === 'menu') menuPanel(); else if (k === 'bag') codexPanel(); else ability(k);
+  }));
+}
+function interactNear() { if (W.near) interact(W.near); }
+
+// ---------- FLOW: the hooks the world calls ----------
+const FLOW = {
+  playing: () => F.started && !F.overlay && !F.dialog && !busy,
+  toast, hud, completeObjective, save, burst, flash, signalLost, prompt, interact, tickFx
+};
+
+// ---------- boot ----------
+function registerAll() {
+  const list = (GAME._queue || []).slice().sort((a, b) => a.id - b.id);
+  list.forEach(L => (LEVELS[L.id - 1] = L));
+  LEVELS.forEach(L => { if (L && L.unlock) UNLOCK_AT[L.unlock] = L.id; });
+}
+let last = 0;
+function frame(t) {
+  requestAnimationFrame(frame); // first, so one bad frame cannot freeze the game for good
+  const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
+  step(dt);
+  if (renderer) renderer.render(scene, camera);
+}
+function boot(data) {
+  registerAll();
+  loadSaved(data);
+  resize(); setupTouch();
+  if (HEADLESS) return;
+  $('loading') && $('loading').remove();
+  applyTheme();
+  titleScreen();
+  requestAnimationFrame(frame);
+  cloudInit();
+}
+GAME.debug = {
+  S: () => S, W, F, LEVELS, CORE,
+  reset() { S = defaultState(); },
+  async start(id) { await startLevel(id); return W.L.id; },
+  step: dt => step(dt || 0.016),
+  rec: id => W.byId[id],
+  async go(x, z) { W.px = x; W.pz = z; placeAvatar(); step(0.016); },
+  async use(id) { const r = W.byId[id]; W.near = r; await interact(r); },
+  solveStation(e) { const ok = CORE.check(e.challenge, CORE.solution(e.challenge)); if (ok) { reward({ mistakes: 0, hinted: false }); completeObjective(e); } return ok; },
+  openLock(i) { const l = W.L.vault.locks[i]; const ok = CORE.check(l.challenge, CORE.solution(l.challenge)); if (ok) { reward({ mistakes: 0, hinted: false }); openLock(i); } return ok; },
+  openVault, finishLevel, ending, allRequiredDone, carrying, hasAbility, ability, objectiveTarget, giveClue,
+  palette: () => PAL.name, applyTheme
+};
+if (HEADLESS) { GAME.debug.boot = boot; }
+else if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(boot);
+else boot((window.claude && window.claude.hot && window.claude.hot.data) || {});
