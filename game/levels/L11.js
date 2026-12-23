@@ -11,7 +11,7 @@ GAME.registerLevel({
   intro: [
     { s: 'Ānvi', t: 'Welcome to the Middle Net, {name}. Louder, busier. This is the Masked Market, open only at night.' },
     { s: 'Ānvi', t: 'Inside these walls every stall has a private name. Out past the north gate, they all wear ONE mask.' },
-    { s: 'Ānvi', t: 'Kesar the mask-maker keeps that gate. His ledger is how the whole trick works.' },
+    { s: 'Ānvi', t: 'Kesar, the harbourmaster from the river, keeps that gate by night. His ledger is the whole trick.' },
     { s: 'Ānvi', t: 'Vritra loves crowds: easy to hide in. Keep your Echo (Q) ready. Things hide under masks here.' },
     { s: 'Ānvi', t: 'Learn the market, and Kesar\'s strongbox in the north will open the road onward.' }
   ],
@@ -80,8 +80,8 @@ GAME.registerLevel({
 
     { type: 'npc', id: 'kesar', model: 'merchant', label: 'Kesar, mask-maker', x: 6, z: -4,
       talk: [
-        { s: 'Kesar', t: 'Masks! One face fits all! Inside, every stall has its own name. Outside, they all wear mine: 203.0.113.7.' },
-        { s: 'Kesar', t: 'When a stall sends a letter out, I swap its name for my mask and write a row in my ledger.' },
+        { s: 'Kesar', t: 'Kesar, from the river crossing! New hat, same trade: by night I keep this gate. Masks! One face fits all!' },
+        { s: 'Kesar', t: 'Inside, every stall has its own name. Outside, they all wear mine: 203.0.113.7. I swap names and write a ledger row.' },
         { s: 'Kesar', t: 'Inside name and port on the left. The public port I gave it on the right. Many stalls, ONE public face.' },
         { s: 'Kesar', t: 'Replies come back to my mask and a port. I check the ledger and hand them to the right stall.' },
         { s: 'Ānvi', t: 'That\'s NAT, Network Address Translation. Using ports to share one IP is PAT. Your home router does it right now.' },
@@ -124,15 +124,15 @@ GAME.registerLevel({
       objective: 'Forward a port to the game stall',
       learn: { title: 'Port forwarding', text: 'Visitors who knock first have no ledger row, so NAT drops them. A port forward is a fixed rule: public port 8080 → 192.168.1.50:80. Each forward is a door to the whole Internet: open few, and watch them.' } },
 
-    { type: 'npc', id: 'dhruv', model: 'elder', label: 'Dhruv, census-keeper', x: 14, z: -19,
+    { type: 'npc', id: 'dhruv', model: 'elder', label: 'Anant, the address-elder', x: 14, z: -19,
       talk: [
-        { s: 'Dhruv', t: 'When I was young, IPv4 gave us 2^32 names: 4,294,967,296. "Plenty!" we said.' },
-        { s: 'Dhruv', t: 'Then every pot, lamp and phone wanted one. The central free pool ran dry in 2011.' },
-        { s: 'Dhruv', t: 'NAT was our patch: one public mask for a whole market. It worked. Mostly.' },
-        { s: 'Dhruv', t: 'The young ones built IPv6 instead: 128 bits. 2^128 names, about 3.4 × 10^38. Grains of sand weep.' },
-        { s: 'Dhruv', t: 'They write it in hex, eight groups. Long! So there are rules for shortening. See my lantern.' }
+        { s: 'Anant', t: 'When I was young, IPv4 gave us 2^32 names: 4,294,967,296. "Plenty!" we said.' },
+        { s: 'Anant', t: 'Then every pot, lamp and phone wanted one. The central free pool ran dry in 2011.' },
+        { s: 'Anant', t: 'NAT was our patch: one public mask for a whole market. It worked. Mostly.' },
+        { s: 'Anant', t: 'The young ones built IPv6 instead: 128 bits. 2^128 names, about 3.4 × 10^38. Grains of sand weep.' },
+        { s: 'Anant', t: 'They write it in hex, eight groups. Long! So there are rules for shortening. See my lantern.' }
       ],
-      again: [{ s: 'Dhruv', t: 'Leading zeros go. One run of zero groups becomes ::. Only once! Twice and nobody knows how many.' }] },
+      again: [{ s: 'Anant', t: 'Leading zeros go. One run of zero groups becomes ::. Only once! Twice and nobody knows how many.' }] },
 
     { type: 'station', id: 'v6_lantern', model: 'lamp', scale: 2, label: 'The IPv6 Lantern', x: -15, z: -20,
       objective: 'Shorten an IPv6 address',

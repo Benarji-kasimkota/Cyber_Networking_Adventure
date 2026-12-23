@@ -29,8 +29,7 @@ GAME.registerLevel({
         { s: 'Mitra', t: 'One server can run many services at once. The port number says which desk you knock on.' },
         { s: 'Mitra', t: 'Most services have an old loud way and a newer sealed way. 143 shouts; 993 whispers in TLS.' },
         { s: 'Mitra', t: 'Our member roll lives in LDAP, the directory: port 389, or 636 when sealed. Active Directory speaks it.' },
-        { s: 'Mitra', t: 'And RDP, remote desktop on 3389? Never leave it facing the street. A VPN and MFA, or nothing.' },
-        { s: 'Mitra', t: 'Learn the desks, then the Postmaster\'s vault in the north is yours.' }
+        { s: 'Mitra', t: 'And RDP, remote desktop on 3389? Never leave it facing the street. A VPN and MFA, or nothing.' }
       ],
       again: [
         { s: 'Mitra', t: 'Letters reach me by SMTP, and I read them with IMAP, so every desk of mine sees the same inbox.' },
@@ -74,10 +73,11 @@ GAME.registerLevel({
       teach: [
         { t: 'Each service listens on its own well-known port. Your request names the port, like a desk number.',
           d: { type: 'table', rows: [['Service', 'Port', 'Job'], ['SMTP', '25 / 587', 'Send & relay mail'], ['IMAP', '143 / 993', 'Read mail, keep on server'], ['POP3', '110 / 995', 'Download mail'], ['SSH', '22', 'Secure remote shell'], ['RDP', '3389', 'Remote desktop']] } },
-        { t: 'In pairs like 143 / 993, the second port is the same protocol wrapped in TLS encryption. Prefer the sealed door.' }
+        { t: 'In pairs like IMAP 143 / 993 or LDAP 389 / 636, the second port is the same protocol wrapped in TLS encryption. Prefer the sealed door.' }
       ],
       challenge: { kind: 'match', q: 'Fit each service to its pigeonhole port.',
         pairs: [['SMTP submission', '587'], ['IMAP over TLS', '993'], ['SSH', '22'], ['Telnet', '23'], ['RDP', '3389'], ['LDAPS (LDAP over TLS)', '636']],
+        hint: 'Mail apps submit on 587; servers relay on 25. The TLS twins are the bigger numbers.',
         why: '587 is where mail apps submit mail; servers relay to each other on 25. 993 and 636 are TLS-sealed IMAP and LDAP. 23 is Telnet: plain text, avoid.' },
       learn: { title: 'Service ports', text: 'SMTP 25 (relay) & 587 (submission), IMAP 143/993, POP3 110/995, SSH 22, Telnet 23, RDP 3389, LDAP 389/636, NTP 123, SNMP 161/162. The TLS-wrapped port is usually the one to use.' } },
 
@@ -85,8 +85,7 @@ GAME.registerLevel({
     { type: 'npc', id: 'leela', model: 'scribe', label: 'Leela, postmistress', x: -16, z: 6,
       talk: [
         { s: 'Leela', t: 'Leela, postmistress! Letters in, letters out, quick quick!' },
-        { s: 'Leela', t: 'Your mail app hands a letter to our server on port 587, wrapped in TLS. That\'s SMTP: Simple Mail Transfer Protocol.' },
-        { s: 'Leela', t: 'Our server relays it to the other guild\'s server, server to server, on port 25.' },
+        { s: 'Leela', t: 'Your mail app hands a letter to our server on port 587, in TLS: that\'s SMTP. We relay it server to server on port 25.' },
         { s: 'Leela', t: 'It waits there until fetched: IMAP keeps it on the server and syncs. POP3 downloads it, usually deleting it.' },
         { s: 'Leela', t: 'Problem: anyone can write any "From:" on a letter. So receivers check three seals: SPF, DKIM, DMARC.' },
         { s: 'Leela', t: 'Take the letter in my outbox to Guildmaster Mitra in the courtyard, would you? Quick quick!' }
@@ -108,7 +107,7 @@ GAME.registerLevel({
       teach: [
         { t: 'SMTP lets anyone write any From: address. Three DNS records let a receiver check where a letter really came from.',
           d: { type: 'net', nodes: [{ id: 's', label: 'Sender server', x: 12, y: 60, kind: 'server' }, { id: 'r', label: 'Receiver', x: 55, y: 60, kind: 'server' }, { id: 'd', label: 'DNS (TXT)', x: 55, y: 15, kind: 'dns' }, { id: 'm', label: 'Mailbox', x: 90, y: 60, kind: 'pc' }], links: [['s', 'r', 'SMTP 25'], ['r', 'd', 'check seals'], ['r', 'm']], pulse: ['s', 'r', 'm'] } },
-        { t: 'SPF: which IPs may send. DKIM: a signature, checked with a public key in DNS. DMARC: what to do when they fail.',
+        { t: 'SPF: which IPs may send. DKIM: a signature checked with a DNS public key. DMARC: ties them to the From: domain, sets the policy, mails reports (rua=).',
           d: { type: 'table', rows: [['Record', 'Lives at (DNS TXT)', 'Example'], ['SPF', 'couriers.guild', 'v=spf1 ip4:203.0.113.25 -all'], ['DKIM', 's1._domainkey.couriers.guild', 'v=DKIM1; p=MIIB...'], ['DMARC', '_dmarc.couriers.guild', 'v=DMARC1; p=reject']] } }
       ],
       challenge: { kind: 'sort', q: 'Put each fact under the seal it belongs to.',
@@ -122,8 +121,7 @@ GAME.registerLevel({
       talk: [
         { s: 'Bhaskar', t: 'HEAR YE! I am Bhaskar, Crier of the Guild! I shout every message across the hall!' },
         { s: 'Bhaskar', t: 'Passwords too! "LOOM LOGIN: ADMIN, PASSWORD: WEFT99!" Everyone hears. Efficient!' },
-        { s: 'Ānvi', t: 'That\'s Telnet, port 23: remote login in plain text. Anyone listening on the wire can read it.' },
-        { s: 'Ānvi', t: 'SSH, port 22, does the same job encrypted, and checks the server\'s key. Whispers instead of shouts.' },
+        { s: 'Ānvi', t: 'That\'s Telnet, port 23: plain-text logins that anyone on the wire can read. SSH, port 22, encrypts them and checks the server\'s key.' },
         { s: 'Bhaskar', t: 'But the old loom only understands shouting! Switch me off and the weavers stop for a week.' },
         { choice: { prompt: 'The old loom only speaks Telnet. What do you decide?', options: [
           { text: 'Keep Telnet. The weavers need the loom.', harmony: 1, vigilance: -1, set: { l13_telnet_kept: true },
@@ -201,7 +199,7 @@ GAME.registerLevel({
     locks: [
       { name: 'The Forged Seal', clues: ['clue_header', 'clue_spf'],
         challenge: { kind: 'input', q: 'The bin letter came from 198.51.100.66. Check it against the carved SPF record. Type the SPF result.',
-          answers: ['fail', 'hardfail', 'spf=fail', 'hard fail'], placeholder: 'pass / fail / softfail',
+          answers: ['fail', 'hardfail', 'spf=fail', 'hard fail', 'spf fail', 'failed', 'spf:fail'], placeholder: 'pass / fail / softfail',
           hint: 'The carved stone hides in the courtyard near the clock tower (Echo). Is 198.51.100.66 listed?',
           why: '198.51.100.66 is not one of the two listed IPs, and "-all" means every other sender fails (a hard fail). "~all" would have been a soft fail.' } },
       { name: 'The Verdict Lock', clues: ['clue_header', 'clue_spf'],

@@ -100,7 +100,8 @@ GAME.registerLevel({
       teach: [
         { t: 'Burp Suite sits between your browser and the site as a proxy. Every request pauses there so you can read it, change it, and send it on.',
           d: { type: 'net', nodes: [{ id: 'b', label: 'Browser', x: 12, y: 50, kind: 'pc' }, { id: 'p', label: 'Burp proxy', x: 50, y: 50, kind: 'attacker' }, { id: 's', label: 'Fort web', x: 88, y: 50, kind: 'server' }], links: [['b', 'p'], ['p', 's']], pulse: ['b', 'p', 's'] } },
-        { t: 'OWASP ZAP is a free alternative. sqlmap automates testing one parameter for SQL injection. All of them are loud: only inside the writ.' }
+        { t: 'OWASP ZAP is a free alternative. sqlmap automates testing one parameter for SQL injection. All of them are loud: only inside the writ.' },
+        { t: 'Burp\'s tabs: Proxy pauses traffic, Repeater resends one edited request, Intruder sends many variations, Decoder unpacks Base64 or URL encoding.' }
       ],
       challenge: { kind: 'match', q: 'Match each part of the toolkit to its job.',
         pairs: [['Proxy', 'Pause and read each request in flight'], ['Repeater', 'Edit one request and resend it by hand'],
@@ -125,7 +126,8 @@ GAME.registerLevel({
       teach: [
         { t: 'Metasploit is a framework of tested modules. A tester picks one for a known CVE, sets the target, and proves the flaw is real.' },
         { t: 'Often the payload makes the target call OUT to the tester: a reverse shell. Firewalls watching only inbound traffic miss it.',
-          d: { type: 'seq', actors: ['Tester listener', 'Fort host'], msgs: [[0, 1, 'Exploit module'], [1, 0, 'Payload calls home (outbound)'], [0, 1, 'Session opened']] } }
+          d: { type: 'seq', actors: ['Tester listener', 'Fort host'], msgs: [[0, 1, 'Exploit module'], [1, 0, 'Payload calls home (outbound)'], [0, 1, 'Session opened']] } },
+        { t: 'The parts: exploit (uses the flaw), payload (runs after), listener or handler (waits for the call), session (the live link). Auxiliary modules only scan.' }
       ],
       challenge: { kind: 'match', q: 'Match each Metasploit word to its meaning.',
         pairs: [['Exploit module', 'Code that uses one known flaw'], ['Payload', 'What runs on the target once the flaw is used'],
@@ -200,7 +202,7 @@ GAME.registerLevel({
           why: 'L1 tries to end the ledger question early, L2 plants code for other visitors, L3 skips the ownership check. Logs tell the story.' } },
       { name: 'The Keeper\'s Lock', clues: ['dev_note'],
         challenge: { kind: 'input', q: 'Dhruva\'s crumpled note (Echo finds it in the east hall) names the fix for SQL injection. Type it.',
-          answers: ['prepared statements', 'prepared statement', 'parameterised queries', 'parameterized queries', 'parameterised query', 'parameterized query', 'parameterised statements', 'parameterized statements'],
+          answers: ['prepared statements', 'prepared statement', 'parameterised queries', 'parameterized queries', 'parameterised query', 'parameterized query', 'parameterised statements', 'parameterized statements', 'parametrised queries', 'parametrized queries', 'prepared statements (parameterised queries)', 'prepared statements (parameterized queries)'],
           placeholder: 'the fix...',
           hint: 'Two words, in capitals on the note. The query is written first; the user\'s input travels separately.',
           why: 'Prepared statements send the query and the user\'s input separately, so input can never become code. It fixes SQLi at the root.' } },

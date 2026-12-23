@@ -132,8 +132,8 @@ GAME.registerLevel({
     // ---------------- East: Gaṇaka's tally ----------------
     { type: 'npc', id: 'ganaka', model: 'monk', label: 'Gaṇaka the Tally-Keeper', x: 20, z: 13,
       talk: [
-        { s: 'Gaṇaka', t: 'Forty-one thousand flows tonight. I do not read the letters, only the envelopes: who, whom, when, how much.' },
-        { s: 'Gaṇaka', t: 'That is NetFlow. Light my four exporter stones and watch the envelopes fly to the hub.' },
+        { s: 'Gaṇaka', t: 'Gaṇaka, late of the Hall of Numbers! Promoted. Now I count envelopes: 41,000 flows tonight. Not one 256, I checked.' },
+        { s: 'Gaṇaka', t: 'I never read the letters, only the envelopes: who, whom, when, how much. That is NetFlow. Light my four exporter stones.' },
         { s: 'Gaṇaka', t: 'Zeek keeps finer ledgers: one log per kind of talk. My shelves are by the north-east path.' },
         { s: 'Gaṇaka', t: 'One desk sends far more than it receives. Numbers do not lie, but they do whisper.' }
       ],

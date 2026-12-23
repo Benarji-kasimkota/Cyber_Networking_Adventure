@@ -56,14 +56,14 @@ GAME.registerLevel({
           else: [{ s: 'Darpana', t: 'Quiet hall. Too quiet. Mind the mirrors. Mirrors.' }] }
       ] },
 
-    { type: 'npc', id: 'kira', model: 'child', label: 'Kīra, who counts', x: 6, z: 9,
+    { type: 'npc', id: 'kira', model: 'child', label: 'Gintī, who counts', x: 6, z: 9,
       talk: [
-        { s: 'Kīra', t: 'Forty-one! That is how many lamps blinked at the same time. I count things. Forty-two!' },
-        { s: 'Kīra', t: 'Grandma\'s lamp joined the blinking. It still has the maker\'s password. Admin, admin. I read the tag.' },
-        { s: 'Kīra', t: 'Far away a herder whistles, and every lamp flashes at the gate together. Is that bad? I think it is bad.' },
+        { s: 'Gintī', t: 'Forty-one! That is how many lamps blinked at the same time. I count things. Forty-two!' },
+        { s: 'Gintī', t: 'Grandma\'s lamp joined the blinking. It still has the maker\'s password. Admin, admin. I read the tag.' },
+        { s: 'Gintī', t: 'Far away a herder whistles, and every lamp flashes at the gate together. Is that bad? I think it is bad.' },
         { s: 'Ānvi', t: 'It is a botnet, little one. Touch each blinking lamp north of here, {name}, and its tie to the herder will show.' }
       ],
-      again: [{ s: 'Kīra', t: 'Two hundred and six mirrors. I counted twice. One of them winked at me.' }] },
+      again: [{ s: 'Gintī', t: 'Two hundred and six mirrors. I counted twice. One of them winked at me.' }] },
 
     { type: 'npc', id: 'torana', model: 'guard', label: 'Toraṇa, the Gateway', x: 20, z: -6,
       talk: [
@@ -227,7 +227,7 @@ GAME.registerLevel({
           why: 'Register and shard agree: the gateway is 00:1a:2b:3c:4d:5e. DAI checks ARP replies against trusted bindings (from DHCP snooping) and drops forgeries.' } },
       { name: 'The Letter Lock', clues: ['lure_letter'],
         challenge: { kind: 'input', q: 'Block the phishing domain at the mail gateway. Type the exact sender domain from the glowing letter.',
-          answers: ['skycounci1.example'], placeholder: 'e.g. bad-domain.example',
+          answers: ['skycounci1.example', '@skycounci1.example', 'skycounci1.example.'], placeholder: 'e.g. bad-domain.example',
           hint: 'Open your satchel (Tab). The domain is everything after the @. Look for the digit.',
           why: 'Blocking the lookalike stops the rest of the campaign. Real teams also search mail logs for everyone who received it and pull those copies.' } },
       { name: 'The Ledger Lock', clues: ['auth_log'],

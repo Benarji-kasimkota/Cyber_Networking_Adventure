@@ -77,7 +77,8 @@ function prompt(r) {
 function carrying() { const id = Object.keys(S.lvl.courier).find(k => S.lvl.courier[k] === 'carry'); return id ? entityById(id) : null; }
 function allRequiredDone() { return CORE.requiredOf(W.L).every(e => S.lvl.solved[e.id]); }
 function hud() {
-  if (HEADLESS || !W.L) return;
+  if (HEADLESS) return;
+  if (!W.L || !S.lvl || !F.started) { ['hud-level', 'hud-stats', 'hud-abil'].forEach(id => ($(id).innerHTML = '')); return; } // title screen, studio before level 1
   const L = W.L, req = CORE.requiredOf(L), opt = CORE.objectivesOf(L).filter(e => e.required === false);
   const done = req.filter(e => S.lvl.solved[e.id]).length;
   const items = req.map(e => `<li class="${S.lvl.solved[e.id] ? 'ok' : ''}">${esc(e.objective || e.label)}</li>`).join('')
@@ -127,8 +128,9 @@ function openPanel(html, opt) {
   const close = () => { if (closed) return; closed = true; wrap.remove(); F.overlay = Math.max(0, F.overlay - 1); if (opt.onClose) opt.onClose(); hud(); };
   const x = wrap.querySelector('.x'); if (x) x.onclick = () => { sfx('click'); close(); };
   wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && opt.closable !== false) { e.stopPropagation(); close(); } });
-  wrap._close = close;
-  setTimeout(() => { const f = wrap.querySelector('[autofocus],.primary,button:not(.x)'); if (f) f.focus(); }, 30);
+  wrap._close = close; wrap._closable = opt.closable !== false;
+  const pan = wrap.querySelector('.panel'); pan.tabIndex = -1;
+  setTimeout(() => { if (closed) return; const f = wrap.querySelector('[autofocus]') || wrap.querySelector('.primary') || wrap.querySelector('button:not(.x)') || pan; f.focus(); }, 30); // in that order, not document order
   return { el: wrap.querySelector('.pin'), close, wrap };
 }
 function topPanel() { const o = $('overlays'); return o && o.lastElementChild; }
@@ -147,6 +149,7 @@ function say(s, t) {
     const next = e => {
       if (e && e.type === 'keydown' && !['Space', 'Enter', 'NumpadEnter'].includes(e.code)) return;
       if (e) { e.preventDefault(); e.stopPropagation(); }
+      if (e && e.repeat) return; // a held key must not race through every line
       if (!done) { clearInterval(tick); tx.textContent = full; done = true; return; }
       window.removeEventListener('keydown', next, true); box.removeEventListener('click', next);
       box.classList.remove('on'); F.dialog = false; sfx('click'); res();
@@ -163,10 +166,21 @@ function choose(prompt, options) {
     F.dialog = true; clearKeys();
     const box = $('dlg'); box.classList.add('on', 'choice');
     box.innerHTML = `<div class="who">Your choice</div><div class="txt">${T(prompt)}</div><div class="opts">${options.map((o, i) => `<button class="opt" data-i="${i}"><kbd>${i + 1}</kbd>${T(o.text)}</button>`).join('')}</div>`;
-    const pick = i => { window.removeEventListener('keydown', key, true); box.classList.remove('on', 'choice'); F.dialog = false; sfx('click'); res(i); };
-    const key = e => { const n = parseInt(e.key, 10); if (n >= 1 && n <= options.length) { e.preventDefault(); e.stopPropagation(); pick(n - 1); } else if (e.code === 'Space' || e.code === 'Enter') e.preventDefault(); };
+    let picked = false; const shown = Date.now();
+    const pick = i => { if (picked) return; picked = true; window.removeEventListener('keydown', key, true); box.classList.remove('on', 'choice'); F.dialog = false; sfx('click'); res(i); };
+    const key = e => {
+      const n = /^(Digit|Numpad)[1-9]$/.test(e.code) ? +e.code.slice(-1) : parseInt(e.key, 10); // e.code: digits need Shift on AZERTY
+      const bs = [...box.querySelectorAll('.opt')], at = bs.indexOf(document.activeElement);
+      if (n >= 1 && n <= options.length) { e.preventDefault(); e.stopPropagation(); pick(n - 1); }
+      else if (e.code === 'ArrowDown' || e.code === 'ArrowUp') { e.preventDefault(); e.stopPropagation(); const b = bs[at < 0 ? 0 : (at + (e.code === 'ArrowDown' ? 1 : bs.length - 1)) % bs.length]; if (b) b.focus(); }
+      else if (e.code === 'Space' || e.code === 'Enter' || e.code === 'NumpadEnter') {
+        e.preventDefault(); e.stopPropagation();
+        // a focused option picks, but not with the key mash that skipped the line before the choice
+        if (!e.repeat && at >= 0 && Date.now() - shown > 450) pick(+bs[at].dataset.i);
+      }
+    };
     box.querySelectorAll('.opt').forEach(b => (b.onclick = () => pick(+b.dataset.i)));
-    setTimeout(() => { window.addEventListener('keydown', key, true); const b = box.querySelector('.opt'); if (b) b.focus(); }, 120);
+    setTimeout(() => { if (picked) return; window.addEventListener('keydown', key, true); const b = box.querySelector('.opt'); if (b) b.focus(); }, 120);
   });
 }
 async function runScript(steps, ctx) {
@@ -207,7 +221,7 @@ function giveClue(id) {
 }
 let busy = false;
 async function interact(r) {
-  if (busy || !FLOW.playing()) return;
+  if (!r || busy || !FLOW.playing()) return;
   busy = true;
   try {
     const e = r.e, lv = S.lvl;
@@ -256,7 +270,7 @@ function completeObjective(e) {
   if (S.lvl.solved[e.id]) return;
   S.lvl.solved[e.id] = true;
   markSolvedVisual(e.id);
-  const gain = 10; S.light += gain; S.lvl.light += gain;
+  const gain = S.stars[W.L.id] ? 2 : 10; S.light += gain; S.lvl.light += gain;
   if (e.learn) addCodex(e.learn);
   sfx('objective');
   const pos = e.x != null ? [e.x, e.z] : e.points ? e.points[e.points.length - 1] : [W.px, W.pz];
@@ -336,6 +350,7 @@ async function openVault() {
   const v = W.L.vault;
   if (!S.lvl.vaultIntro) { await runScript(v.intro, { key: 'vault', n: 0 }); S.lvl.vaultIntro = true; }
   if (HEADLESS) return;
+  if (v.locks.every((x, k) => S.lvl.locks[k])) { await finishLevel(); return; } // all open already: no way out of the vault otherwise
   return new Promise(res => {
     const P = openPanel('', { cls: 'vault', wide: true, onClose: () => { if (m) m.destroy(); audioPuzzle(false); res(); } });
     let m = null;
@@ -361,7 +376,7 @@ async function openVault() {
 function openLock(i) {
   if (S.lvl.locks[i]) return;
   S.lvl.locks[i] = true; sfx('open');
-  S.light += 25; S.lvl.light += 25; toast(`Lock open: ${W.L.vault.locks[i].name} (+25 light)`, 'good'); save();
+  const g = S.stars[W.L.id] ? 5 : 25; S.light += g; S.lvl.light += g; toast(`Lock open: ${W.L.vault.locks[i].name} (+${g} light)`, 'good'); save();
 }
 function satchelHTML() {
   const cl = S.lvl.clues.map(clueDef).filter(Boolean);
@@ -422,6 +437,7 @@ function creditsHTML() {
   return `<p><b>Director and engine:</b> Claude, as project director, lead engineer and integrator</p>
     <p><b>Review leads:</b> the Accuracy &amp; Learning Lead and the Game &amp; Story Lead</p>
     <p><b>Level guilds:</b></p><ul>${Object.entries(g).map(([k, v]) => `<li>${esc(k)}: levels ${v[0]}–${v[v.length - 1]}</li>`).join('')}</ul>
+    <p><b>Guild competition</b> (story, creativity and detail, judged by the Game &amp; Story Lead): 1st Conch 26/30 · then Peacock, Banyan and Garuda 25 · Lotus and Monsoon 24</p>
     <p><b>Interface:</b> the UI engineer · <b>Testing:</b> the QA engineer</p><p><b>Client:</b> you</p>`;
 }
 
@@ -472,7 +488,7 @@ function signalLost() {
 
 // ---------- menus ----------
 function titleScreen() {
-  closeAll(); F.started = false;
+  closeAll(); F.started = false; W.near = null; prompt(null);
   const L = levelById(Math.min(S.level, LEVELS.length));
   buildLevel(L); W.camDist = 20; W.camPitch = 0.55;
   if (HEADLESS) return;
@@ -495,15 +511,16 @@ function titleScreen() {
   on('set', () => settingsPanel());
 }
 function confirmBox(msg, yes) {
-  const P = openPanel(`<p class="lead">${esc(msg)}</p><div class="row"><button class="btn ghost" data-a="no">Keep my journey</button><button class="btn primary" data-a="yes">Start again</button></div>`, { cls: 'confirm' });
+  const P = openPanel(`<p class="lead">${esc(msg)}</p><div class="row"><button class="btn ghost" data-a="no" autofocus>Keep my journey</button><button class="btn primary" data-a="yes">Start again</button></div>`, { cls: 'confirm' });
   P.el.querySelector('[data-a=no]').onclick = () => P.close();
   P.el.querySelector('[data-a=yes]').onclick = () => { P.close(); yes(); };
 }
 function studio(isNew) {
   if (HEADLESS) return;
   const n = cleared();
+  const cam0 = { d: W.camDist, p: W.camPitch, y: W.camYaw };
   W.camDist = 5.5; W.camPitch = 0.3; W.camYaw = 0.5;
-  const P = openPanel('', { cls: 'studio', closable: !isNew, onClose: () => { W.camDist = 14; W.camPitch = 0.72; } });
+  const P = openPanel('', { cls: 'studio', closable: !isNew, onClose: () => { W.camDist = isNew ? 14 : cam0.d; W.camPitch = isNew ? 0.72 : cam0.p; W.camYaw = isNew ? 0 : cam0.y; } });
   const opt = (arr, cur, unlock, key, label) => `<div class="pick"><span class="lab">${label}</span>${arr.map(a => {
     const lock = unlock[a.id] && n + 1 < unlock[a.id];
     return `<button class="chip ${cur === a.id ? 'sel' : ''}" data-k="${key}" data-v="${a.id}" ${lock ? 'disabled title="Unlocks after level ' + (unlock[a.id] - 1) + '"' : ''}>${esc(a.name)}${lock ? ' 🔒' : ''}</button>`;
@@ -602,9 +619,12 @@ function codexPanel(tab) {
 // ---------- global keys ----------
 if (!HEADLESS) window.addEventListener('keydown', e => {
   audioInit();
-  if (e.code === 'KeyM' && !(e.target && /INPUT|TEXTAREA/.test(e.target.tagName))) { S.settings.muted = !S.settings.muted; applyVolumes(); save(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
+  const typing = !!(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName));
+  if (e.code === 'KeyM' && !typing) { S.settings.muted = !S.settings.muted; applyVolumes(); save(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
   if (!FLOW.playing()) {
-    if (e.code === 'Tab' && F.overlay && topPanel() && topPanel().classList.contains('codex')) { e.preventDefault(); topPanel()._close(); }
+    if (e.code === 'Tab' && F.overlay && !typing && topPanel() && topPanel().classList.contains('codex')) { e.preventDefault(); topPanel()._close(); }
+    // Esc with focus outside the panel (e.g. on the page body) still closes the top panel
+    else if (e.code === 'Escape' && F.overlay && !F.dialog && topPanel() && topPanel()._closable) { e.preventDefault(); topPanel()._close(); }
     return;
   }
   if (e.code === 'Tab') { e.preventDefault(); codexPanel(); }
@@ -646,10 +666,10 @@ function registerAll() {
 }
 let last = 0;
 function frame(t) {
+  requestAnimationFrame(frame); // first, so one bad frame cannot freeze the game for good
   const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
   step(dt);
   if (renderer) renderer.render(scene, camera);
-  requestAnimationFrame(frame);
 }
 function boot(data) {
   registerAll();

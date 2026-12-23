@@ -82,7 +82,7 @@ GAME.registerLevel({
     { type: 'station', id: 'edr', model: 'altar', label: 'Shrine of the Watchful Root', x: 0, z: 13,
       objective: 'Learn the garden\'s guardians (AV, EDR)',
       teach: [
-        { t: 'Classic antivirus (AV) compares files with signatures of known malware. Fast and cheap, but blind to brand-new seeds.' },
+        { t: 'Classic antivirus (AV) compares files with signatures of known malware: blind to brand-new seeds. Allow-listing flips it: only approved programs run.' },
         { t: 'EDR (Endpoint Detection & Response) records what happens on the host: processes, files, registry, network. It can kill a process or isolate the host.' },
         { t: 'XDR stretches that view across email, identity, cloud and network too. Names you will meet: Microsoft Defender for Endpoint, CrowdStrike Falcon, SentinelOne.' }
       ],

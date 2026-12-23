@@ -278,7 +278,7 @@ function keyDown(e) {
     case 'KeyE': ability('ward'); break;
     case 'KeyZ': W.keys.rotL = true; break;
     case 'KeyX': W.keys.rotR = true; break;
-    case 'Space': case 'Enter': e.preventDefault(); interact(); break;
+    case 'Space': case 'Enter': e.preventDefault(); if (!e.repeat) useNear(); break;
     case 'Equal': case 'NumpadAdd': W.camDist = clamp(W.camDist - 2, 7, 26); break;
     case 'Minus': case 'NumpadSubtract': W.camDist = clamp(W.camDist + 2, 7, 26); break;
   }
@@ -509,7 +509,7 @@ function updateNear() {
   });
   if (best !== W.near) { W.near = best; FLOW.prompt(best); }
 }
-function interact() { if (W.near) FLOW.interact(W.near); }
+function useNear() { if (W.near) FLOW.interact(W.near); } // not named interact: d_flow's interact(r) shares this scope
 function animate(dt) {
   const t = W.time;
   if (W.sky) W.sky.rotation.y = t * 0.01;

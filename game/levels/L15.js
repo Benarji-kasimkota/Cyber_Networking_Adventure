@@ -35,7 +35,7 @@ GAME.registerLevel({
     { type: 'station', id: 'two_chests', model: 'chest', scale: 1.4, label: 'The Two Chests', x: -15, z: 17,
       objective: 'Sort symmetric from asymmetric',
       teach: [
-        { t: 'Symmetric: ONE shared key locks and unlocks. AES is the workhorse: fast enough for whole films, with 128- or 256-bit keys.',
+        { t: 'Symmetric: ONE shared key locks and unlocks. AES (and ChaCha20) are the workhorses: fast enough for whole films, with 128- or 256-bit keys.',
           d: { type: 'net', nodes: [{ id: 'a', label: 'Ida', x: 15, y: 50, kind: 'pc' }, { id: 'b', label: 'Pingala', x: 85, y: 50, kind: 'pc' }], links: [['a', 'b', 'same AES key on both sides']], pulse: ['a', 'b'] } },
         { t: 'Asymmetric: a key PAIR. Anyone may lock with your public key; only your private key unlocks. RSA and ECC work this way.' },
         { t: 'Real systems use both: asymmetric to agree a key safely, then fast symmetric AES for the data. That is TLS in one breath.' }

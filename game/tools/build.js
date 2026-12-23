@@ -5,7 +5,7 @@ const root = path.join(__dirname, '..');
 const rd = f => fs.readFileSync(path.join(root, f), 'utf8');
 const levels = fs.readdirSync(path.join(root, 'levels')).filter(f => /^L\d+\.js$/.test(f)).sort();
 const parts = ['a_render', 'b_world', 'c_ui', 'e_audio', 'd_flow'].map(n => `// ---- src/${n}.js ----\n` + rd(`src/${n}.js`));
-const noClose = s => s.replace(/<\/script/gi, '<\\/script');
+const noClose = s => s.replace(/<\/script/gi, '<\\/script').replace(/<!--/g, '<\\!--'); // neither may appear raw inside <script>
 const html = `<!DOCTYPE html>
 <html lang="en">
 <head>

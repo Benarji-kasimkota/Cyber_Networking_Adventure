@@ -613,7 +613,7 @@ function uiWChoice(ch, body, A) {
     lock() { locked = true; btns.forEach(b => (b.disabled = true)); },
     key(e) {
       if (e.ctrlKey || e.metaKey || e.altKey) return;
-      const k = /^[1-9]$/.test(e.key) ? +e.key : 0;
+      const k = /^[1-9]$/.test(e.key) ? +e.key : /^(Digit|Numpad)[1-9]$/.test(e.code || '') ? +e.code.slice(-1) : 0; // e.code: AZERTY digits need Shift
       if (k && k <= btns.length) { e.preventDefault(); e.stopPropagation(); btns[k - 1].focus(); pick(k - 1); }
     }
   };

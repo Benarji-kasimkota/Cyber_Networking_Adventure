@@ -1,7 +1,7 @@
 GAME.registerLevel({
   id: 26,
-  title: 'The Oracle’s Loom',
-  realm: 'The Oracle’s Loom',
+  title: 'The Oracle\'s Loom',
+  realm: 'The Oracle\'s Loom',
   concept: 'Threat intelligence: knowing the enemy before the enemy arrives',
   designer: 'Guild of the Garuda',
   theme: 'dark',
@@ -26,8 +26,7 @@ GAME.registerLevel({
     { type:'npc', id:'naksa', model:'child', label:'Nakṣa, Feed-Keeper', x:-14, z:21,
       talk:[
         {s:'Nakṣa', t:'Forty thousand new threads tonight! Every realm drops its sightings into my Feed Well.'},
-        {s:'Nakṣa', t:'They arrive as STIX, the shared language, over TAXII, the courier road. Even the far realms speak it.'},
-        {s:'Nakṣa', t:'Platforms like MISP and OpenCTI keep them all, link them, and share them back out.'},
+        {s:'Nakṣa', t:'They arrive as STIX, the shared language, over TAXII, the courier road. MISP and OpenCTI store, link and share them.'},
         {s:'Nakṣa', t:'But feeds go stale. An IP that was Vritra’s last month may belong to an honest caravan today.'},
         {choice:{ prompt:'The feed holds 40,000 fresh indicators. What do you do with them?', options:[
           {text:'Block them all at every gate, right now', vigilance:1, harmony:-1, seeds:1, set:{l26_blocked_all:true},
@@ -42,7 +41,7 @@ GAME.registerLevel({
 
     { type:'courier', id:'stix', model:'chest', label:'STIX bundle', x:-9, z:17,
       objective:'Carry the STIX bundle to the hunter', item:'STIX 2.1 bundle (TLP:AMBER)', to:'hunter',
-      learn:{title:'STIX, TAXII & MISP', text:'STIX is the shared language for threat intel: JSON objects like indicator, malware and threat-actor. TAXII is the HTTPS service that carries it. MISP and OpenCTI store, link and share it.'} },
+      learn:{title:'STIX, TAXII & MISP', text:'STIX is the shared language for threat intel: JSON objects like indicator, malware and threat-actor. TAXII is the HTTPS service that carries it. Threat intelligence platforms (TIPs) like MISP and OpenCTI collect feeds, score, link and share it.'} },
 
     { type:'clue', id:'c26_report', model:'scroll', label:'Stamped report', x:-22, z:24,
       title:'Stamped report', text:'Header: TLP:AMBER+STRICT. “Herald seen three nights running. Do not share outside the Watch of the Loom.”' },
@@ -75,8 +74,7 @@ GAME.registerLevel({
         {s:'Tantuvī', t:'An IP is a thread that frays in a day. A habit is a rope. Follow ropes.'},
         {s:'Tantuvī', t:'Four kinds of hands pull threads: APTs (patient, state-backed), criminals (money), hacktivists (a cause), insiders.'},
         {s:'Tantuvī', t:'Your world’s weavers call their great loom MITRE ATT&CK: columns of WHY, cells of HOW. See the wall to the east.'},
-        {s:'Tantuvī', t:'And the Kill Chain: seven steps from first look to final harm. Walk the seven lamps to the west in that order.'},
-        {s:'Tantuvī', t:'Break any one link, and the chain falls. That is the whole trick.'}
+        {s:'Tantuvī', t:'The Kill Chain: seven steps from first look to final harm. Walk its seven lamps, west, in order. Break one link and it falls.'}
       ],
       again:[{s:'Tantuvī', t:'That mask-shaped knot again and again... Build the diamond, child. It will show you a face.'}] },
 
@@ -153,8 +151,7 @@ GAME.registerLevel({
         {if:'chhaya_fooled>=2', then:[{s:'Chhāyā', t:'Little messenger. You gave me so many seal-words on the way up. Did you never wonder where they went?'}],
           else:[{s:'Chhāyā', t:'So the blind one’s loom found my knot. I did wonder who would weave it first.'}]},
         {s:'Chhāyā', t:'Yes. I am Vritra’s herald. I carry his silence ahead of him, knot by knot.'},
-        {s:'Chhāyā', t:'I was a Dūta once, like you. In the great storm I called for help at every jewel. None answered.'},
-        {s:'Chhāyā', t:'Only the serpent answered. He said: if the Net will not hear you, help me quiet it.'},
+        {s:'Chhāyā', t:'I was a Dūta once, like you. In the great storm I called at every jewel. Only the serpent answered: “Then help me quiet them.”'},
         {s:'Ānvi', t:'(softly) I remember that storm, {name}. We lost many messengers. We never went looking for them.'},
         {choice:{ prompt:'The herald stands unmasked. What do you do?', options:[
           {text:'“I hear you now.” Offer your hand, keep your secrets', harmony:1, add:{chhaya_kind:1}, set:{l26_heard_chhaya:true},
@@ -204,7 +201,7 @@ GAME.registerLevel({
     { type:'deco', model:'flag', x:16, z:26 }, { type:'deco', model:'flag', x:-16, z:29 }
   ],
   vault: { x:0, z:-27, title:'Seal of the Oracle’s Loom',
-    intro:[{s:'Tantuvī', t:'Four knots seal the loom. Each needs a thread from your satchel and a lesson from your head.'}],
+    intro:[{s:'Tantuvī', t:'Five knots seal the loom. Each needs a thread from your satchel and a lesson from your head.'}],
     locks:[
       { name:'Knot of Pain', clues:['c26_tally'],
         challenge:{ kind:'order', q:'Rank the herald’s marks from the hunter’s tally by how much blocking each one pains the herald. Least pain first.',
@@ -228,6 +225,13 @@ GAME.registerLevel({
         challenge:{ kind:'input', q:'The beacon hides its C2 inside ordinary HTTPS. Enter its ATT&CK technique ID from the sealed thread.',
           answers:['T1071','T1071.001'], placeholder:'e.g. T1234',
           hint:'The sealed thread (Cipher Sight, R) names the technique for C2 hidden in web, DNS or mail traffic.',
-          why:'T1071 Application Layer Protocol (.001 = Web Protocols): C2 blended into normal traffic. T1486 would be ransomware, an Impact technique.' } }
+          why:'T1071 Application Layer Protocol (.001 = Web Protocols): C2 blended into normal traffic. T1486 would be ransomware, an Impact technique.' } },
+      { name:'Knot of the Feed Well', clues:['c26_report'],
+        challenge:{ kind:'match', q:'Before the hunter blocks anything, sort out how intel travels. Match each part to its job.',
+          pairs:[['STIX','The shared JSON language of threat intel'],['TAXII','The HTTPS service that carries STIX bundles'],
+                 ['TIP (MISP, OpenCTI)','Collects feeds, then scores, links and shares IOCs'],['TLP label','Says who may receive the report'],
+                 ['Confidence + expiry on an IOC','Keeps stale indicators from blocking honest traffic']],
+          hint:'Nakṣa at the Feed Well, and the bundle you carried, explain all five.',
+          why:'STIX is the language, TAXII the road, a TIP the library that scores and shares, TLP the sharing rule. Aged, scored IOCs block Vritra, not caravans.' } }
     ] }
 });

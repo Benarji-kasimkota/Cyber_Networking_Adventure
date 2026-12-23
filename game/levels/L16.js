@@ -53,7 +53,7 @@ GAME.registerLevel({
           d: { type: 'net', nodes: [{ id: 'i', label: 'Internet', x: 12, y: 50, kind: 'cloud' }, { id: 'f', label: 'Firewall', x: 50, y: 50, kind: 'firewall' }, { id: 'l', label: 'Keep LAN', x: 88, y: 50, kind: 'pc' }],
             links: [['i', 'f', 'allowed?'], ['f', 'l']], pulse: ['i', 'f', 'l'] } },
         { t: 'Each kind sees more. Stateful walls remember connections. NGFWs know apps and users. A WAF reads the web request itself.',
-          d: { type: 'table', rows: [['Kind', 'Looks at'], ['Packet filter', 'IP, port, protocol'], ['Stateful', '+ connection state'], ['NGFW', '+ app, user, built-in IPS'], ['WAF', '+ the HTTP request content']] } },
+          d: { type: 'table', rows: [['Kind', 'Looks at'], ['Packet filter', 'IP, port, protocol'], ['Stateful', '+ connection state'], ['NGFW', '+ app, user, built-in IPS'], ['WAF', '+ the HTTP request content'], ['Forward proxy', 'fetches the web for inside users']] } },
         { t: 'Real walls: pfSense/OPNsense (open source), Palo Alto, Fortinet FortiGate, Cisco ASA/Firepower, Check Point. WAFs: ModSecurity, Cloudflare, AWS WAF.' }
       ],
       challenge: { kind: 'match', q: 'Match each wall to what it can see.',
@@ -81,7 +81,7 @@ GAME.registerLevel({
             reply: [{ s: 'Dhanvi', t: 'A roof, and a wall between us and your treasures. Fair.' },
                     { s: 'Ratnā', t: 'Tents and inspection cost you a seed. Worth it: that is what a DMZ is for.' }] },
           { text: 'No rule, no entry. They camp outside.', vigilance: 1, harmony: -1, set: { l16_turned_away: true },
-            reply: [{ s: 'Dhanvi', t: 'Then we sleep in Vritra\'s noise. Remember us, courier.' },
+            reply: [{ s: 'Dhanvi', t: 'Then we camp by the wall tonight. We have done it before. Safe roads, courier.' },
                     { s: 'Ratnā', t: 'Correct. Cold, but correct.' }] }
         ] } }
       ],
@@ -265,7 +265,7 @@ GAME.registerLevel({
           d: { type: 'table', rows: [['Field', 'Value'], ['src', '203.0.113.50:51544'], ['dst', '172.16.16.10:443'], ['verdict', 'allow (rule 20)'], ['request', 'GET /login?user=admin\'--']] },
           options: ['A stricter packet filter', 'A stateful firewall', 'A WAF in front of the web server', 'NAC on the guest VLAN'], answer: 2,
           hint: 'Port 443 is allowed. Who actually reads what is INSIDE the web request?',
-          why: 'IPs and port 443 look fine, so header walls pass it. Only a WAF (e.g. ModSecurity) decrypts and reads HTTP, and sees the SQL injection.' } },
+          why: 'IPs and port 443 look fine, so header walls pass it. A WAF (e.g. ModSecurity) opens the TLS and reads the HTTP itself, so it sees the SQL injection.' } },
       { name: 'Lock of Two Walls', clues: ['l16_blueprint'],
         challenge: { kind: 'order', q: 'From the sealed blueprint: order the stops a web request makes from the Internet to the ledger.',
           items: ['Internet', 'Outer firewall', 'WAF / reverse proxy', 'DMZ web server', 'Inner firewall', 'Keep ledger database (LAN)'],

@@ -16,7 +16,7 @@ GAME.registerLevel({
     { s: 'Ānvi', t: 'The Gatehouse of True-Names. Every jewel that passes through here is known by its name. Or should be.' },
     { s: 'Ānvi', t: 'In the village you saw messages move. Here you\'ll see how they find the RIGHT door.' },
     { s: 'Ānvi', t: 'Keeper Vasu runs the gate. Old Haldi... shouts. You\'ll know him when you hear him.' },
-    { s: 'Ānvi', t: 'And {name}: someone in a mask has been asking about you. Be polite. Give them nothing.' }
+    { s: 'Ānvi', t: 'And {name}: the masked one who was asking about you is here. Be polite. Give them nothing.' }
   ],
 
   outro: [
@@ -140,6 +140,7 @@ GAME.registerLevel({
         items: [['Repeats every frame out of every port', 0], ['All ports share one collision domain', 0], ['Works at Layer 1: just repeats bits', 0],
                 ['Learns which MAC lives on which port', 1], ['Each port is its own collision domain', 1],
                 ['Sends a frame only toward its destination', 1], ['Works at Layer 2: reads MAC addresses', 1]],
+        hint: 'A hub only repeats raw bits (engineers call that Layer 1). A switch reads MAC addresses (Layer 2). You will climb those floors in the Tower.',
         why: 'Hubs are dumb repeaters (Layer 1); switches read MACs (Layer 2). Hubs are nearly extinct: they leak every frame to everyone and cause collisions.' },
       learn: { title: 'Hub vs switch', text: 'A hub repeats every bit to every port: one shared collision domain, and anyone can eavesdrop. A switch learns MACs and forwards frames only where they belong: each port is its own collision domain. All ports still share one broadcast domain.' } },
 

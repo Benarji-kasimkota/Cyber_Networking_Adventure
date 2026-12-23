@@ -16,7 +16,7 @@ GAME.registerLevel({
   ],
   outro: [
     {if:'l29_paid', then:[{s:'Smṛti', t:'The key unlocked half the scrolls. Half! And the worms left a note: “See you next month.”'}],
-      else:[{s:'Smṛti', t:'The cold copy held. Three days of scrolls lost; nine hundred years saved. I am weeping, but happily.'}]},
+      else:[{s:'Smṛti', t:'The cold copy held. Three days of scrolls lost; nine hundred years saved. Bless whoever kept it offline.'}]},
     {s:'Agnidhra', t:'Lessons-learned meeting tomorrow. Blameless. We fix the process, not the person who clicked.'},
     {s:'Ānvi', t:'Prepare, detect, contain, eradicate, recover, learn. And around again, a little wiser each time.'},
     {s:'Ānvi', t:'One climb left, {name}. The Heart of the Net. Vritra is waiting there, and so is Chhāyā.'}
@@ -53,7 +53,7 @@ GAME.registerLevel({
     { type:'station', id:'phases', model:'altar', label:'The Incident Board', x:0, z:2,
       objective:'Pin tonight’s work to the IR phases',
       teach:[
-        {t:'NIST SP 800-61, the incident handling guide, splits response into four phases that loop back on themselves.',
+        {t:'NIST SP 800-61 (Rev. 2), the classic incident handling guide, splits response into four phases that loop back on themselves.',
           d:{type:'net', nodes:[{id:'p',label:'Preparation',x:15,y:20,kind:'jewel'},{id:'d',label:'Detection & Analysis',x:85,y:20,kind:'jewel'},
                                  {id:'c',label:'Contain, Eradicate, Recover',x:85,y:80,kind:'jewel'},{id:'l',label:'Post-Incident',x:15,y:80,kind:'jewel'}],
              links:[['p','d'],['d','c','loop'],['c','l'],['l','p']], pulse:['p','d','c','l','p']}},

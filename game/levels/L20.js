@@ -14,12 +14,12 @@ GAME.registerLevel({
   unlock: null,
   intro: [
     { s: 'Ānvi', t: 'Every whisper the Net has ever spoken is kept here, {name}. The Archive of Whispers.' },
-    { s: 'Lekhā', t: 'Logins, failures, new processes, new accounts. Millions a night. And tonight, someone walked in who should not have.' },
+    { s: 'Akhilā', t: 'Logins, failures, new processes, new accounts. Millions a night. And tonight, someone walked in who should not have.' },
     { s: 'Ānvi', t: 'Logs are the Net\'s memory. Learn to read one line, then to ask a million at once. That is a SIEM.' },
     { s: 'Ānvi', t: 'Vritra\'s noise grows louder here. Use Ward (E) by the north shelves. Something big is coiling there.' }
   ],
   outro: [
-    { s: 'Lekhā', t: 'The trail is whole: guessed, logged in, raised up, a backdoor made, data sent. Every step left a whisper.' },
+    { s: 'Akhilā', t: 'The trail is whole: guessed, logged in, raised up, a backdoor made, data sent. Every step left a whisper.' },
     { s: 'Pāli', t: 'And now the tripwire search runs every five minutes! If anyone tries that again, the archive SHOUTS.' },
     { s: 'Ānvi', t: 'The Middle Net is re-tied, {name}. You are a weaver-guardian now.' },
     { s: 'Ānvi', t: 'But listen: that coil on the north shelves was no echo. Vritra is done hiding. The Hall of Mirrors awaits.' }
@@ -34,27 +34,27 @@ GAME.registerLevel({
       ],
       again: [{ s: 'Ānvi', t: 'One line tells a story. A million lines, searched well, tell the truth.' }] },
 
-    { type: 'npc', id: 'lekha', model: 'elder', label: 'Lekhā the Archivist', x: 7, z: 22,
+    { type: 'npc', id: 'lekha', model: 'elder', label: 'Akhilā the Archivist', x: 7, z: 22,
       talk: [
-        { s: 'Lekhā', t: 'I keep every whisper. Mostly boring. "Logon succeeded." "Process started." A billion times.' },
+        { s: 'Akhilā', t: 'I keep every whisper. Mostly boring. "Logon succeeded." "Process started." A billion times.' },
         { if: 'l19_mfa_approved',
-          then: [{ s: 'Lekhā', t: 'Here is one: a logon for {name}, from Mount Vindhya. You approved that push in the Hall, didn\'t you?' }],
-          else: [{ s: 'Lekhā', t: 'Your own seals left a trail too, {name}. Clean. Good.' }] },
-        { s: 'Lekhā', t: 'But tonight: event 4663, object access. 212 private letters opened at midnight, under Ghaṇṭā\'s account.' },
-        { s: 'Lekhā', t: 'Ghaṇṭā rings our time-bells. A kind old soul. What do we do?' },
+          then: [{ s: 'Akhilā', t: 'Here is one: a logon for {name}, from Mount Vindhya. You approved that push in the Hall, didn\'t you?' }],
+          else: [{ s: 'Akhilā', t: 'Your own seals left a trail too, {name}. Clean. Good.' }] },
+        { s: 'Akhilā', t: 'But tonight: event 4663, object access. 212 private letters opened at midnight, under Ghaṇṭā\'s account.' },
+        { s: 'Akhilā', t: 'Ghaṇṭā rings our time-bells. A kind old soul. What do we do?' },
         { choice: { prompt: 'The logs point at Ghaṇṭā. What do you do?', options: [
           { text: 'Report Ghaṇṭā to the Sky Council, logs attached', vigilance: 1, harmony: -1, set: { l20_reported_ghanta: true },
-            reply: [{ s: 'Lekhā', t: 'Filed. ...The Council says the logons came from far outside the valley. Not him. He is hurt.' },
-                    { s: 'Ghaṇṭā', t: 'Forty years ringing bells, and they think I read letters.' }] },
+            reply: [{ s: 'Akhilā', t: 'Filed. ...The Council says the logons came from far outside the valley. Not him. He is hurt.' },
+                    { s: 'Ghaṇṭā', t: 'Thirty winters ringing bells, and they think I read letters.' }] },
           { text: 'Talk to Ghaṇṭā privately first', harmony: 1, set: { l20_talked_ghanta: true },
             reply: [{ s: 'Ghaṇṭā', t: 'Letters? At midnight? I sleep at sunset, child! Ask anyone!' },
-                    { s: 'Lekhā', t: 'Then his seal was stolen. Kind of you. But had he been guilty, you would have warned him.' }] },
+                    { s: 'Akhilā', t: 'Then his seal was stolen. Kind of you. But had he been guilty, you would have warned him.' }] },
           { text: 'Pull the logon events (4624) behind it first', vigilance: 1, seeds: -1, set: { l20_checked_logons: true },
-            reply: [{ s: 'Lekhā', t: 'A search costs a seed of lamp oil. ...Logon type 10, remote desktop, from outside the valley.' },
-                    { s: 'Lekhā', t: 'Ghaṇṭā was asleep. Someone stole his seal. Evidence first, accusations later. Well done.' }] }
+            reply: [{ s: 'Akhilā', t: 'A search costs a seed of lamp oil. ...Logon type 10, remote desktop, from outside the valley.' },
+                    { s: 'Akhilā', t: 'Ghaṇṭā was asleep. Someone stole his seal. Evidence first, accusations later. Well done.' }] }
         ] } }
       ],
-      again: [{ s: 'Lekhā', t: 'A log is a witness, not a verdict. Read who, from where, and how.' }] },
+      again: [{ s: 'Akhilā', t: 'A log is a witness, not a verdict. Read who, from where, and how.' }] },
 
     { type: 'station', id: 'log_anatomy', model: 'altar', label: 'The Reading Desk', x: 0, z: 16,
       objective: 'Read one whisper at the reading desk',
@@ -217,7 +217,7 @@ GAME.registerLevel({
   ],
   vault: {
     x: 0, z: -28, title: 'The Seal of the Last Whisper',
-    intro: [{ s: 'Lekhā', t: 'Four locks. Together they tell tonight\'s story. Get the story right, and the archive opens.' }],
+    intro: [{ s: 'Akhilā', t: 'Four locks. Together they tell tonight\'s story. Get the story right, and the archive opens.' }],
     locks: [
       { name: 'Lock of the Quiet Intruder', clues: ['l20_win_scroll', 'l20_pali_guess'],
         challenge: { kind: 'input', q: 'Splunk ranks the failures. The sealed Windows scroll shows who got IN. Which source IP is the real intruder?',

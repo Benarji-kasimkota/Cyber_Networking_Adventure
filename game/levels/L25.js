@@ -30,7 +30,7 @@ GAME.registerLevel({
     // ---------- people ----------
     { type: 'npc', id: 'dhruva', model: 'guard', label: 'Captain Dhruva', x: -6, z: 20,
       talk: [
-        { s: 'Dhruva', t: 'Dhruva. I run the watch. Like the pole star: I do not move, everything else turns around me. This is cup nine.' },
+        { s: 'Dhruva', t: 'Dhruva, captain of the watch. The web-keeper below is my cousin: our family names every child for the pole star. Cup nine.' },
         { if: 'l22_offbook',
           then: [{ s: 'Dhruva', t: 'Odd thing. Some nights ago, someone scanned the valley clinic, 10.99.x.x, from the ridge. We logged it. Hm.' }],
           else: [{ s: 'Dhruva', t: 'We saw scans from the ridge last week. Inside the writ, and the writ was filed with us. Tidy work.' }] },
@@ -42,7 +42,7 @@ GAME.registerLevel({
 
     { type: 'npc', id: 'ila', model: 'scribe', label: 'Ila, Tier 1 Analyst', x: 16, z: -5,
       talk: [
-        { s: 'Ila', t: 'Hi! Ila, Tier 1. Four hundred alerts tonight. Three hundred and ninety came from ONE rule.' },
+        { s: 'Ila', t: 'Hi! Ila, Tier 1, named for my grandmother in the Tower of Seven Floors. 400 alerts tonight, and 390 came from ONE rule.' },
         { s: 'Ila', t: 'It shouts "brute force!" every time the backup host logs in. Every night. At 02:00. I dream about it.' },
         { choice: { prompt: 'Ila\'s queue is drowning in one noisy rule. What do you do?', options: [
           { text: 'Mute the rule tonight so Ila can breathe', harmony: 1, vigilance: -1, set: { l25_rule_muted: true },
@@ -144,7 +144,7 @@ GAME.registerLevel({
           ['No alert on a quiet, normal night', 3], ['Alert: phishing click, user confirms it', 0], ['Alert: "impossible travel", user was on VPN', 1]],
         hint: 'First ask: did an alert fire? Then: was there really an attack?',
         why: 'True/false says whether the verdict was right; positive/negative says whether an alert fired. The FN is the one that ends careers: hunt for those.' },
-      learn: { title: 'Alert triage', text: 'TP: alert + real attack. FP: alert, no attack. FN: attack, no alert. TN: no alert, no attack. Triage = decide fast, document why, escalate real ones. Baselines (what normal looks like) make anomalies stand out.' } },
+      learn: { title: 'Alert triage', text: 'TP: alert + real attack. FP: alert, no attack. FN: attack, no alert. TN: no alert, no attack. Triage = decide fast, document why, escalate real ones. Baselines (what normal looks like, learned by UEBA tools) make anomalies stand out.' } },
 
     // ---------- trial 5: honeypot ring (beacons) ----------
     { type: 'beacons', id: 'decoys', label: 'Gopāla\'s Decoy Lamps', points: [[-25, -14], [-20, -19], [-15, -14], [-20, -10.5]],
@@ -195,7 +195,7 @@ GAME.registerLevel({
     locks: [
       { name: 'The Rule Lock', clues: ['pcap_tag'],
         challenge: { kind: 'input', q: 'Finish the rule from the humming crystal (Echo finds it east): alert tcp 203.0.113.9 any -> $HOME_NET ___ (content:"VRITRA"; sid:1000002;). Which port?',
-          answers: ['25'], placeholder: 'a port number',
+          answers: ['25', 'tcp/25', '25/tcp', 'port 25'], placeholder: 'a port number',
           hint: 'Your satchel says which service the knocks target. Which port does SMTP use?',
           why: 'SMTP is TCP 25. The rule pairs WHERE (header) with WHAT (content) so it fires on Vritra\'s mail knocks and nothing else.' } },
       { name: 'The Baseline Lock', clues: ['baseline'],

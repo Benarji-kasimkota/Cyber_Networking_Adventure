@@ -61,7 +61,7 @@ GAME.registerLevel({
         { t: 'Short TTL: changes spread fast, more lookups. Long TTL: fewer lookups, slow to update. Moving a site? Lower the TTL first.' },
         { t: 'Your own computer caches too. Windows: `ipconfig /displaydns` to look, `ipconfig /flushdns` to forget.' }
       ],
-      challenge: { kind: 'choice', q: 'The A record for well.example.com has TTL 300. Mahima cached it at 10:00:00. When must she ask the shelves again?',
+      challenge: { kind: 'choice', q: 'The A record for well.example.com has TTL 300. Mahima cached it at 10:00:00. Which question can she NOT answer from her cache?',
         options: ['At 10:03:00', 'At 10:04:59', 'At 10:06:00'], answer: 2,
         hint: '300 seconds is five minutes. Until then she can answer from memory.',
         why: 'TTL 300 = 5 minutes. Until 10:05:00 she answers from cache; a question at 10:06:00 sends her back to the authoritative shelf.' },
@@ -111,7 +111,7 @@ GAME.registerLevel({
           { label: 'Top-level domain (TLD)', options: ['shop', 'east', 'example', 'com'], answer: 3 },
           { label: 'Registered domain', options: ['shop.east', 'east.example', 'example.com', 'com'], answer: 2 },
           { label: 'Leftmost label (the host)', options: ['shop', 'east', 'example', 'com'], answer: 0 },
-          { label: 'Asked first, with an empty cache', options: ['A root server', 'The .com servers', 'example.com\'s servers'], answer: 0 }
+          { label: 'Resolver asks first (empty cache)', options: ['A root server', 'The .com servers', 'example.com\'s servers'], answer: 0 }
         ],
         hint: 'Read from the right. The very first stop is the invisible dot at the end.',
         why: 'com is the TLD, example.com is the registered domain, east is a subdomain, shop is the host. A fresh lookup starts at the root.' },
@@ -130,8 +130,7 @@ GAME.registerLevel({
         { s: 'Ānvi', t: '203.0.113.66 isn\'t the bank. Someone poisoned his notebook. Malware does this to real hosts files.' },
         { give: 'zubin_notebook' },
         { solve: 'zubin' },
-        { s: 'Zubin', t: 'Please don\'t tell Mahima. She\'ll send me home to the goat farm.' },
-        { choice: { prompt: 'Zubin begs you to keep the poisoned page quiet.', options: [
+        { choice: { prompt: 'Zubin begs: "Don\'t tell Mahima! She\'ll send me home to the goat farm."', options: [
           { text: 'Fix his page together, and keep his secret.', harmony: 1, seeds: 1, set: { l09_kept_secret: true },
             reply: [
               { s: 'Zubin', t: 'You\'re the BEST. I\'ll never take pages from masks again. Probably. Have my lucky seed.' },

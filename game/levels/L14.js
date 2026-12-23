@@ -43,7 +43,7 @@ GAME.registerLevel({
     { type: 'station', id: 'url_desk', model: 'terminal', label: 'The Petition Desk', x: 13, z: 16,
       objective: 'Take a URL apart',
       teach: [
-        { t: 'A URL is the full address of one resource. Read it left to right, like an envelope.',
+        { t: 'A URL is the full address of one resource. Read it left to right, like an envelope. The #fragment never leaves your browser.',
           d: { type: 'frame', parts: [['https', 'scheme'], ['courts.meru', 'host'], [':8443', 'port'], ['/scrolls/42', 'path'], ['?lang=sa', 'query'], ['#seal', 'fragment']] } },
         { t: 'The browser connects and sends a request: method, path, headers. The court replies with a status code, headers and a body.',
           d: { type: 'seq', actors: ['Browser', 'Court'], msgs: [[0, 1, 'GET /scrolls/42  Host: courts.meru'], [1, 0, '200 OK  Content-Type: text/html'], [0, 1, 'GET /seal.png  Cookie: session=7f3a']] } }
@@ -88,7 +88,7 @@ GAME.registerLevel({
       objective: 'Learn the five verbs of the court',
       teach: [
         { t: 'This court is a REST API: every scroll is a resource with a path, and the HTTP method says what to do with it.',
-          d: { type: 'table', rows: [['Request', 'Means'], ['GET /scrolls', 'List the scrolls'], ['GET /scrolls/42', 'Read scroll 42'], ['POST /scrolls', 'File a new scroll'], ['DELETE /scrolls/42', 'Remove scroll 42']] } },
+          d: { type: 'table', rows: [['Request', 'Means'], ['GET /scrolls', 'List the scrolls'], ['GET /scrolls/42', 'Read scroll 42'], ['POST /scrolls', 'File a new scroll'], ['PUT / PATCH /scrolls/42', 'Replace it whole / edit part of it'], ['DELETE /scrolls/42', 'Remove scroll 42']] } },
         { t: 'APIs answer in JSON: {"id":42,"status":"sealed","judges":["Aditi","Varun"]}. Keys in quotes, lists in [ ], objects in { }.' }
       ],
       challenge: { kind: 'match', q: 'Ring each verb with its meaning.',
@@ -193,7 +193,7 @@ GAME.registerLevel({
     locks: [
       { name: 'The Strike Lock', clues: ['clue_api', 'clue_case'],
         challenge: { kind: 'input', q: 'The High Court ordered a case struck from the record. Type the exact request line: METHOD /path',
-          answers: ['DELETE /cases/17'], placeholder: 'METHOD /path',
+          answers: ['DELETE /cases/17', 'DELETE cases/17', 'DELETE /cases/17/'], placeholder: 'METHOD /path',
           hint: 'The case number is in the sealed JSON reply (Echo, behind the middle courtroom). The path pattern is on Vidur\'s API notice.',
           why: 'The JSON says case 17 must be removed, the API keeps cases at /cases/{id}, and removing is DELETE. So: DELETE /cases/17.' } },
       { name: 'The Bailiff\'s Lock', clues: ['clue_proxylog'],

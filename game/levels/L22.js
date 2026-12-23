@@ -47,9 +47,9 @@ GAME.registerLevel({
 
     { type: 'npc', id: 'lekha', model: 'scribe', label: 'Lekhā of the Open Books', x: -22, z: 11,
       talk: [
-        { s: 'Lekhā', t: 'Child, I never knock on a door. I read what the door already told the world. That is OSINT.' },
-        { s: 'Lekhā', t: 'Whois records, job adverts, certificate logs, Shodan. The fort spilled half its secrets before you arrived.' },
-        { s: 'Lekhā', t: 'Defenders should read these books about themselves. Attackers certainly will.' }
+        { s: 'Lekhā', t: 'Lekhā. No, not the post-runner from the Hall of Numbers. Two Lekhās on one mountain: that is why addresses exist.' },
+        { s: 'Lekhā', t: 'I never knock on doors, child. I read what the door already told the world: OSINT. Whois, job adverts, cert logs, Shodan.' },
+        { s: 'Lekhā', t: 'The fort spilled half its secrets before you came. Defenders should read these books about themselves. Attackers will.' }
       ],
       again: [{ s: 'Lekhā', t: 'Passive means the target never sees you looking. Everything is written somewhere, dear.' }] },
 
@@ -194,7 +194,7 @@ GAME.registerLevel({
         challenge: { kind: 'input', q: 'Bhṛṅga\'s cairn note (Echo finds it east of the spyglass) asks for one scan. Write the nmap command it needs.',
           answers: ['nmap -sV -p 22,80 10.20.0.15', 'nmap -p 22,80 -sV 10.20.0.15', 'nmap -sV -p 80,22 10.20.0.15', 'nmap -p 80,22 -sV 10.20.0.15',
             'nmap -sV 10.20.0.15 -p 22,80', 'nmap -sV 10.20.0.15 -p 80,22', 'nmap 10.20.0.15 -sV -p 22,80', 'nmap 10.20.0.15 -p 22,80 -sV',
-            'nmap -sS -sV -p 22,80 10.20.0.15', 'nmap -sV -sS -p 22,80 10.20.0.15'],
+            'nmap -sS -sV -p 22,80 10.20.0.15', 'nmap -sV -sS -p 22,80 10.20.0.15', 'nmap 10.20.0.15 -sV -p 80,22', 'nmap 10.20.0.15 -p 80,22 -sV', 'nmap -sS -sV -p 80,22 10.20.0.15', 'nmap -sV -p 22,80 10.20.0.15 -Pn', 'nmap -Pn -sV -p 22,80 10.20.0.15'],
           placeholder: 'nmap ...',
           hint: 'Version lens -sV, the port list -p 22,80, then the host from the note.',
           why: 'nmap -sV -p 22,80 10.20.0.15: a narrow, polite scan that answers exactly the question. Small scans are kinder to fragile hosts and to logs.' } },

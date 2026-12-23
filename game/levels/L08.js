@@ -39,22 +39,19 @@ GAME.registerLevel({
     // ---------- south shore: the two ferrymen ----------
     { type: 'npc', id: 'tarak', model: 'fisher', label: 'Tarak of the TCP Ferry', x: -12, z: 19,
       talk: [
-        { s: 'Tarak', t: 'Tarak. TCP Ferry. Before I carry anything, we greet: SYN, SYN-ACK, ACK. Three shouts. No exceptions.' },
-        { s: 'Tarak', t: 'Every crate numbered. Every crate confirmed. Lose one? I row back. Slow? Yes. Lost? Never.' },
+        { s: 'Tarak', t: 'Tarak, TCP Ferry. First we greet: SYN, SYN-ACK, ACK. Then every crate is numbered and confirmed. Lose one? I row back.' },
         { s: 'Tarak', t: 'But today strangers shout SYN, I shout SYN-ACK... and they never shout back.' },
         { s: 'Tarak', t: 'Each half-finished greeting holds a berth open. My berths are full of ghosts.' },
         { s: 'Ānvi', t: 'A SYN flood. Fake senders fill a server\'s waiting list until real visitors can\'t get in.' },
         { choice: { prompt: 'Festival pilgrims are queuing at Tarak\'s dock. What should he do?', options: [
           { text: 'Bar the dock. Only known regulars today.', vigilance: 1, set: { l08_dock_barred: true }, clue: 'tarak_logbook',
             reply: [
-              { s: 'Tarak', t: 'Gates barred. The ghosts fade... and so do the pilgrims, turned back at the shore.' },
-              { s: 'Ānvi', t: 'Safe, but you just denied service to yourself. Real servers use SYN cookies to stay open.' },
-              { s: 'Tarak', t: 'Take my logbook. It shows who was knocking.' }] },
+              { s: 'Tarak', t: 'Gates barred. The ghosts fade, and so do the pilgrims. Here, my logbook: it shows who was knocking.' },
+              { s: 'Ānvi', t: 'Safe, but you just denied service to yourself. Real servers use SYN cookies to stay open.' }] },
           { text: 'Keep it open. The pilgrims must cross.', harmony: 1, seeds: 1, set: { l08_dock_open: true },
             reply: [
-              { s: 'Tarak', t: 'Open it is. Half my berths stay jammed, but the pilgrims make the festival.' },
-              { s: 'Ānvi', t: 'The real fix is SYN cookies: answer without reserving a berth until the third shout arrives.' },
-              { s: 'Tarak', t: 'A pilgrim pressed this lotus seed on me for you. Don\'t lose it. I counted it.' }] }
+              { s: 'Tarak', t: 'Open it is. Half my berths stay jammed, but the pilgrims make the festival. One left you a lotus seed.' },
+              { s: 'Ānvi', t: 'The real fix is SYN cookies: answer without reserving a berth until the third shout arrives.' }] }
         ] } }
       ],
       again: [
@@ -85,7 +82,7 @@ GAME.registerLevel({
       objective: 'Carry the resent crate #5 to Sundari', item: 'Crate #5, sent again', to: 'sundari',
       learn: { title: 'Retransmission', text: 'TCP numbers every byte. The receiver ACKs the next number it expects. If no ACK comes in time, or the same ACK repeats (duplicate ACKs), the sender resends the missing piece. UDP never does this.' } },
     { type: 'clue', id: 'tarak_tally', model: 'scroll', label: 'Tarak\'s tally board', x: -17, z: 15,
-      title: 'Sundari\'s shouted replies', text: 'In order: ACK 2, ACK 3, ACK 4, ACK 5, ACK 5, ACK 5. (Tarak\'s note: ACK n means "got everything before n, send n next".)' },
+      title: 'Sundari\'s shouted replies', text: 'In order: ACK 2, ACK 3, ACK 4, ACK 5, ACK 5, ACK 5, ACK 5. (Tarak\'s note: ACK n means "got everything before n, send n next".)' },
     { type: 'station', id: 'which_ferry', model: 'altar', label: 'The Booking Stone', x: 0, z: 18,
       objective: 'Book every cargo on the right ferry',
       teach: [
@@ -106,7 +103,7 @@ GAME.registerLevel({
         { s: 'Uddhav', t: 'Lost a crate? Who cares! In a live song, a late note is worse than a missing one.' },
         { s: 'Uddhav', t: 'Video calls, games, voice, quick DNS questions: they all ride with me. Eight-byte header. Light as a feather.' },
         { s: 'Uddhav', t: 'Tarak calls me reckless. I call him a ferry that sends thank-you notes for its thank-you notes.' },
-        { if: 'l07_inspected', then: [{ s: 'Uddhav', t: 'Heard you made Dhruv open every seal at the Tower. Glad I don\'t do seals.' }] }
+        { if: 'l07_inspected', then: [{ s: 'Uddhav', t: 'Heard you made Kavach open every seal at the Tower. Glad I don\'t do seals.' }] }
       ],
       again: [{ s: 'Uddhav', t: 'Try the east causeway! Straight and fast. If a wave hits you... well. That\'s UDP.' }] },
     { type: 'clue', id: 'socket_slip', model: 'scroll', label: 'Dropped ferry ticket', x: 22, z: 25,
@@ -206,7 +203,7 @@ GAME.registerLevel({
       { name: 'The Duplicate Shouts', clues: ['tarak_tally'],
         challenge: { kind: 'input', q: 'Read Sundari\'s replies on the tally. Which crate number must Tarak send again?', answers: ['5', 'five', '#5'], placeholder: 'crate number',
           hint: 'She kept asking for the same number. What was she still waiting for?',
-          why: 'Three ACK 5s mean crate 5 never came, though later ones did. Repeated "duplicate" ACKs trigger TCP\'s fast retransmit.' } },
+          why: 'ACK 5 again and again means crate 5 never came, though later ones did. Three duplicate ACKs trigger TCP\'s fast retransmit.' } },
       { name: 'The Ticket Stub', clues: ['socket_slip'],
         challenge: { kind: 'fields', q: 'Read the dropped ferry ticket.',
           fields: [

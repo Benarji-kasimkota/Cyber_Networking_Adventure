@@ -18,8 +18,8 @@ GAME.registerLevel({
   outro: [
     { s: 'Ila', t: 'Seven floors lit! Letters leave properly dressed again. I may weep into an envelope.' },
     { s: 'Ānvi', t: 'You can name every layer now, its PDU, and the devices that live on it.' },
-    { if: 'l07_inspected', then: [{ s: 'Dhruv', t: 'I am keeping the forged seal in a jar. As a lesson. To myself.' }],
-      else: [{ s: 'Dhruv', t: 'The healer sent thanks. And I\'m keeping an eye on inner seals from now on.' }] },
+    { if: 'l07_inspected', then: [{ s: 'Kavach', t: 'I am keeping the forged seal in a jar. As a lesson. To myself.' }],
+      else: [{ s: 'Kavach', t: 'The healer sent thanks. And I\'m keeping an eye on inner seals from now on.' }] },
     { s: 'Ānvi', t: 'Next, the Twin Ferries. Floor four\'s two boatmen, TCP and UDP, have never agreed on anything.' }
   ],
   entities: [
@@ -83,27 +83,24 @@ GAME.registerLevel({
     // ---------- Floor 3: Network ----------
     { type: 'sign', id: 'f3_sign', model: 'banner', label: 'Floor 3 · Network', x: -22, z: 5,
       text: 'FLOOR 3 · NETWORK. Packets across many networks, addressed by IP. Routers live here. IP, ICMP. Unit: packets.' },
-    { type: 'npc', id: 'dhruv', model: 'guard', label: 'Warden Dhruv', x: 3, z: 8,
+    { type: 'npc', id: 'dhruv', model: 'guard', label: 'Warden Kavach', x: 3, z: 8,
       talk: [
-        { s: 'Dhruv', t: 'HALT. Dhruv, Warden of Floor Three. I have caught SMUGGLERS.' },
-        { s: 'Dhruv', t: 'Look: the outer seal says it came from the Ferry Tower. The inner seal says the Still Well village. Lies!' },
-        { s: 'Ānvi', t: 'Not lies, Dhruv. The outer wrap is the frame. Every router tears it off and writes a fresh one with new MACs.' },
+        { s: 'Kavach', t: 'HALT! Warden Kavach, Floor Three. I have caught SMUGGLERS. Outer seal: the Ferry Tower. Inner seal: Still Well. LIES!' },
+        { s: 'Ānvi', t: 'Not lies, Kavach. The outer wrap is the frame. Every router tears it off and writes a fresh one with new MACs.' },
         { s: 'Ānvi', t: 'The inner seal is the IP packet. It keeps the true sender and receiver, end to end.' },
-        { s: 'Dhruv', t: 'Hmph. But one of these COULD be a real forgery. And the healer\'s urgent letter is somewhere in this pile.' },
-        { choice: { prompt: 'Dhruv wants to break every inner seal and check. The healer\'s letter waits.', options: [
+        { s: 'Kavach', t: 'Hmph. But one of these COULD be a real forgery. And the healer\'s urgent letter is somewhere in this pile.' },
+        { choice: { prompt: 'Kavach wants to break every inner seal and check. The healer\'s letter waits.', options: [
           { text: 'Let them flow. New outer wraps each hop are normal.', harmony: 1, seeds: 1, set: { l07_let_flow: true },
             reply: [
-              { s: 'Dhruv', t: 'Fine. The healer\'s letter flies down the stairs in time. Someone gives you a lotus seed.' },
-              { s: 'Dhruv', t: '...Later I find one inner seal WAS forged. A spoofed sender. It got away.' },
-              { s: 'Ānvi', t: 'IP spoofing is real. Checking costs time; not checking costs trust. Both choices have a price.' }] },
+              { s: 'Kavach', t: 'Fine. The healer\'s letter flies downstairs in time; a grateful nurse sends you a seed. ...But one inner seal WAS forged.' },
+              { s: 'Ānvi', t: 'A spoofed sender slipped through. IP spoofing is real. Checking costs time; not checking costs trust.' }] },
           { text: 'Check every inner seal, even if it\'s slow.', vigilance: 1, set: { l07_inspected: true }, clue: 'forged_seal',
             reply: [
-              { s: 'Dhruv', t: 'AH-HA! One inner seal is forged. The sender address is a lie: spoofed!' },
-              { s: 'Dhruv', t: '...and the healer\'s letter reaches the valley a day late. Hm.' },
+              { s: 'Kavach', t: 'AH-HA! One inner seal is forged: a spoofed sender! ...And the healer\'s letter reaches the valley a day late. Hm.' },
               { s: 'Ānvi', t: 'Real networks filter spoofed sources at their edges, so checks don\'t stall everyone.' }] }
         ] } }
       ],
-      again: [{ s: 'Dhruv', t: 'Outer seal changes every hop. Inner seal stays. I have written it on my hand.' }] },
+      again: [{ s: 'Kavach', t: 'Outer seal changes every hop. Inner seal stays. I have written it on my hand.' }] },
     { type: 'clue', id: 'forged_seal', virtual: true, title: 'The forged inner seal', text: 'Inner seal claims to be from 192.0.2.7, but the letter arrived from the wrong river entirely. A spoofed source address.' },
 
     // ---------- Floor 4: Transport ----------
@@ -114,7 +111,7 @@ GAME.registerLevel({
       teach: [
         { t: 'The OSI model splits networking into 7 jobs, so each can be built, swapped and fixed on its own.',
           d: { type: 'stack', layers: ['7 Application', '6 Presentation', '5 Session', '4 Transport', '3 Network', '2 Data Link', '1 Physical'], highlight: 3 } },
-        { t: 'Lower floors move signals. Middle floors find the way. Upper floors care what the message means.' }
+        { t: '1 moves signals, 2 reaches a neighbour (MAC), 3 finds the way (IP), 4 links app to app (ports). 5-7 care what the message means.' }
       ],
       challenge: { kind: 'match', q: 'Pin each floor\'s job card to the right floor.',
         pairs: [['1 Physical', 'Moves raw bits as voltage, light or radio'], ['2 Data Link', 'Delivers frames to a neighbour by MAC'],
@@ -226,7 +223,7 @@ GAME.registerLevel({
     locks: [
       { name: 'The Riddle Seal', clues: ['ila_riddle'],
         challenge: { kind: 'input', q: 'Ila\'s seal-code: the floor numbers of the true-name reader, the river-chooser, and where letters are read.',
-          answers: ['237', '2,3,7', '2-3-7', '2.3.7'], placeholder: 'three digits',
+          answers: ['237', '2,3,7', '2-3-7', '2.3.7', '2/3/7', 'L2L3L7', 'L2,L3,L7', 'L2-L3-L7'], placeholder: 'three digits',
           hint: 'True-names are MAC addresses (read by a switch). Rivers are routes (chosen by a router). Letters are read by applications.',
           why: 'Switch = Layer 2, router = Layer 3, applications = Layer 7. Seal-code 237.' } },
       { name: 'The Sliced Letter', clues: ['captured_frame'],

@@ -89,9 +89,9 @@ GAME.registerLevel({
     // ---------- west alcove: the masked giver ----------
     { type: 'npc', id: 'chhaya', model: 'masked', label: 'A Masked Giver', x: -25, z: 5,
       talk: [
-        { if: 'chhaya_fooled>=1', then: [{ s: 'Chhāyā', t: 'Little messenger! At the Gatehouse you let me carry your true-name. Wasn\'t that easy?' }],
-          else: [{ if: 'chhaya_kind>=1', then: [{ s: 'Chhāyā', t: 'You again. At the Gatehouse you were kind to me. Odd. People usually aren\'t.' }],
-            else: [{ s: 'Chhāyā', t: 'We met at the Gatehouse, little messenger. You wouldn\'t trust me. Let me earn it.' }] }] },
+        { if: 'chhaya_fooled>=1', then: [{ s: 'Chhāyā', t: 'Little messenger! You trusted me once already. Wasn\'t that easy?' }],
+          else: [{ if: 'chhaya_kind>=1', then: [{ s: 'Chhāyā', t: 'You again. You were kind to me, lower down the mountain. Odd. People usually aren\'t.' }],
+            else: [{ s: 'Chhāyā', t: 'We keep meeting, little messenger. You never trust me. Let me earn it.' }] }] },
         { if: 'l09_kept_secret', then: [{ s: 'Chhāyā', t: 'And thank you for keeping the librarian boy\'s new page quiet. Kindness is so... useful.' }] },
         { s: 'Chhāyā', t: 'I hand out gifts too. Faster than the Abbot\'s. An address, a mask, and a gateway.' },
         { s: 'Chhāyā', t: 'The gateway is me, of course. Send everything through my hands. I\'ll make sure it arrives. Eventually.' },
@@ -99,18 +99,15 @@ GAME.registerLevel({
           { text: 'Take the gift. It\'s fast, and kindly meant.', harmony: 1, vigilance: -1, seeds: -1, add: { chhaya_fooled: 1 }, set: { l10_took_rogue_gift: true },
             reply: [
               { s: 'Chhāyā', t: 'Wise. Every letter you send now passes through me first. I read so very quickly.' },
-              { s: 'Ānvi', t: '{name}! That\'s a rogue DHCP server. With its gateway, all your traffic flows through a stranger: man-in-the-middle.' },
-              { s: 'Ānvi', t: 'I\'ve torn the gift up. It cost you a lotus seed. Only take gifts from the real server.' }] },
+              { s: 'Ānvi', t: '{name}! A rogue DHCP server: your traffic flows through a stranger. Man-in-the-middle! I tore it up, for a seed.' }] },
           { text: 'Refuse, but gently ask why they wear a mask.', harmony: 1, add: { chhaya_kind: 1 }, set: { l10_asked_chhaya: true },
             reply: [
-              { s: 'Chhāyā', t: 'Why? ...Once I carried messages too. A storm came. The Net forgot me.' },
-              { s: 'Chhāyā', t: 'Keep your gift, then. Not many refuse me so... gently.' },
+              { s: 'Chhāyā', t: 'Why? ...Once I carried messages too. A storm came, and the Net forgot me. Keep your gift, then.' },
               { s: 'Ānvi', t: 'You gave away nothing, and still left a door open. Remember that, {name}.' }] },
           { text: 'Refuse, and warn the Abbot about a second giver.', vigilance: 1, seeds: 1, set: { l10_reported_chhaya: true },
             reply: [
               { s: 'Chhāyā', t: 'Running to the Abbot? How very... secure.' },
-              { s: 'Abbot Nyima', t: 'A second giver! From now on only the gift-hall\'s offers are trusted. Take this seed, with thanks.' },
-              { s: 'Ānvi', t: 'Real switches do this: DHCP snooping trusts offers only from the true server\'s port.' }] }
+              { s: 'Abbot Nyima', t: 'A second giver! Now we trust only offers from the gift-hall\'s own port. Switch-monks call it DHCP snooping. A seed, with thanks.' }] }
         ] } }
       ],
       again: [
@@ -220,7 +217,7 @@ GAME.registerLevel({
           why: 'Clients usually take the FIRST offer, so rogue servers race to answer. .66 names itself gateway and DNS: classic man-in-the-middle. DHCP snooping blocks it.' } },
       { name: 'The Sand-Clock', clues: ['tashi_ledger'],
         challenge: { kind: 'input', q: 'At what time will Kunga\'s laptop first ask Tashi to renew? (24-hour clock)',
-          answers: ['18:00', '1800', '18.00', '18h', '18h00', '6pm', '6:00pm', '6p.m.'], placeholder: 'hh:mm',
+          answers: ['18:00', '1800', '18.00', '18h', '18h00', '18:00:00', '6pm', '6:00pm', '6p.m.', '6:00p.m.'], placeholder: 'hh:mm',
           hint: '86400 seconds is one day. Renewal starts at half the lease.',
           why: '86400 s = 24 h. Renewal (T1) starts at 50%: 12 h after 06:00 = 18:00. If Tashi stays silent, it asks any server at 87.5% (T2).' } },
       { name: 'The Bell Log', clues: ['bell_log'],

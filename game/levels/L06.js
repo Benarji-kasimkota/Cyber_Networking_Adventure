@@ -11,7 +11,7 @@ GAME.registerLevel({
   unlock: 'trace',
   intro: [
     { s: 'Ānvi', t: 'River lands, {name}. Four waters meet here, and every boat must pick one.' },
-    { s: 'Ānvi', t: 'Your village can only reach its own shore. Past the bridge, a router chooses each boat\'s river.' },
+    { s: 'Ānvi', t: 'This village can only reach its own shore. Past the bridge, a router chooses each boat\'s river.' },
     { s: 'Ānvi', t: 'Vritra\'s coil has muddied the ledgers. Boats circle the whirlpool, and parcels sink.' },
     { s: 'Ānvi', t: 'A gift for the road: press T for Trace. It draws a dotted route to your next unfinished task.' },
     { s: 'Ānvi', t: 'Real engineers have the same trick: traceroute shows every hop between here and there.' }
@@ -36,8 +36,8 @@ GAME.registerLevel({
     { type: 'courier', id: 'moti_letter', model: 'scroll', label: 'Moti\'s letter', x: -11, z: 18,
       objective: 'Carry Moti\'s letter to the harbourmaster', item: 'Letter for Grandpa Dev', to: 'kesar',
       learn: { title: 'Default gateway', text: 'A device only talks directly to neighbours on its own network. Everything else goes to its default gateway: the router at the edge, often the .1 address. At home, your Wi-Fi router is your gateway.' } },
-    { type: 'sign', id: 'lane_sign', model: 'banner', label: 'Still Well Lane', x: 5, z: 21,
-      text: 'Still Well Lane · network 192.168.10.0/24. For anywhere else, ask the harbourmaster past the bridge (gateway 192.168.10.1).' },
+    { type: 'sign', id: 'lane_sign', model: 'banner', label: 'Riverside Lane', x: 5, z: 21,
+      text: 'Riverside Lane · network 192.168.10.0/24. For anywhere else, ask the harbourmaster past the bridge (gateway 192.168.10.1).' },
     { type: 'clue', id: 'moti_boat', model: 'boat', label: 'Paper boat in the reeds', x: 25, z: 19, scale: 0.5,
       title: 'Moti\'s second boat', text: 'Crayon on a paper boat: "Launched from Ānvi\'s Windows jewel. Reached the harbour gate with TTL 121."' },
     { type: 'clue', id: 'ledger_page', model: 'scroll', label: 'Soggy ledger page', x: -26, z: 20, hidden: 'echo',
@@ -51,7 +51,7 @@ GAME.registerLevel({
     { type: 'npc', id: 'kesar', model: 'fisher', label: 'Harbourmaster Kesar', x: 0, z: 8,
       talk: [
         { s: 'Kesar', t: 'Aye. Kesar, keeper of the crossroads. Every boat bound for anywhere-not-here comes through me.' },
-        { s: 'Kesar', t: 'To your village I\'m the default gateway. In the real Net they\'d call me a router.' },
+        { s: 'Kesar', t: 'To this village I\'m the default gateway. In the real Net they\'d call me a router.' },
         { s: 'Kesar', t: 'I don\'t know where a boat ends up. I only know the NEXT river. That\'s enough. Every keeper does the same.' },
         { s: 'Kesar', t: 'My ledger says which river leads where. The routing table, your Ānvi calls it. Come read it.' }
       ],

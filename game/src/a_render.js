@@ -1,5 +1,10 @@
 // ===== A. Renderer, palette, materials, models =====
 const HEADLESS = !!window.__HEADLESS;
+if (typeof THREE === 'undefined') { // the CDN script failed (offline, blocked): say so instead of "Weaving the Net…" forever
+  const m = document.getElementById('loading');
+  if (m) m.textContent = 'The 3D engine (three.js) could not load. Check your connection and reload the page.';
+  throw new Error('three.js did not load');
+}
 const TAU = Math.PI * 2;
 const V3 = (x, y, z) => new THREE.Vector3(x, y, z);
 const rand = (a, b) => a + Math.random() * (b - a);

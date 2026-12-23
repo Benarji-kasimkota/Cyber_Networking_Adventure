@@ -179,8 +179,8 @@ GAME.registerLevel({
             reply: [{ s: 'Chhāyā', t: 'Cold, little messenger. So very cold.' },
                     { s: 'Sīlā', t: 'Reported, stamped, password reset. And we\'re turning on number matching for everyone. Thank you.' }] },
           { text: 'Deny. Then ask why they want in so badly.', harmony: 1, add: { chhaya_kind: 1 }, set: { l19_asked_chhaya: true },
-            reply: [{ s: 'Chhāyā', t: '...No one has asked me that in a long time.' },
-                    { s: 'Chhāyā', t: 'I carried messages once, you know. Then the Net forgot my name. Never mind. Go.' }] }
+            reply: [{ s: 'Chhāyā', t: '...You are the first to ask. Most people just press Deny.' },
+                    { s: 'Chhāyā', t: 'My old seal is still in this hall\'s ledger. A leaver nobody removed, and nobody answers. Never mind. Go.' }] }
         ] } }
       ],
       again: [
@@ -257,7 +257,7 @@ GAME.registerLevel({
           why: 'Unsalted fast hash: same password → same hash, crackable from a lookup table (that one is SHA-256 of "password"). Sīlā\'s argon2id line is salted and slow.' } },
       { name: 'Lock of the Bounced Tickets', clues: ['l19_skew_note'],
         challenge: { kind: 'input', q: 'The File Hall rejects every Kerberos ticket with KRB_AP_ERR_SKEW. Which protocol do you fix?',
-          answers: ['NTP', 'Network Time Protocol', 'ntp', 'time sync', 'time synchronization', 'time synchronisation', 'w32time', 'Windows Time', 'SNTP'],
+          answers: ['NTP', 'Network Time Protocol', 'ntp', 'time sync', 'time synchronization', 'time synchronisation', 'w32time', 'Windows Time', 'SNTP', 'NTP (UDP 123)', 'Network Time Protocol (NTP)', 'chrony'],
           placeholder: 'a protocol name',
           hint: '10:14 vs 10:02. Kerberos only tolerates 5 minutes of difference.',
           why: '12 minutes apart is more than the 5-minute default skew. Sync every clock with NTP (UDP 123) and the tickets work again.' } },

@@ -54,9 +54,9 @@ GAME.registerLevel({
         {s:'Dvārapāla', t:'Halt! Dvārapāla, keeper of the last gate. Your tunnel kept you safe on the road. That proves nothing here.'},
         {s:'Dvārapāla', t:'The old rule was a castle: once inside the walls, trusted. Vritra lived inside the walls for years.'},
         {s:'Dvārapāla', t:'Zero Trust: never trust, always verify. Who you are, what you carry, where and when you ask. Every time.'},
-        {choice:{ prompt:'The village elders arrive: “We have been trusted for forty years. Let us pass unchecked.”', options:[
+        {choice:{ prompt:'The village elders arrive: “We have been trusted since before the silence. Let us pass unchecked.”', options:[
           {text:'Check them like everyone. Trust is earned per request', vigilance:1, harmony:-1, set:{l30_checked_elders:true},
-            reply:[{s:'Dvārapāla', t:'Grumbling, they show their seals. One seal is a forgery. Vritra wore a grey beard today.'}]},
+            reply:[{s:'Dvārapāla', t:'Grumbling, they show their seals. One is a forgery: Vritra wore a grey beard today. The real elders thank you.'}]},
           {text:'Let the elders pass. Some trust holds a Net together', harmony:1, vigilance:-1, set:{l30_trusted_elders:true},
             reply:[{s:'Dvārapāla', t:'They pass, smiling. Pray none of them is wearing a borrowed face.'}]} ]}},
         {s:'Dvārapāla', t:'Now prove you can judge a request yourself. My stone stands to the east.'}
@@ -72,7 +72,8 @@ GAME.registerLevel({
                                  {id:'pdp',label:'Decision point',x:45,y:12,kind:'server'},{id:'sig',label:'Identity, device, context',x:85,y:12,kind:'cloud'},
                                  {id:'app',label:'The Heart app',x:85,y:72,kind:'server'}],
              links:[['u','pep'],['pep','pdp','ask'],['pdp','sig'],['pep','app','allow?']], pulse:['u','pep','app']}},
-        {t:'Signals: identity (with MFA), device health (managed? patched?), context (place, time, behaviour). Grant the least access, for this request only.'}
+        {t:'Signals: identity (with MFA), device health (managed? patched?), context (place, time, behaviour). Grant the least access, for this request only.'},
+        {t:'Products: ZTNA (e.g. Zscaler, Cloudflare Access) checks each app request instead of opening a whole VPN. SASE adds cloud firewall, web proxy, CASB.'}
       ],
       challenge:{ kind:'choice', q:'Ānvi’s account asks for the Heart’s admin panel. Password and MFA pass, but from an unmanaged laptop, a new country, at 3 a.m. Zero Trust says:',
         options:['Allow: the password and MFA were right','Allow: the request came through the VPN','Deny or step up; grant only what device and context earn','Lock Ānvi out forever'], answer:2,
@@ -86,7 +87,7 @@ GAME.registerLevel({
       points:[[31,17],[6,17],[6,-9],[30,-9],[26,7],[12,6],[18,-1]],
       prompt:'Spiral inward lighting the seven layers, outside first: policy, physical, perimeter, network, host, application, data.',
       objective:'PROTECT: light the layers of defence in depth',
-      learn:{title:'Defence in depth', text:'Many independent layers, so one failure is not a breach: policies and training, physical security, perimeter (firewall, VPN), internal network (segmentation, IDS), host (EDR, patching), application (WAF, secure code), data (encryption, backups).'} },
+      learn:{title:'Defence in depth', text:'Many independent layers, so one failure is not a breach: policies and training, physical security, perimeter (firewall, VPN), internal network (segmentation, IDS), host (EDR, patching), application (WAF, secure code), data (encryption, DLP, backups).'} },
     { type:'sign', id:'dl1', model:'banner', label:'1 · Policy & people', x:29, z:15, text:'Policies, training, phishing drills. People are the outermost wall.' },
     { type:'sign', id:'dl2', model:'banner', label:'2 · Physical', x:8, z:15, text:'Locks, guards, badges, cameras. A stolen server ignores every firewall.' },
     { type:'sign', id:'dl3', model:'banner', label:'3 · Perimeter', x:8, z:-7, text:'Firewalls, VPN gateways, email filters at the edge.' },
@@ -105,7 +106,7 @@ GAME.registerLevel({
              links:[['fw','si'],['dn','si'],['ev','si'],['si','an','alert']], pulse:['dn','si','an']}}
       ],
       challenge:{ kind:'sort', q:'Which signals are Vritra, and which are normal noise?',
-        buckets:['Vritra (true positive)','Normal (false positive)'],
+        buckets:['Vritra (true positive)','Normal (benign noise)'],
         items:[['ānvi: VPN logins from 2 countries, 10 min apart',0],['Nightly backup: 40 GB at 02:00, as always',1],
                ['DNS: 300 random subdomains of c0il.example/min',0],['Patch night: 300 hosts reboot together',1],
                ['New account svc_v (4720), made admin at 03:12',0],['Two typos, then a good login (4625, 4625, 4624)',1]],
@@ -166,7 +167,7 @@ GAME.registerLevel({
       talk:[
         {if:'chhaya_fooled>=2', then:[{s:'Chhāyā', t:'I still hold the seal-words you gave me, weaver. I could open the Heart with them myself.'},
                                       {s:'Chhāyā', t:'...But they are only words. I find I do not want to.'}],
-          else:[{s:'Chhāyā', t:'I tried every seal-word I ever stole on this door. None of them were yours.'}]},
+          else:[{s:'Chhāyā', t:'I tried every seal-word I ever stole on this door. The Heart refused them all.'}]},
         {s:'Chhāyā', t:'Vritra is walled in his segment. Without him, what am I? A herald with no message.'},
         {if:'chhaya_kind>=3', then:[
             {s:'Chhāyā', t:'You kept answering me. Every time I called. Even when I lied.'},
@@ -176,7 +177,7 @@ GAME.registerLevel({
               {text:'A place among the weavers, verified every day', vigilance:1, set:{chhaya_redeemed:true, l30_verified_chhaya:true},
                 reply:[{s:'Chhāyā', t:'Verify me, then. Every day if you like. Zero Trust... I think I can live with that.'}]},
               {text:'Nothing. Bind the herald beside the serpent', vigilance:1, set:{l30_bound_herald:true},
-                reply:[{s:'Chhāyā', t:'Of course. The Net forgets its messengers. It always has.'}]} ]}} ],
+                reply:[{s:'Chhāyā', t:'Fair. I did carry his silence. Bind me, and I will listen from the dark.'}]} ]}} ],
           else:[{if:'chhaya_trust>=3', then:[
             {s:'Chhāyā', t:'You trusted me more than I deserved. Maybe that is how anyone comes home.'},
             {choice:{ prompt:'Chhāyā lowers the mask. What do you offer?', options:[
@@ -185,14 +186,14 @@ GAME.registerLevel({
               {text:'A place among the weavers, verified every day', vigilance:1, set:{chhaya_redeemed:true, l30_verified_chhaya:true},
                 reply:[{s:'Chhāyā', t:'Verify me, then. Every day if you like. Zero Trust... I think I can live with that.'}]},
               {text:'Nothing. Bind the herald beside the serpent', vigilance:1, set:{l30_bound_herald:true},
-                reply:[{s:'Chhāyā', t:'Of course. The Net forgets its messengers. It always has.'}]} ]}} ],
+                reply:[{s:'Chhāyā', t:'Fair. I did carry his silence. Bind me, and I will listen from the dark.'}]} ]}} ],
             else:[
-            {s:'Chhāyā', t:'Don’t look at me like that. I called out on every level of this mountain. You were busy.'},
+            {s:'Chhāyā', t:'I called out all the way up this mountain. You were climbing; I was hiding. We kept missing each other.'},
             {choice:{ prompt:'Chhāyā stands at the edge of the coil’s segment, mask in hand.', options:[
               {text:'Reach out anyway: “Come with me.”', harmony:1, set:{l30_reached_out:true},
                 reply:[{s:'Chhāyā', t:'Too late, weaver. Or too early. Ask me again in another age.'}]},
               {text:'Bind the herald beside the serpent', vigilance:1, set:{l30_bound_herald:true},
-                reply:[{s:'Chhāyā', t:'Yes. That is how the story always ends for messengers like me.'}]} ]}} ]}]},
+                reply:[{s:'Chhāyā', t:'So be it. Bind me well, weaver. Someone should keep an eye on the serpent.'}]} ]}} ]}]},
         {solve:'chhaya'}
       ],
       again:[{if:'chhaya_redeemed', then:[{s:'Chhāyā', t:'Open the Heart, weaver. I will stand at the edge knot and listen for storms.'}],
@@ -243,7 +244,7 @@ GAME.registerLevel({
           why:'IKE negotiates keys on UDP 500. Behind NAT, IKE and ESP both ride UDP 4500 (NAT-T). Without NAT, ESP is IP protocol 50. AH (51) signs but does not encrypt.' } },
       { name:'Seal of Truth', clues:['c30_rune_i','c30_rune_p','c30_rune_d','c30_rune_y','c30_rune_r'],
         challenge:{ kind:'input', q:'Five runes, one from each stage of the climb. Read them in the order of the NIST CSF functions.',
-          answers:['SATYA'], placeholder:'a five-letter word',
+          answers:['SATYA', 'S-A-T-Y-A', 'S.A.T.Y.A'], placeholder:'a five-letter word',
           hint:'Identify, Protect, Detect, Respond, Recover. The Respond rune fell from the coil: Echo (Q) near Vritra.',
           why:'S-A-T-Y-A: Identify, Protect, Detect, Respond, Recover. Satya is Sanskrit for truth: the Net is woven on verified truth.' } },
       { name:'Seal of the Gate',
@@ -275,22 +276,22 @@ GAME.registerLevel({
       {s:'Ānvi', t:'Vritra still coils in his segment. Let him. We watch, we patch, we answer. That is the job.'}
     ],
     iron: [
-      {s:'The Net', t:'The Net is safe. Every gate checks every seal, and every jewel sits walled in its own segment.'},
-      {s:'Ānvi', t:'Nothing gets in, {name}. Not Vritra. Not many travellers either.'},
-      {s:'The Net', t:'The villages speak again, but carefully, briefly, and only with permission.'},
-      {s:'Ānvi', t:'Security exists so that people can connect. Loosen a gate now and then, with care.'}
+      {s:'The Net', t:'The Net stands strong. Every gate checks every seal, and every jewel sits safe in its own segment.'},
+      {s:'Ānvi', t:'Nothing gets past you, {name}. Not Vritra, not one forged seal, not one stolen key.'},
+      {s:'The Net', t:'The villages speak again: carefully, briefly, with permission. And tonight they sleep soundly.'},
+      {s:'Ānvi', t:'Security exists so that people can connect. The walls hold now. Open a gate or two: you’ve earned that trust.'}
     ],
     open: [
-      {s:'The Net', t:'The Net hums, wide and warm. Every village shares, every gate smiles.'},
-      {s:'Ānvi', t:'You trusted, {name}, and people loved you for it. Vritra loved it too.'},
-      {s:'The Net', t:'In quiet corners, a few unchecked seals and unpatched knots wait for the serpent’s next season.'},
+      {s:'The Net', t:'The Net hums, wide and warm. Villages share songs, gates smile, and nobody is turned away.'},
+      {s:'Ānvi', t:'You trusted people, {name}, and they trusted you back. That is a rare and real strength.'},
+      {s:'The Net', t:'In quiet corners a few unchecked seals wait for the serpent’s next season. The watchmen know where to look.'},
       {s:'Ānvi', t:'Keep your heart open and your logs on. Both. Always both.'}
     ],
     lone: [
-      {s:'The Net', t:'The Heart beats again, but the jewels reflect only one face: yours.'},
-      {s:'Ānvi', t:'You re-tied the Net alone, {name}. Few were helped, few were guarded. Yet the knots hold.'},
-      {s:'The Net', t:'The silence lifts, slowly. The villages do not yet know your name.'},
-      {s:'Ānvi', t:'There is time. A weaver is never finished. Go back down the mountain and listen.'}
+      {s:'The Net', t:'The Heart beats again. Jewel by jewel the Net wakes, and every light is lit because you climbed.'},
+      {s:'Ānvi', t:'You re-tied the Net on your own terms, {name}. Quietly, asking for nothing. And every knot holds.'},
+      {s:'The Net', t:'The silence lifts. Villages speak again, and wonder who to thank.'},
+      {s:'Ānvi', t:'A weaver is never finished. Walk back down one day and let them meet you. The Net is warmer with company.'}
     ],
     chhaya_redeemed: [
       {s:'Chhāyā', t:'They gave me a knot of my own, at the edge of the Net, where the storms come first.'},
