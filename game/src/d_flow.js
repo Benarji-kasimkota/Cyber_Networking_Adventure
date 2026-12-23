@@ -180,18 +180,28 @@ function prompt(r) {
   p.innerHTML = `<kbd>Space</kbd> ${esc(txt)}`; p.classList.add('on');
 }
 function carrying() { const id = Object.keys(S.lvl.courier).find(k => S.lvl.courier[k] === 'carry'); return id ? entityById(id) : null; }
+function toggleGoals() { S.settings.goalsFold = !S.settings.goalsFold; hud(); save(); }
 function allRequiredDone() { return CORE.requiredOf(W.L).every(e => S.lvl.solved[e.id]); }
 function hud() {
   if (HEADLESS) return;
-  if (!W.L || !S.lvl || !F.started) { ['hud-level', 'hud-stats', 'hud-abil'].forEach(id => ($(id).innerHTML = '')); return; } // title screen, studio before level 1
+  if (!W.L || !S.lvl || !F.started) { F.hudHtml = ''; ['hud-level', 'hud-stats', 'hud-abil'].forEach(id => ($(id).innerHTML = '')); return; } // title screen, studio before level 1
   const L = W.L, req = CORE.requiredOf(L), opt = CORE.objectivesOf(L).filter(e => e.required === false);
   const done = req.filter(e => S.lvl.solved[e.id]).length;
-  const items = req.map(e => `<li class="${S.lvl.solved[e.id] ? 'ok' : ''}">${esc(e.objective || e.label)}</li>`).join('')
-    + opt.map(e => `<li class="opt ${S.lvl.solved[e.id] ? 'ok' : ''}">${esc(e.objective || e.label)} <i>(optional)</i></li>`).join('')
-    + `<li class="vault ${allRequiredDone() ? 'ready' : ''}">${allRequiredDone() ? 'Open' : 'Then open'} ${esc(L.vault.title)}</li>`;
+  const fold = !!S.settings.goalsFold, ready = allRequiredDone();
+  const left = req.filter(e => !S.lvl.solved[e.id]), optLeft = opt.filter(e => !S.lvl.solved[e.id]);
+  const doneN = done + opt.filter(e => S.lvl.solved[e.id]).length;
+  // finished goals fold into one line, so the panel shrinks as the level goes on
+  const items = (doneN ? `<li class="ok sum">${doneN} done</li>` : '')
+    + left.map(e => `<li>${esc(e.objective || e.label)}</li>`).join('')
+    + optLeft.map(e => `<li class="extra">${esc(e.objective || e.label)} <i>(optional)</i></li>`).join('')
+    + `<li class="vault ${ready ? 'ready' : ''}">${ready ? 'Open' : 'Then open'} ${esc(L.vault.title)}</li>`;
+  const nextGoal = left[0] ? esc(left[0].objective || left[0].label) : `${ready ? 'Open' : 'Then open'} ${esc(L.vault.title)}`;
   const c = carrying();
-  $('hud-level').innerHTML = `<div class="lv">Level ${L.id} · ${esc(L.title)}</div><div class="prog"><b style="width:${req.length ? done / req.length * 100 : 0}%"></b></div><ul>${items}</ul>`
+  const html = `<button class="hud-head" data-a="goals" tabindex="-1" aria-expanded="${!fold}" title="Show or hide goals (G)"><span class="hud-title">Level ${L.id} · ${esc(L.title)}</span><span class="hud-n">${done}/${req.length}</span><span class="hud-caret">${fold ? '▸' : '▾'}</span></button>`
+    + `<div class="prog"><b style="width:${req.length ? done / req.length * 100 : 0}%"></b></div>`
+    + (fold ? `<div class="hud-next">${nextGoal}</div>` : `<ul>${items}</ul>`)
     + (c ? `<div class="carry">Carrying: ${esc(c.item)}</div>` : '');
+  if (F.hudHtml !== html) { F.hudHtml = html; $('hud-level').innerHTML = html; }
   const bars = [0, 1, 2, 3, 4].map(i => `<i class="${i < W.signal ? 'on' : ''}"></i>`).join('');
   $('hud-stats').innerHTML = `<div class="sig" title="Signal">${bars}</div><div title="Lotus seeds (hints)">✿ ${S.seeds}</div><div title="Light">✦ ${S.light}</div>`
     + (S.streak > 1 ? `<div class="streak">×${S.streak} streak</div>` : '');
@@ -671,7 +681,7 @@ function helpPanel() {
     <tr><td><kbd>↑ ↓ ← →</kbd> or <kbd>WASD</kbd></td><td>Walk. Up moves away from the camera.</td></tr>
     <tr><td><kbd>Space</kbd></td><td>Talk, pick up, begin a trial, open the vault</td></tr>
     <tr><td><kbd>Z</kbd> <kbd>X</kbd> or drag</td><td>Turn the camera · <kbd>+</kbd> <kbd>−</kbd> or wheel to zoom</td></tr>
-    <tr><td><kbd>Tab</kbd></td><td>Satchel, Codex and journey</td></tr><tr><td><kbd>C</kbd></td><td>Avatar studio</td></tr>
+    <tr><td><kbd>Tab</kbd></td><td>Satchel, Codex and journey</td></tr><tr><td><kbd>C</kbd></td><td>Avatar studio</td></tr><tr><td><kbd>G</kbd></td><td>Show or hide the goals list</td></tr>
     <tr><td><kbd>M</kbd></td><td>Mute or unmute</td></tr><tr><td><kbd>Esc</kbd></td><td>Menu and settings</td></tr>${ab}</table>
     <h3>How a level works</h3><p>Finish the glowing trials (gold diamonds), gather clues, then solve the escape room at the vault. Lotus seeds buy hints. Hazards cost signal bars, but you never lose progress.</p>
     <p>Your choices with people change the ending. There are four.</p>`, { cls: 'help', wide: true });
@@ -749,6 +759,7 @@ if (!HEADLESS) window.addEventListener('keydown', e => {
   else if (e.code === 'Escape') { menuPanel(); }
   else if (e.code === 'KeyH') { helpPanel(); }
   else if (e.code === 'KeyC') { studio(false); }
+  else if (e.code === 'KeyG') { toggleGoals(); }
 });
 
 // ---------- touch controls ----------
@@ -795,6 +806,7 @@ function boot(data) {
   resize(); setupTouch();
   if (HEADLESS) return;
   $('loading') && $('loading').remove();
+  $('hud-level').addEventListener('click', e => { if (e.target.closest('[data-a=goals]')) { toggleGoals(); e.currentTarget.querySelector('[data-a=goals]') && e.currentTarget.querySelector('[data-a=goals]').blur(); } });
   applyTheme();
   titleScreen();
   requestAnimationFrame(frame);

@@ -10,21 +10,27 @@ kbd.big{font-size:20px;padding:2px 12px;vertical-align:middle}
 #loading{position:fixed;inset:0;display:grid;place-items:center;color:#fff;font:700 28px var(--font-display);background:radial-gradient(circle at 50% 40%,#7b2cbf,#1d1a39)}
 /* HUD */
 .hud{position:fixed;z-index:3;pointer-events:none}
-#hud-level{top:12px;left:12px;width:min(330px,46vw);background:rgba(255,250,242,.92);border-radius:16px;padding:10px 14px;box-shadow:0 6px 22px rgba(30,10,60,.25);border-top:5px solid var(--accent)}
+#hud-level{top:12px;left:12px;width:min(260px,40vw);background:rgba(255,250,242,.9);border-radius:12px;padding:7px 11px 8px;box-shadow:0 4px 16px rgba(30,10,60,.22);border-top:4px solid var(--accent);font-size:12px;line-height:1.3}
 #hud-level:empty,#hud-stats:empty{display:none}
-#hud-level .lv{font:800 15px var(--font-display);line-height:1.2}
-#hud-level .prog{height:7px;border-radius:9px;background:var(--line);margin:6px 0 4px;overflow:hidden}
+#hud-level .hud-head{all:unset;pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:6px;width:100%;box-sizing:border-box}
+#hud-level .hud-title{flex:1;min-width:0;font:800 13px var(--font-display);line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud-level .hud-n{font-weight:700;color:var(--soft);font-size:11px}
+#hud-level .hud-caret{color:var(--soft);font-size:11px;width:10px;text-align:center}
+#hud-level .hud-head:hover .hud-caret,#hud-level .hud-head:hover .hud-n{color:var(--accent)}
+#hud-level .prog{height:4px;border-radius:9px;background:var(--line);margin:5px 0 3px;overflow:hidden}
 #hud-level .prog b{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--glow));transition:width .5s}
-#hud-level ul{margin:4px 0 0;padding:0;list-style:none;font-size:13px}
-#hud-level li{padding:2px 0 2px 22px;position:relative}
-#hud-level li::before{content:'◆';position:absolute;left:3px;color:var(--accent)}
-#hud-level li.ok{color:var(--soft);text-decoration:line-through}
-#hud-level li.ok::before{content:'✔';color:#2a9d8f}
-#hud-level li.opt i{color:var(--soft)}
+#hud-level ul{margin:3px 0 0;padding:0;list-style:none;font-size:12px}
+#hud-level li{padding:1px 0 1px 16px;position:relative}
+#hud-level li::before{content:'◆';position:absolute;left:1px;top:2px;font-size:9px;color:var(--accent)}
+#hud-level li.ok{color:var(--soft)}
+#hud-level li.ok::before{content:'✔';font-size:10px;top:1px;color:#2a9d8f}
+#hud-level li.extra i{color:var(--soft);font-style:normal;font-size:11px}
 #hud-level li.vault{font-weight:800}
 #hud-level li.vault.ready{color:#b5651d}
-#hud-level li.vault.ready::before{content:'★';color:#f4a261}
-#hud-level .carry{margin-top:6px;font-weight:800;color:#118ab2}
+#hud-level li.vault.ready::before{content:'★';font-size:10px;top:1px;color:#f4a261}
+#hud-level .hud-next{font-size:12px;padding-left:16px;position:relative;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hud-level .hud-next::before{content:'◆';position:absolute;left:1px;top:2px;font-size:9px;color:var(--accent)}
+#hud-level .carry{margin-top:4px;font-weight:800;color:#118ab2}
 #hud-stats{top:12px;right:12px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:50vw}
 #hud-stats>div{background:rgba(255,250,242,.92);border-radius:99px;padding:5px 12px;font:800 15px var(--font-display);box-shadow:0 4px 14px rgba(30,10,60,.2)}
 #hud-stats .sig{display:flex;gap:3px;align-items:flex-end;height:30px}
@@ -154,7 +160,7 @@ body.touch #hud-abil{bottom:auto;top:auto;bottom:160px}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.9)}}@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}}
 @keyframes bob{50%{transform:translateY(3px)}}@keyframes flash{0%{opacity:1}100%{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-@media (max-width:640px){#hud-level{width:58vw;font-size:12px;padding:8px 10px}#hud-level ul{font-size:12px}h1.game{font-size:2.4rem}.pin{padding:18px 16px}}
+@media (max-width:640px){#hud-level{width:52vw;font-size:11px;padding:6px 9px}#hud-level ul{font-size:11px}h1.game{font-size:2.4rem}.pin{padding:18px 16px}}
 
 /* ===== Dark mode: a night sky of glowing jewels ===== */
 body.dark{--paper:#1b1733;--ink:#f3ecff;--soft:#b9acd6;--line:#3b3363;--fill:#262046;--glow:#7cf5c4;background:#0b0a1c}

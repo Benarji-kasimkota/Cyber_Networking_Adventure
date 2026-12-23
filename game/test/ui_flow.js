@@ -296,6 +296,18 @@ async function playLevel(w, h, id, o) {
   ok(D.allRequiredDone(), `L${id} all required done`);
   frames(20);
   ok($('#hud-level li.vault.ready'), 'HUD shows vault ready');
+  if (!globalThis.__hudChecked) { globalThis.__hudChecked = true;
+    const hl = $('#hud-level');
+    ok(!hl.querySelector('.lv, .opt'), 'goals panel uses its own classes, not the big level-card and dialogue-choice styles');
+    const sum = hl.querySelector('li.sum');
+    ok(sum && /\d+ done/.test(sum.textContent) && hl.querySelectorAll('li.ok').length === 1, 'finished goals fold into one line: ' + (sum && sum.textContent));
+    ok(/\d+\/\d+/.test(hl.querySelector('.hud-n').textContent), 'goals header shows a count');
+    press('g', h.d.body); frames(2);
+    ok(S.settings.goalsFold === true && !hl.querySelector('ul') && hl.querySelector('.hud-next'), 'G folds the goals list down to the next goal');
+    ok(JSON.parse(w.localStorage.getItem('indrajala-save-v1')).settings.goalsFold === true, 'folded goals are remembered');
+    click(hl.querySelector('[data-a=goals]')); frames(2);
+    ok(S.settings.goalsFold === false && hl.querySelector('ul li.vault.ready'), 'clicking the goals header opens the list again');
+  }
   // vault
   const v = L.vault; await approach(w, h, { x: v.x, z: v.z + 1.2 });
   ok(D.W.near && D.W.near.type === 'vault', 'near vault');
