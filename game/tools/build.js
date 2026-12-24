@@ -12,7 +12,8 @@ const html = `<!DOCTYPE html>
 <meta charset="utf-8">
 <title>Netweaver: The Jewel Net</title>
 <meta name="claude:search" content="Netweaver is a 3D adventure game that teaches networking and cyber security from zero across 30 levels. Walk a colourful world of the Jewel Net, learn packets, IP, routing, DNS, TLS, firewalls, SIEM, pentesting and incident response, and solve an escape room at the end of every level. Choices shape one of four endings.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="screen-orientation" content="landscape"><meta name="x5-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1a39">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
 <style>
@@ -27,8 +28,11 @@ ${rd('src/shell.css')}
 <div id="prompt" aria-live="polite"></div><div id="toasts" aria-live="polite"></div><div id="flash"></div>
 <div id="dlg" role="dialog" aria-live="polite"></div>
 <div id="overlays"></div>
+<div id="tzone" aria-hidden="true"></div>
 <div id="tpad" aria-hidden="true"><i></i></div>
-<div id="tbtns"><button data-b="menu">Menu</button><button data-b="bag">Bag</button><button data-b="dash">Dash</button><button data-b="echo">Echo</button><button data-b="trace">Trace</button><button data-b="sight">Sight</button><button data-b="ward">Ward</button><button data-b="act">Act</button></div>
+<div id="tbtns"><button data-b="act" aria-label="Act"><b>◆</b><span>Act</span></button><button data-b="dash">Dash</button><button data-b="echo">Echo</button><button data-b="trace">Trace</button><button data-b="sight">Sight</button><button data-b="ward">Ward</button></div>
+<div id="ttop"><button data-b="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button data-b="bag" aria-label="Satchel and Codex"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button><button data-b="ava" aria-label="Avatar studio"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button><button data-b="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="m" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+<div id="rotate" role="dialog" aria-live="polite"><div class="rot-in"><div class="rot-phone"><i></i></div><h2>Turn your phone sideways</h2><p>Netweaver plays in landscape.</p><button class="btn primary" id="rot-go">Play in landscape</button><p class="small rot-tip">If the screen does not turn, switch off rotation lock (Portrait Orientation Lock) in your phone's quick settings.</p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 ${noClose(rd('core.js'))}

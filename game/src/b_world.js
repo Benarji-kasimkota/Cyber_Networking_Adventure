@@ -292,13 +292,23 @@ if (!HEADLESS) {
   window.addEventListener('keydown', keyDown);
   window.addEventListener('keyup', keyUp);
   window.addEventListener('blur', clearKeys);
-  let drag = null;
-  canvas.addEventListener('pointerdown', ev => { drag = { x: ev.clientX, y: ev.clientY }; });
-  window.addEventListener('pointerup', () => { drag = null; });
+  // camera: drag to turn; on touch screens two fingers pinch to zoom. Each finger is tracked on its own,
+  // so a thumb on the walking stick never turns the camera.
+  const ptrs = new Map(); let pinch = null;
+  const gap = () => { const [a, b] = [...ptrs.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+  canvas.addEventListener('pointerdown', ev => {
+    ptrs.set(ev.pointerId, { x: ev.clientX, y: ev.clientY });
+    pinch = ptrs.size === 2 ? { d: gap(), cam: W.camDist } : null;
+  });
+  const lift = ev => { ptrs.delete(ev.pointerId); if (ptrs.size < 2) pinch = null; };
+  window.addEventListener('pointerup', lift); window.addEventListener('pointercancel', lift);
   window.addEventListener('pointermove', ev => {
-    if (!drag || !FLOW.playing()) return;
-    W.camYaw -= (ev.clientX - drag.x) * 0.006; W.camPitch = clamp(W.camPitch + (ev.clientY - drag.y) * 0.004, 0.35, 1.25);
-    drag = { x: ev.clientX, y: ev.clientY };
+    const p = ptrs.get(ev.pointerId); if (!p) return;
+    const dx = ev.clientX - p.x, dy = ev.clientY - p.y; p.x = ev.clientX; p.y = ev.clientY;
+    if (!FLOW.playing()) return;
+    if (pinch && ptrs.size === 2) { W.camDist = clamp(pinch.cam * pinch.d / gap(), 7, 26); return; }
+    const k = ev.pointerType === 'touch' ? 1.4 : 1;
+    W.camYaw -= dx * 0.006 * k; W.camPitch = clamp(W.camPitch + dy * 0.004 * k, 0.35, 1.25);
   });
   canvas.addEventListener('wheel', ev => { W.camDist = clamp(W.camDist + Math.sign(ev.deltaY) * 1.5, 7, 26); ev.preventDefault(); }, { passive: false });
 }

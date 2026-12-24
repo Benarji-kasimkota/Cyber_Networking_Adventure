@@ -149,13 +149,129 @@ table.keys tr.lock{opacity:.55}
 .realm{font:700 1.1rem var(--font-display);color:var(--soft)}
 .concept{background:var(--fill);padding:10px 14px;border-radius:12px}
 /* touch */
-#tpad,#tbtns{display:none}
-body.touch #tpad{display:block;position:fixed;z-index:3;left:22px;bottom:22px;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.25);border:3px solid rgba(255,255,255,.6);touch-action:none}
-body.touch #tpad i{position:absolute;left:35px;top:35px;width:50px;height:50px;border-radius:50%;background:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.3)}
-body.touch #tbtns{display:grid;position:fixed;z-index:3;right:16px;bottom:22px;grid-template-columns:repeat(3,56px);gap:8px}
-#tbtns button{width:56px;height:56px;border-radius:50%;border:none;background:rgba(43,29,58,.8);color:#fff;font:800 12px var(--font-display);touch-action:none}
-#tbtns button[data-b=act]{background:var(--accent);grid-column:3;grid-row:3}
-body.touch #hud-abil{bottom:auto;top:auto;bottom:160px}
+#tzone,#tpad,#tbtns,#ttop,#rotate{display:none}
+body.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body.touch input{-webkit-user-select:text;user-select:text}
+body.touch{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--pad:clamp(104px,34vh,150px)}
+/* joystick: touch anywhere on the left side and the stick follows your thumb */
+body.touch #tzone{display:block;position:fixed;z-index:2;left:0;bottom:0;width:44vw;height:72vh;touch-action:none}
+body.touch #tpad{display:block;position:fixed;z-index:3;left:calc(var(--sl) + 18px);bottom:calc(var(--sb) + 16px);width:var(--pad);height:var(--pad);border-radius:50%;
+  background:radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,.22));border:3px solid rgba(255,255,255,.55);pointer-events:none;opacity:.55;transition:opacity .15s}
+body.touch #tpad.on{opacity:1;transition:none}
+body.touch #tpad i{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.18)}
+/* action cluster: a big Act button and the abilities in an arc around it */
+body.touch #tbtns{display:block;position:fixed;z-index:3;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px);width:200px;height:200px;pointer-events:none;transform-origin:100% 100%}
+#tbtns button{position:absolute;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(43,29,58,.78);color:#fff;font:800 12px var(--font-display);touch-action:none;pointer-events:auto;padding:0;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .08s,opacity .2s,background .2s}
+#tbtns button:active,#tbtns button.press{transform:scale(.9)}
+#tbtns button[hidden]{display:none}
+#tbtns button.cd{opacity:.45}
+#tbtns button.on{background:#7b2cbf;border-color:#fff}
+#tbtns button[data-b=act]{right:0;bottom:0;width:82px;height:82px;background:var(--accent);border:3px solid rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1}
+#tbtns button[data-b=act] b{font-size:20px;line-height:1}
+#tbtns button[data-b=act] span{font-size:13px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+#tbtns button[data-b=act].idle{opacity:.6}
+#tbtns button[data-b=act].ready{animation:actpulse 1.4s ease-in-out infinite}
+#tbtns button[data-b=dash]{right:106px;bottom:14px}
+#tbtns button[data-b=echo]{right:84px;bottom:84px}
+#tbtns button[data-b=trace]{right:14px;bottom:106px}
+#tbtns button[data-b=sight]{right:146px;bottom:76px}
+#tbtns button[data-b=ward]{right:76px;bottom:146px}
+@keyframes actpulse{50%{box-shadow:0 0 0 7px rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.3)}}
+/* top-right buttons: menu, satchel, avatar, sound */
+body.touch #ttop{display:flex;gap:7px;position:fixed;z-index:4;top:calc(var(--st) + 8px);right:calc(var(--sr) + 10px)}
+#ttop button{width:42px;height:42px;border-radius:12px;border:none;background:rgba(255,250,242,.92);color:var(--ink);box-shadow:0 4px 14px rgba(30,10,60,.25);display:grid;place-items:center;padding:0;touch-action:manipulation}
+#ttop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+#ttop button[data-b=mute] .m{display:none}
+body.muted #ttop button[data-b=mute] .m{display:inline}body.muted #ttop button[data-b=mute] .w{display:none}
+body.dark #ttop button{background:rgba(24,20,48,.86);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(160,140,255,.14)}
+body.touch #hud-stats{top:calc(var(--st) + 58px);right:calc(var(--sr) + 10px)}
+body.touch #hud-abil{display:none}
+body.touch #hud-level{top:calc(var(--st) + 8px);left:calc(var(--sl) + 8px)}
+body.touch #prompt{pointer-events:auto;bottom:calc(var(--sb) + 16px);max-width:calc(100vw - var(--pad) - 290px);min-width:0}
+body.touch #prompt b{color:var(--glow);margin-right:4px}
+/* while a panel or dialogue is open, the game controls step aside */
+body.touch.ui-open #tzone,body.touch.ui-open #tpad,body.touch.ui-open #tbtns,body.touch.ui-open #prompt{display:none}
+body.touch.ui-open #ttop{display:none}
+body.touch.ui-open.fullui #hud-stats,body.touch.ui-open.fullui #hud-level{visibility:hidden}
+body.touch #prompt kbd,body.touch .opt kbd,body.touch kbd.big,body.touch #dlg .more kbd{display:none}
+.touch-only{display:none}body.touch .touch-only{display:revert}body.touch .key-only{display:none}
+/* rotate-your-phone screen: phones play in landscape only */
+body.phone.portrait #rotate{display:grid;position:fixed;inset:0;z-index:60;place-items:center;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#7b2cbf,#1d1a39 70%)}
+#rotate h2{font-size:1.6rem;margin:18px 0 4px}#rotate p{margin:6px auto;max-width:300px}
+#rotate .btn{margin-top:14px}#rotate .rot-tip{opacity:.75;margin-top:16px}
+.rot-phone{width:64px;height:104px;margin:0 auto;border:4px solid #fff;border-radius:14px;position:relative;animation:rot 2.2s ease-in-out infinite}
+.rot-phone i{position:absolute;bottom:6px;left:50%;width:16px;height:4px;margin-left:-8px;border-radius:2px;background:#fff}
+@keyframes rot{0%,25%{transform:rotate(0)}55%,85%{transform:rotate(-90deg)}100%{transform:rotate(0)}}
+body.phone.portrait #tzone,body.phone.portrait #tpad,body.phone.portrait #tbtns,body.phone.portrait #ttop{display:none}
+
+/* ===== Phones in landscape: short screens, notches, thumbs ===== */
+body.phone{--vh:100dvh}
+body.phone #hud-level{width:min(240px,34vw);max-height:44vh;overflow:hidden;padding:6px 9px 7px;font-size:11px}
+body.phone #hud-level .hud-head{min-height:28px}
+body.phone #hud-level .hud-title{font-size:12px}
+body.phone #hud-level ul{font-size:11px;max-height:30vh;overflow:hidden}
+body.phone #hud-level .hud-next{font-size:11px}
+body.phone #hud-stats{gap:5px}
+body.phone #hud-stats>div{font-size:12px;padding:3px 9px}
+body.phone #hud-stats .sig{height:22px}
+body.phone #toasts{top:calc(var(--st) + 22vh);width:min(440px,58vw);gap:4px}
+body.phone .toast{font-size:13px;padding:6px 12px;border-radius:12px}
+body.phone .toast.big{font-size:14px}
+body.phone #prompt{font-size:14px;padding:8px 14px}
+body.phone #dlg{bottom:calc(var(--sb) + 8px);width:min(760px,calc(100vw - var(--sl) - var(--sr) - 20px));padding:12px 16px 8px;border-radius:16px}
+body.phone #dlg .who{top:-13px;font-size:13px;padding:2px 12px}
+body.phone #dlg .txt{font-size:15px;line-height:1.4;min-height:2.6em}
+body.phone #dlg .txt{max-height:34vh;overflow:auto}
+body.phone #dlg.choice .txt{max-height:22vh}
+body.phone #dlg .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px;margin-top:8px;max-height:calc(var(--vh) - 38vh);overflow:auto;padding:2px}
+body.phone .opt{font-size:14px;padding:9px 12px;border-radius:12px;min-height:44px}
+body.phone .ov{padding:6px calc(var(--sr) + 6px) 6px calc(var(--sl) + 6px)}
+body.phone .panel{max-height:calc(var(--vh) - 12px);border-radius:18px;border-top-width:5px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+body.phone .panel.wide{width:min(940px,100%)}
+body.phone .pin{padding:14px 18px 16px}
+body.phone .x{top:6px;right:8px;width:40px;height:40px}
+body.phone h1{font-size:1.45rem}body.phone h2{font-size:1.2rem}body.phone h3{font-size:1rem;margin-top:.7em}
+body.phone p{margin:.3em 0 .5em;line-height:1.4}
+body.phone .lead,body.phone .teach,body.phone .learn{font-size:.98rem}
+body.phone .row{margin-top:10px;gap:8px}
+body.phone .btn{font-size:15px;padding:9px 18px;min-height:44px}
+body.phone .col{margin:10px auto;gap:8px;max-width:none}
+body.phone .ui-diag{max-height:42vh}
+body.phone .ui-graph{max-height:52vh}
+body.phone .ui-ch{gap:10px;font-size:15px}
+body.phone .ui-q{font-size:1.02rem}
+body.phone .stars{font-size:34px}
+body.phone .stats>div{padding:6px 10px;min-width:80px}
+body.phone .satchel{max-height:none}
+body.phone .lgrid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:7px}
+body.phone .lv{padding:8px 10px 24px}
+body.phone .chip{min-height:38px}
+body.phone .sw{width:34px;height:34px}
+body.phone .pick{margin:7px 0}
+/* title screen: words on the left, buttons on the right */
+body.phone .ov.title .panel{width:min(760px,100%)}
+body.phone .title .pin{display:grid;grid-template-columns:1fr minmax(220px,.9fr);column-gap:20px;align-items:center;text-align:center}
+body.phone .title .pin>*{grid-column:1}
+body.phone .title .pin>.col{grid-column:2;grid-row:1 / span 6;margin:0;width:100%}
+body.phone .title-art{font-size:30px}
+body.phone h1.game{font-size:2.3rem}
+body.phone .sub{font-size:1rem}
+body.phone .title .lead{font-size:.92rem}
+/* avatar studio: panel on the right, your avatar in view on the left */
+body.phone .studio .panel{width:min(440px,60vw);margin-right:calc(var(--sr) + 4px)}
+body.phone .studio .pick .lab{width:52px}
+body.phone .menu .col{display:grid;grid-template-columns:1fr 1fr}
+body.phone .menu .col .primary{grid-column:1 / -1}
+@media (max-height:360px){
+  body.touch #tbtns{transform:scale(.86)}
+  body.touch{--pad:clamp(96px,34vh,124px)}
+  body.phone #hud-level{max-height:40vh}
+  body.phone .pin{padding:12px 16px 14px}
+  body.phone h1.game{font-size:2rem}
+  body.phone .title .lead{display:none}
+}
+@media (max-width:700px){body.touch #prompt{max-width:calc(100vw - var(--pad) - 250px)}}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.9)}}@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}}
 @keyframes bob{50%{transform:translateY(3px)}}@keyframes flash{0%{opacity:1}100%{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}

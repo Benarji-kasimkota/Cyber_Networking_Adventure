@@ -18,7 +18,8 @@ function defaultState() {
 }
 function freshLvl(id) { return { id, solved: {}, clues: [], revealed: {}, courier: {}, pads: {}, beacons: {}, talked: {}, locks: {}, mistakes: 0, hints: 0, light: 0, introDone: false }; }
 let S = defaultState();
-const F = { overlay: 0, dialog: false, started: false, sessionMs: 0, breakShown: false, fx: [], carryMesh: null };
+let TOUCH = false, PHONE = false; // set by setupTouch: touch controls, and a phone that plays in landscape only
+const F = { overlay: 0, dialog: false, started: false, rotBlock: false, sessionMs: 0, breakShown: false, fx: [], carryMesh: null };
 
 // ---------- save ----------
 // Three layers, newest wins: this device (localStorage), the page's live snapshot (claude.hot),
@@ -176,18 +177,21 @@ function promptFor(r) {
 function prompt(r) {
   if (HEADLESS) return;
   const p = $('prompt'), txt = promptFor(r);
+  if (TOUCH) touchAct(r, txt);
   if (!txt) { p.classList.remove('on'); return; }
-  p.innerHTML = `<kbd>Space</kbd> ${esc(txt)}`; p.classList.add('on');
+  p.innerHTML = TOUCH ? `<b>◆</b>${esc(txt)}` : `<kbd>Space</kbd> ${esc(txt)}`; p.classList.add('on');
 }
 function carrying() { const id = Object.keys(S.lvl.courier).find(k => S.lvl.courier[k] === 'carry'); return id ? entityById(id) : null; }
-function toggleGoals() { S.settings.goalsFold = !S.settings.goalsFold; hud(); save(); }
+function goalsFolded() { return S.settings.goalsFold != null ? !!S.settings.goalsFold : PHONE; } // phones start with the short goals line
+function toggleGoals() { S.settings.goalsFold = !goalsFolded(); hud(); save(); }
 function allRequiredDone() { return CORE.requiredOf(W.L).every(e => S.lvl.solved[e.id]); }
 function hud() {
   if (HEADLESS) return;
+  try { document.body.classList.toggle('muted', !!S.settings.muted); } catch (e) { }
   if (!W.L || !S.lvl || !F.started) { F.hudHtml = ''; ['hud-level', 'hud-stats', 'hud-abil'].forEach(id => ($(id).innerHTML = '')); return; } // title screen, studio before level 1
   const L = W.L, req = CORE.requiredOf(L), opt = CORE.objectivesOf(L).filter(e => e.required === false);
   const done = req.filter(e => S.lvl.solved[e.id]).length;
-  const fold = !!S.settings.goalsFold, ready = allRequiredDone();
+  const fold = goalsFolded(), ready = allRequiredDone();
   const left = req.filter(e => !S.lvl.solved[e.id]), optLeft = opt.filter(e => !S.lvl.solved[e.id]);
   const doneN = done + opt.filter(e => S.lvl.solved[e.id]).length;
   // finished goals fold into one line, so the panel shrinks as the level goes on
@@ -209,6 +213,7 @@ function hud() {
     const cd = a === 'dash' ? W.dashCd : a === 'sight' ? 0 : W.cd[a];
     return `<div class="ab ${a === 'sight' && W.sight ? 'act' : ''} ${cd > 0 ? 'cd' : ''}"><kbd>${ABILITY_KEYS[a]}</kbd>${ABILITY_INFO[a].name}</div>`;
   }).join('') + `<div class="ab dim"><kbd>Tab</kbd>Satchel</div><div class="ab dim"><kbd>H</kbd>Help</div>`;
+  if (TOUCH) touchHud();
 }
 
 // ---------- particles & screen effects ----------
@@ -258,7 +263,7 @@ function say(s, t) {
     F.dialog = true; clearKeys();
     const box = $('dlg'); box.classList.add('on');
     const full = CORE.fmt(t, S);
-    box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div><div class="more">Space ▸</div>`;
+    box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div><div class="more">${TOUCH ? 'Tap' : 'Space'} ▸</div>`;
     const tx = box.querySelector('.txt');
     let i = 0, done = false;
     const tick = setInterval(() => { i += 2; tx.textContent = full.slice(0, i); if (i >= full.length) { clearInterval(tick); done = true; } }, 14);
@@ -366,7 +371,7 @@ async function interact(r) {
     } else if (r.type === 'vault') {
       if (!allRequiredDone()) {
         const left = CORE.requiredOf(W.L).filter(x => !lv.solved[x.id]).length;
-        await say('Mira', `The seal will not open yet. ${left} trial${left > 1 ? 's' : ''} still wait. Press T to trace the way, if you can.`);
+        await say('Mira', `The seal will not open yet. ${left} trial${left > 1 ? 's' : ''} still wait. ${TOUCH ? 'Tap Trace' : 'Press T'} to trace the way, if you can.`);
       } else await openVault();
     }
   } finally { busy = false; W.near = null; }
@@ -392,7 +397,7 @@ function completeObjective(e) {
   const pos = e.x != null ? [e.x, e.z] : e.points ? e.points[e.points.length - 1] : [W.px, W.pz];
   burst(pos[0], 2.2, pos[1], 22);
   if (e.give) giveClue(e.give);
-  if (allRequiredDone()) { vaultReady(true); setTimeout(() => toast(`Every trial is done! ${W.L.vault.title} is ready. Follow the gold marker, or press T.`, 'big'), 600); }
+  if (allRequiredDone()) { vaultReady(true); setTimeout(() => toast(`Every trial is done! ${W.L.vault.title} is ready. Follow the gold marker, or ${TOUCH ? 'tap Trace' : 'press T'}.`, 'big'), 600); }
   else toast(`Trial complete: ${e.objective || e.label}`, 'good');
   if (e.learn && (e.type === 'pads' || e.type === 'beacons' || e.type === 'courier' || e.type === 'npc')) learnCard(e.learn);
   hud(); save();
@@ -496,7 +501,7 @@ function openLock(i) {
 }
 function satchelHTML() {
   const cl = S.lvl.clues.map(clueDef).filter(Boolean);
-  if (!cl.length) return '<p class="muted">No clues yet. Explore, talk to people, and try Echo (Q) or Cipher Sight (R) when you have them.</p>';
+  if (!cl.length) return '<p class="muted">No clues yet. Explore, talk to people, and try ' + (TOUCH ? 'Echo or Cipher Sight' : 'Echo (Q) or Cipher Sight (R)') + ' when you have them.</p>';
   return cl.map(c => `<div class="clue"><b>${T(c.title)}</b><p>${T(c.text)}</p></div>`).join('');
 }
 function starsFor(lv) { const m = lv.mistakes + lv.hints * 2; return m <= 1 && !lv.hints ? 3 : m <= 4 ? 2 : 1; }
@@ -560,6 +565,7 @@ function creditsHTML() {
 // ---------- level start ----------
 async function startLevel(id, resume) {
   const L = levelById(id); if (!L) return;
+  goLandscape(); // phones: full screen, turned sideways, as play begins
   S.level = id; S.maxLevel = Math.max(S.maxLevel, id);
   if (!resume || !S.lvl || S.lvl.id !== id) S.lvl = freshLvl(id);
   closeAll();
@@ -653,7 +659,7 @@ function studio(isNew) {
       ${opt(AVATARS, S.avatar.body, AV_UNLOCK, 'body', 'Body')}
       <div class="pick"><span class="lab">Colour</span>${SHADES.map(s => `<button class="sw ${S.avatar.shade === s.id ? 'sel' : ''}" data-k="shade" data-v="${s.id}" title="${s.name}" style="background:#${s.robe.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
       ${opt(HATS, S.avatar.hat, HAT_UNLOCK, 'hat', 'Hat')}${opt(MARKS, S.avatar.mark, MARK_UNLOCK, 'mark', 'Mark')}
-      <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. Press C in the field to come back here.</p>
+      <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. ${TOUCH ? 'Tap the person button at the top' : 'Press C in the field'} to come back here.</p>
       <div class="row"><button class="btn primary" data-a="go">${isNew ? 'Set out' : 'Done'}</button></div>`;
     P.el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { sfx('click'); const k = b.dataset.k; S.avatar[k] = k === 'shade' ? +b.dataset.v : b.dataset.v; rebuildAvatar(); draw(); }));
     const inp = P.el.querySelector('#pname'); inp.oninput = () => { S.name = inp.value.trim() || 'Kai'; save(); };
@@ -677,6 +683,18 @@ function levelSelect() {
 function helpPanel() {
   if (HEADLESS) return;
   const ab = Object.keys(ABILITY_KEYS).map(a => `<tr class="${W.L && hasAbility(a) ? '' : 'lock'}"><td><kbd>${ABILITY_KEYS[a]}</kbd></td><td><b>${ABILITY_INFO[a].name}</b> ${esc(ABILITY_INFO[a].what)}${W.L && hasAbility(a) ? '' : ` <i>(level ${UNLOCK_AT[a]})</i>`}</td></tr>`).join('');
+  if (TOUCH) {
+    const tab = Object.keys(ABILITY_KEYS).map(a => `<tr class="${W.L && hasAbility(a) ? '' : 'lock'}"><td><b>${ABILITY_INFO[a].name}</b></td><td>${esc(ABILITY_INFO[a].what)}${W.L && hasAbility(a) ? '' : ` <i>(level ${UNLOCK_AT[a]})</i>`}</td></tr>`).join('');
+    openPanel(`<div class="kicker">How to play</div><h2>Touch controls</h2><table class="keys">
+    <tr><td><b>Left thumb</b></td><td>Touch anywhere on the left side and slide to walk</td></tr>
+    <tr><td><b>◆ Act</b></td><td>Talk, pick up, begin a trial, open the vault. You can also tap the pink hint at the bottom.</td></tr>
+    <tr><td><b>Right side</b></td><td>Drag to turn the camera · pinch with two fingers to zoom</td></tr>
+    <tr><td><b>Top buttons</b></td><td>Menu · Satchel and Codex · Avatar studio · Sound on or off</td></tr>
+    <tr><td><b>Goals</b></td><td>Tap the level title at the top left to show or hide the goals</td></tr>${tab}</table>
+    <h3>How a level works</h3><p>Finish the glowing trials (gold diamonds), gather clues, then solve the escape room at the vault. Lotus seeds buy hints. Hazards cost signal bars, but you never lose progress.</p>
+    <p>Your choices with people change the ending. There are four. On a phone, Netweaver plays in landscape.</p>`, { cls: 'help', wide: true });
+    return;
+  }
   openPanel(`<div class="kicker">How to play</div><h2>Controls</h2><table class="keys">
     <tr><td><kbd>↑ ↓ ← →</kbd> or <kbd>WASD</kbd></td><td>Walk. Up moves away from the camera.</td></tr>
     <tr><td><kbd>Space</kbd></td><td>Talk, pick up, begin a trial, open the vault</td></tr>
@@ -748,7 +766,7 @@ function codexPanel(tab) {
 if (!HEADLESS) window.addEventListener('keydown', e => {
   audioInit();
   const typing = !!(e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName));
-  if (e.code === 'KeyM' && !typing) { S.settings.muted = !S.settings.muted; applyVolumes(); save(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
+  if (e.code === 'KeyM' && !typing) { S.settings.muted = !S.settings.muted; applyVolumes(); save(); hud(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
   if (!FLOW.playing()) {
     if (e.code === 'Tab' && F.overlay && !typing && topPanel() && topPanel().classList.contains('codex')) { e.preventDefault(); topPanel()._close(); }
     // Esc with focus outside the panel (e.g. on the page body) still closes the top panel
@@ -762,28 +780,125 @@ if (!HEADLESS) window.addEventListener('keydown', e => {
   else if (e.code === 'KeyG') { toggleGoals(); }
 });
 
-// ---------- touch controls ----------
+// ---------- touch controls (phones and tablets) ----------
+// Left side: a floating stick that appears under your thumb. Right side: a big Act button with the
+// abilities around it, and drag to turn the camera (pinch to zoom, in the world code). Top right: menu,
+// satchel, avatar studio and sound. Phones play in landscape only: on Start the game asks for full
+// screen and locks the screen sideways where the browser allows it (Android); elsewhere (iPhone, or
+// when the lock is refused) a "turn your phone" screen covers the game while it is held upright.
+function wantsTouch() {
+  const q = /[?&](touch|mobile)=1\b/.test(location.search);
+  let coarse = false; try { coarse = matchMedia('(pointer: coarse)').matches; } catch (e) { }
+  return q || (coarse && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
+}
+function isPhone() {
+  if (/[?&]mobile=1\b/.test(location.search)) return true;
+  const sw = (screen && screen.width) || innerWidth, sh = (screen && screen.height) || innerHeight;
+  return Math.min(sw, sh) <= 600 || Math.min(innerWidth, innerHeight) <= 500;
+}
+function inFullscreen() { return !!(document.fullscreenElement || document.webkitFullscreenElement); }
+async function goLandscape() {
+  if (HEADLESS || !PHONE) return;
+  const el = document.documentElement;
+  try {
+    if (!inFullscreen()) {
+      if (el.requestFullscreen) await el.requestFullscreen({ navigationUI: 'hide' });
+      else if (el.webkitRequestFullscreen) el.webkitRequestFullscreen();
+    }
+  } catch (e) { /* not allowed here (iPhone, or inside a frame): the rotate screen does the job */ }
+  try { if (screen.orientation && screen.orientation.lock) await screen.orientation.lock('landscape'); } catch (e) { }
+  setTimeout(checkOrient, 300);
+}
+function checkOrient() {
+  if (!PHONE) return;
+  const portrait = innerHeight > innerWidth;
+  document.body.classList.toggle('portrait', portrait);
+  const was = F.rotBlock; F.rotBlock = portrait;
+  if (portrait && !was) { W.touch = null; clearKeys(); }
+  resize();
+}
+const ACT_VERB = { npc: 'Talk', station: 'Begin', clue: 'Take', courier: 'Take', sign: 'Read', vault: 'Enter' };
+function touchAct(r, txt) {
+  const b = document.querySelector('#tbtns [data-b=act]'); if (!b) return;
+  let v = r ? ACT_VERB[r.type] || 'Act' : 'Act';
+  if (r && r.type === 'npc' && /^Deliver/.test(txt)) v = 'Give';
+  if (r && r.type === 'station' && S.lvl && S.lvl.solved[r.e.id]) v = 'Review';
+  if (r && r.type === 'vault' && !allRequiredDone()) v = 'Look';
+  b.querySelector('span').textContent = v;
+  b.classList.toggle('idle', !txt); b.classList.toggle('ready', !!txt);
+}
+function touchHud() {
+  document.querySelectorAll('#tbtns [data-b]').forEach(b => {
+    const a = b.dataset.b; if (a === 'act') return;
+    const has = !!W.L && hasAbility(a);
+    b.hidden = !has; if (!has) return;
+    const cd = a === 'dash' ? W.dashCd : a === 'sight' ? 0 : W.cd[a];
+    b.classList.toggle('cd', cd > 0); b.classList.toggle('on', a === 'sight' && !!W.sight);
+  });
+}
 function setupTouch() {
-  if (HEADLESS || !('ontouchstart' in window || navigator.maxTouchPoints > 0)) return;
-  document.body.classList.add('touch');
-  const pad = $('tpad'), knob = pad.querySelector('i');
-  let id = null, cx = 0, cy = 0;
-  pad.addEventListener('pointerdown', e => { id = e.pointerId; const r = pad.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; pad.setPointerCapture(id); move(e); });
-  const move = e => { if (e.pointerId !== id) return; let dx = (e.clientX - cx) / 50, dy = (e.clientY - cy) / 50; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; } W.touch = { x: dx, y: -dy }; knob.style.transform = `translate(${dx * 34}px,${dy * 34}px)`; };
-  pad.addEventListener('pointermove', move);
-  const end = () => { id = null; W.touch = null; knob.style.transform = ''; };
-  pad.addEventListener('pointerup', end); pad.addEventListener('pointercancel', end);
-  document.querySelectorAll('#tbtns [data-b]').forEach(b => b.addEventListener('pointerdown', ev => {
-    ev.preventDefault(); audioInit(); if (!FLOW.playing()) return;
-    const k = b.dataset.b;
-    if (k === 'act') interactNear(); else if (k === 'menu') menuPanel(); else if (k === 'bag') codexPanel(); else ability(k);
+  if (HEADLESS || !wantsTouch()) return;
+  TOUCH = true; PHONE = isPhone();
+  document.body.classList.add('touch'); if (PHONE) document.body.classList.add('phone');
+  const pad = $('tpad'), knob = pad.querySelector('i'), zone = $('tzone');
+  let id = null, cx = 0, cy = 0, R = 50;
+  const move = e => {
+    if (e.pointerId !== id) return;
+    let dx = (e.clientX - cx) / R, dy = (e.clientY - cy) / R; const m = Math.hypot(dx, dy); if (m > 1) { dx /= m; dy /= m; }
+    W.touch = FLOW.playing() ? { x: dx, y: -dy } : null; knob.style.transform = `translate(${dx * R * 0.72}px,${dy * R * 0.72}px)`;
+  };
+  const end = e => { if (e && e.pointerId !== id) return; id = null; W.touch = null; knob.style.transform = ''; pad.classList.remove('on'); pad.style.left = pad.style.bottom = ''; };
+  zone.addEventListener('pointerdown', e => {
+    if (id != null) return; audioInit(); e.preventDefault();
+    id = e.pointerId; try { zone.setPointerCapture(id); } catch (er) { }
+    const size = pad.offsetWidth || 120; R = size * 0.42;
+    // the stick's centre goes under the thumb, kept fully on screen
+    cx = Math.max(size / 2 + 4, Math.min(innerWidth - size / 2 - 4, e.clientX)); cy = Math.max(size / 2 + 4, Math.min(innerHeight - size / 2 - 4, e.clientY));
+    pad.style.left = (cx - size / 2) + 'px'; pad.style.bottom = (innerHeight - cy - size / 2) + 'px'; pad.classList.add('on');
+    move(e);
+  });
+  zone.addEventListener('pointermove', move);
+  zone.addEventListener('pointerup', end); zone.addEventListener('pointercancel', end); zone.addEventListener('lostpointercapture', end);
+  const press = (b, f) => b.addEventListener('pointerdown', ev => {
+    ev.preventDefault(); ev.stopPropagation(); audioInit(); b.classList.add('press'); setTimeout(() => b.classList.remove('press'), 120); f();
+  });
+  document.querySelectorAll('#tbtns [data-b]').forEach(b => press(b, () => {
+    if (!FLOW.playing()) return;
+    const k = b.dataset.b; if (k === 'act') interactNear(); else ability(k);
   }));
+  document.querySelectorAll('#ttop [data-b]').forEach(b => press(b, () => {
+    const k = b.dataset.b;
+    if (k === 'mute') { S.settings.muted = !S.settings.muted; applyVolumes(); save(); hud(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
+    if (!FLOW.playing()) return;
+    if (k === 'menu') menuPanel(); else if (k === 'bag') codexPanel(); else if (k === 'ava') studio(false);
+  }));
+  $('prompt').addEventListener('click', () => { if (FLOW.playing()) interactNear(); });
+  $('rot-go').addEventListener('click', () => { audioInit(); goLandscape(); });
+  // iPhone Safari cannot go full screen or lock the screen: there the button would do nothing, so it hides
+  const el = document.documentElement;
+  if (!el.requestFullscreen && !el.webkitRequestFullscreen) $('rot-go').hidden = true;
+  if (PHONE) {
+    addEventListener('resize', checkOrient);
+    try { screen.orientation && screen.orientation.addEventListener('change', checkOrient); } catch (e) { }
+    addEventListener('orientationchange', () => setTimeout(checkOrient, 200));
+    document.addEventListener('fullscreenchange', () => setTimeout(checkOrient, 200));
+    checkOrient();
+  }
+  touchAct(null, '');
+}
+let uiOpen = null;
+function touchFrame() { // hide the thumb controls while a panel or dialogue is up
+  if (!TOUCH) return;
+  const o = !FLOW.playing();
+  if (o !== uiOpen) { uiOpen = o; document.body.classList.toggle('ui-open', o); if (o) { W.touch = null; } }
+  const full = !!(F.overlay && topPanel() && !topPanel().classList.contains('studio'));
+  document.body.classList.toggle('fullui', full);
 }
 function interactNear() { if (W.near) interact(W.near); }
 
 // ---------- FLOW: the hooks the world calls ----------
 const FLOW = {
-  playing: () => F.started && !F.overlay && !F.dialog && !busy,
+  playing: () => F.started && !F.overlay && !F.dialog && !busy && !F.rotBlock,
   toast, hud, completeObjective, save, burst, flash, signalLost, prompt, interact, tickFx
 };
 
@@ -797,7 +912,7 @@ let last = 0;
 function frame(t) {
   requestAnimationFrame(frame); // first, so one bad frame cannot freeze the game for good
   const dt = Math.min(0.05, (t - last) / 1000 || 0.016); last = t;
-  step(dt);
+  step(dt); touchFrame();
   if (renderer) renderer.render(scene, camera);
 }
 function boot(data) {
