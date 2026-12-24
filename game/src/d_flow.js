@@ -4,8 +4,21 @@ const SAVE_KEY = 'indrajala-save-v1';
 const AUTO = !!window.__AUTO; // headless test mode: dialogue resolves instantly
 const $ = id => document.getElementById(id);
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const T = s => esc(CORE.fmt(s, S));
-const fmt = s => CORE.fmt(s, S);
+const fmt = s => keyless(CORE.fmt(s, S));
+const T = s => esc(fmt(s));
+// On touch screens the story must not name keyboard keys: these lines are rewritten for thumbs.
+const KEY_ABILITY = { Q: 'Echo', T: 'Trace', R: 'Sight', E: 'Ward' };
+function keyless(t) {
+  if (!TOUCH || typeof t !== 'string') return t;
+  return t
+    .replace('Shift = Dash. Space = talk. Tab = Satchel. C = change your look. H = help.', 'The big Act button talks and uses things, Dash is beside it. Satchel and Menu are at the top right; the Menu changes your look and has help.')
+    .replace(/Arrow keys to walk/g, 'Slide your left thumb to walk')
+    .replace(/Space to talk or use things/g, 'Tap the big Act button to talk or use things')
+    .replace(/Hold Shift to (Dash|zoom)/g, (m, w) => w === 'Dash' ? 'Tap Dash to race' : 'Tap Dash to zoom')
+    .replace(/\b([Pp])ress Tab\b/g, (m, p) => (p === 'P' ? 'T' : 't') + 'ap the Satchel button at the top right')
+    .replace(/\b([Pp])ress ([QTRE])(?: (?:to|for) (?:Echo|ECHO|Trace)\b)?/g, (m, p, k) => (p === 'P' ? 'T' : 't') + 'ap ' + KEY_ABILITY[k])
+    .replace(/ \((?:Shift|Tab|[QTREMCH])\)/g, '');
+}
 const ACTS = [null, { name: 'Act I · The Silent Villages', guildNote: 'Learn how the Net is woven' }, { name: 'Act II · The Guarded Roads', guildNote: 'Learn to keep the Net safe' }, { name: 'Act III · The Coil of Silence', guildNote: 'Face Hush with every tool you have' }];
 const GUILD_COLOR = { Conch: '#ef476f', Lotus: '#ff5d8f', Peacock: '#118ab2', Banyan: '#2a9d8f', Monsoon: '#3a86ff', Garuda: '#fb8500' };
 const RANKS = [[0, 'Lamp-lighter'], [150, 'Knot-tier'], [400, 'Link runner'], [800, 'Packet pilgrim'], [1300, 'Route sage'], [2000, 'Net guardian'], [2800, 'Jewel weaver']];
@@ -159,7 +172,7 @@ function countChoices(L) {
 // ---------- toasts, prompt, hud ----------
 function toast(msg, kind) {
   if (HEADLESS) { F.lastToast = msg; return; }
-  const t = document.createElement('div'); t.className = 'toast' + (kind ? ' ' + kind : ''); t.textContent = CORE.fmt(msg, S);
+  const t = document.createElement('div'); t.className = 'toast' + (kind ? ' ' + kind : ''); t.textContent = fmt(msg);
   $('toasts').appendChild(t); setTimeout(() => t.classList.add('out'), 3200); setTimeout(() => t.remove(), 3800);
   while ($('toasts').children.length > 4) $('toasts').firstChild.remove();
 }
@@ -251,6 +264,7 @@ function openPanel(html, opt) {
   wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && opt.closable !== false) { e.stopPropagation(); close(); } });
   wrap._close = close; wrap._closable = opt.closable !== false;
   const pan = wrap.querySelector('.panel'); pan.tabIndex = -1;
+  if (TOUCH) { wrap.style.pointerEvents = 'none'; setTimeout(() => { wrap.style.pointerEvents = ''; }, 350); } // the tap that opened it must not also press a button in it
   setTimeout(() => { if (closed) return; const f = wrap.querySelector('[autofocus]') || wrap.querySelector('.primary') || wrap.querySelector('button:not(.x)') || pan; try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } pan.scrollTop = 0; }, 30); // in that order, not document order
   return { el: wrap.querySelector('.pin'), close, wrap };
 }
@@ -262,7 +276,7 @@ function say(s, t) {
   return new Promise(res => {
     F.dialog = true; clearKeys();
     const box = $('dlg'); box.classList.add('on');
-    const full = CORE.fmt(t, S);
+    const full = fmt(t);
     box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div>${TOUCH ? '<button class="dnext" type="button">Next ▸</button>' : '<div class="more">Space ▸</div>'}`;
     const tx = box.querySelector('.txt');
     let i = 0, done = false;
@@ -715,7 +729,7 @@ function settingsPanel() {
     <label class="sl">Main volume <input type="range" id="s-master" min="0" max="1" step="0.05" value="${st.master}"></label>
     <label class="sl">Music: drone, tanpura and bells <input type="range" id="s-music" min="0" max="1" step="0.05" value="${st.music}"></label>
     <label class="sl">Effects: chimes and temple bells <input type="range" id="s-sfx" min="0" max="1" step="0.05" value="${st.sfx}"></label>
-    <label class="tg"><input type="checkbox" id="s-muted" ${st.muted ? 'checked' : ''}> Mute everything (M)</label>
+    <label class="tg"><input type="checkbox" id="s-muted" ${st.muted ? 'checked' : ''}> Mute everything${TOUCH ? '' : ' (M)'}</label>
     <label class="tg"><input type="checkbox" id="s-pulse" ${st.pulse ? 'checked' : ''}> Soft stereo hum under puzzles (best with headphones)</label>
     <label class="tg"><input type="checkbox" id="s-reduce" ${st.reduce ? 'checked' : ''}> Fewer sparkles and effects</label>
     <div class="row"><button class="btn primary" data-a="ok">Done</button></div>`, { cls: 'settings' });
@@ -850,8 +864,11 @@ function touchHud() {
 function setupTouch(force) {
   if (HEADLESS || TOUCH) return;
   if (!force && !wantsTouch()) {
-    // a keyboard device that turns out to be touched (a tablet with an odd browser): switch to thumb controls then
-    addEventListener('touchstart', function first() { removeEventListener('touchstart', first, true); if (!TOUCH) { setupTouch(true); hud(); } }, { capture: true, passive: true });
+    if (/[?&](keys|desktop)=1\b/.test(location.search)) return;
+    let fine = false; try { fine = matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { }
+    if (fine) return; // a touchscreen laptop keeps its keyboard layout
+    // a device that hid that it is touch-first: switch to thumb controls on its first touch
+    addEventListener('touchstart', function first() { removeEventListener('touchstart', first, true); if (!TOUCH) { setupTouch(true); hud(); prompt(W.near); } }, { capture: true, passive: true });
     return;
   }
   TOUCH = true; PHONE = isPhone();
@@ -866,6 +883,7 @@ function setupTouch(force) {
   const end = e => { if (e && e.pointerId !== id) return; id = null; W.touch = null; knob.style.transform = ''; pad.classList.remove('on'); pad.style.left = pad.style.bottom = ''; };
   zone.addEventListener('pointerdown', e => {
     if (id != null) return; audioInit(); e.preventDefault();
+    if (W.L && !goalsFolded()) { S.settings.goalsFold = true; hud(); } // walking tucks an open goals list away
     id = e.pointerId; try { zone.setPointerCapture(id); } catch (er) { }
     const size = pad.offsetWidth || 120; R = size * 0.42;
     // the stick's centre goes under the thumb, kept fully on screen
