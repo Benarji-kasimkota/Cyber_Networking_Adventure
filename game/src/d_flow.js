@@ -251,7 +251,7 @@ function openPanel(html, opt) {
   wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && opt.closable !== false) { e.stopPropagation(); close(); } });
   wrap._close = close; wrap._closable = opt.closable !== false;
   const pan = wrap.querySelector('.panel'); pan.tabIndex = -1;
-  setTimeout(() => { if (closed) return; const f = wrap.querySelector('[autofocus]') || wrap.querySelector('.primary') || wrap.querySelector('button:not(.x)') || pan; f.focus(); }, 30); // in that order, not document order
+  setTimeout(() => { if (closed) return; const f = wrap.querySelector('[autofocus]') || wrap.querySelector('.primary') || wrap.querySelector('button:not(.x)') || pan; try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } pan.scrollTop = 0; }, 30); // in that order, not document order
   return { el: wrap.querySelector('.pin'), close, wrap };
 }
 function topPanel() { const o = $('overlays'); return o && o.lastElementChild; }
@@ -263,7 +263,7 @@ function say(s, t) {
     F.dialog = true; clearKeys();
     const box = $('dlg'); box.classList.add('on');
     const full = CORE.fmt(t, S);
-    box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div><div class="more">${TOUCH ? 'Tap' : 'Space'} ▸</div>`;
+    box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div>${TOUCH ? '<button class="dnext" type="button">Next ▸</button>' : '<div class="more">Space ▸</div>'}`;
     const tx = box.querySelector('.txt');
     let i = 0, done = false;
     const tick = setInterval(() => { i += 2; tx.textContent = full.slice(0, i); if (i >= full.length) { clearInterval(tick); done = true; } }, 14);
@@ -659,7 +659,7 @@ function studio(isNew) {
       ${opt(AVATARS, S.avatar.body, AV_UNLOCK, 'body', 'Body')}
       <div class="pick"><span class="lab">Colour</span>${SHADES.map(s => `<button class="sw ${S.avatar.shade === s.id ? 'sel' : ''}" data-k="shade" data-v="${s.id}" title="${s.name}" style="background:#${s.robe.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
       ${opt(HATS, S.avatar.hat, HAT_UNLOCK, 'hat', 'Hat')}${opt(MARKS, S.avatar.mark, MARK_UNLOCK, 'mark', 'Mark')}
-      <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. ${TOUCH ? 'Tap the person button at the top' : 'Press C in the field'} to come back here.</p>
+      <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. ${TOUCH ? 'Open the menu at the top right' : 'Press C in the field'} to come back here.</p>
       <div class="row"><button class="btn primary" data-a="go">${isNew ? 'Set out' : 'Done'}</button></div>`;
     P.el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { sfx('click'); const k = b.dataset.k; S.avatar[k] = k === 'shade' ? +b.dataset.v : b.dataset.v; rebuildAvatar(); draw(); }));
     const inp = P.el.querySelector('#pname'); inp.oninput = () => { S.name = inp.value.trim() || 'Kai'; save(); };
@@ -687,9 +687,11 @@ function helpPanel() {
     const tab = Object.keys(ABILITY_KEYS).map(a => `<tr class="${W.L && hasAbility(a) ? '' : 'lock'}"><td><b>${ABILITY_INFO[a].name}</b></td><td>${esc(ABILITY_INFO[a].what)}${W.L && hasAbility(a) ? '' : ` <i>(level ${UNLOCK_AT[a]})</i>`}</td></tr>`).join('');
     openPanel(`<div class="kicker">How to play</div><h2>Touch controls</h2><table class="keys">
     <tr><td><b>Left thumb</b></td><td>Touch anywhere on the left side and slide to walk</td></tr>
-    <tr><td><b>◆ Act</b></td><td>Talk, pick up, begin a trial, open the vault. You can also tap the pink hint at the bottom.</td></tr>
+    <tr><td><b>◆ Act</b></td><td>The big button at the bottom right. It shows what it will do: Talk, Take, Begin, Read or Enter. The line above it names who or what.</td></tr>
     <tr><td><b>Right side</b></td><td>Drag to turn the camera · pinch with two fingers to zoom</td></tr>
-    <tr><td><b>Top buttons</b></td><td>Menu · Satchel and Codex · Avatar studio · Sound on or off</td></tr>
+    <tr><td><b>Abilities</b></td><td>Dash sits next to Act, Trace above it, the rest around them. A ring fills while one recharges.</td></tr>
+    <tr><td><b>Top right</b></td><td>Satchel and Codex · Menu (avatar studio, sound on or off, settings, levels)</td></tr>
+    <tr><td><b>Story</b></td><td>Tap Next, or anywhere on the words, to go on</td></tr>
     <tr><td><b>Goals</b></td><td>Tap the level title at the top left to show or hide the goals</td></tr>${tab}</table>
     <h3>How a level works</h3><p>Finish the glowing trials (gold diamonds), gather clues, then solve the escape room at the vault. Lotus seeds buy hints. Hazards cost signal bars, but you never lose progress.</p>
     <p>Your choices with people change the ending. There are four. On a phone, Netweaver plays in landscape.</p>`, { cls: 'help', wide: true });
@@ -730,12 +732,15 @@ function menuPanel() {
     <button class="btn primary" data-a="res">Resume</button><button class="btn ghost" data-a="codex">Satchel and Codex</button>
     <button class="btn ghost" data-a="ava">Avatar studio</button><button class="btn ghost" data-a="set">Sound and settings</button>
     <button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="sel">Choose a level</button>
+    ${TOUCH ? `<button class="btn ghost" data-a="mute">${S.settings.muted ? 'Sound: off' : 'Sound: on'}</button>` : ''}
     <button class="btn ghost" data-a="restart">Restart this level</button><button class="btn ghost" data-a="title">Title screen</button></div>`, { cls: 'menu' });
   const on = (a, f) => (P.el.querySelector(`[data-a=${a}]`).onclick = () => { sfx('click'); f(); });
   on('res', () => P.close()); on('codex', () => codexPanel()); on('ava', () => studio(false)); on('set', () => settingsPanel());
   on('help', () => helpPanel()); on('sel', () => { P.close(); levelSelect(); });
   on('restart', () => { P.close(); S.lvl = null; startLevel(W.L.id); });
   on('title', () => { P.close(); titleScreen(); });
+  const mb = P.el.querySelector('[data-a=mute]');
+  if (mb) mb.onclick = () => { S.settings.muted = !S.settings.muted; audioInit(); applyVolumes(); save(); hud(); mb.textContent = S.settings.muted ? 'Sound: off' : 'Sound: on'; sfx('click'); };
 }
 function codexPanel(tab) {
   if (HEADLESS) return;
@@ -788,8 +793,12 @@ if (!HEADLESS) window.addEventListener('keydown', e => {
 // when the lock is refused) a "turn your phone" screen covers the game while it is held upright.
 function wantsTouch() {
   const q = /[?&](touch|mobile)=1\b/.test(location.search);
-  let coarse = false; try { coarse = matchMedia('(pointer: coarse)').matches; } catch (e) { }
-  return q || (coarse && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
+  if (/[?&](keys|desktop)=1\b/.test(location.search)) return false;
+  const mq = m => { try { return matchMedia(m).matches; } catch (e) { return false; } };
+  const touchy = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const mobileUA = !!(navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  // a phone or tablet: the main pointer is a finger and nothing hovers. A touchscreen laptop keeps the keyboard layout.
+  return q || (touchy && (mq('(pointer: coarse)') || mq('(hover: none)') || mobileUA));
 }
 function isPhone() {
   if (/[?&]mobile=1\b/.test(location.search)) return true;
@@ -827,17 +836,24 @@ function touchAct(r, txt) {
   b.querySelector('span').textContent = v;
   b.classList.toggle('idle', !txt); b.classList.toggle('ready', !!txt);
 }
+const CD_MAX = { dash: 0.9, echo: 2.5, trace: 3, ward: 8 };
 function touchHud() {
   document.querySelectorAll('#tbtns [data-b]').forEach(b => {
     const a = b.dataset.b; if (a === 'act') return;
     const has = !!W.L && hasAbility(a);
     b.hidden = !has; if (!has) return;
-    const cd = a === 'dash' ? W.dashCd : a === 'sight' ? 0 : W.cd[a];
+    const cd = a === 'dash' ? W.dashCd : a === 'sight' ? 0 : (W.cd[a] || 0);
     b.classList.toggle('cd', cd > 0); b.classList.toggle('on', a === 'sight' && !!W.sight);
+    if (cd > 0) b.style.setProperty('--cdp', (1 - Math.min(1, cd / (CD_MAX[a] || 1))).toFixed(3));
   });
 }
-function setupTouch() {
-  if (HEADLESS || !wantsTouch()) return;
+function setupTouch(force) {
+  if (HEADLESS || TOUCH) return;
+  if (!force && !wantsTouch()) {
+    // a keyboard device that turns out to be touched (a tablet with an odd browser): switch to thumb controls then
+    addEventListener('touchstart', function first() { removeEventListener('touchstart', first, true); if (!TOUCH) { setupTouch(true); hud(); } }, { capture: true, passive: true });
+    return;
+  }
   TOUCH = true; PHONE = isPhone();
   document.body.classList.add('touch'); if (PHONE) document.body.classList.add('phone');
   const pad = $('tpad'), knob = pad.querySelector('i'), zone = $('tzone');
@@ -868,11 +884,9 @@ function setupTouch() {
   }));
   document.querySelectorAll('#ttop [data-b]').forEach(b => press(b, () => {
     const k = b.dataset.b;
-    if (k === 'mute') { S.settings.muted = !S.settings.muted; applyVolumes(); save(); hud(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
     if (!FLOW.playing()) return;
-    if (k === 'menu') menuPanel(); else if (k === 'bag') codexPanel(); else if (k === 'ava') studio(false);
+    if (k === 'menu') menuPanel(); else if (k === 'bag') codexPanel();
   }));
-  $('prompt').addEventListener('click', () => { if (FLOW.playing()) interactNear(); });
   $('rot-go').addEventListener('click', () => { audioInit(); goLandscape(); });
   // iPhone Safari cannot go full screen or lock the screen: there the button would do nothing, so it hides
   const el = document.documentElement;
@@ -893,6 +907,7 @@ function touchFrame() { // hide the thumb controls while a panel or dialogue is 
   if (o !== uiOpen) { uiOpen = o; document.body.classList.toggle('ui-open', o); if (o) { W.touch = null; } }
   const full = !!(F.overlay && topPanel() && !topPanel().classList.contains('studio'));
   document.body.classList.toggle('fullui', full);
+  if (!o && W.L) touchHud();
 }
 function interactNear() { if (W.near) interact(W.near); }
 

@@ -164,49 +164,59 @@ table.keys tr.lock{opacity:.55}
 body.touch{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 body.touch input{-webkit-user-select:text;user-select:text}
 body.touch{--sl:env(safe-area-inset-left,0px);--sr:env(safe-area-inset-right,0px);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px);--pad:clamp(104px,34vh,150px)}
-/* joystick: touch anywhere on the left side and the stick follows your thumb */
-body.touch #tzone{display:block;position:fixed;z-index:2;left:0;bottom:0;width:44vw;height:72vh;touch-action:none}
-body.touch #tpad{display:block;position:fixed;z-index:3;left:calc(var(--sl) + 18px);bottom:calc(var(--sb) + 16px);width:var(--pad);height:var(--pad);border-radius:50%;
+/* joystick: touch anywhere on the left side and the stick follows your thumb.
+   The zone starts under the goals card and stops well short of the action buttons. */
+body.touch #tzone{display:block;position:fixed;z-index:2;left:0;bottom:0;top:calc(var(--st) + 84px);width:42vw;touch-action:none}
+body.touch #tpad{display:block;position:fixed;z-index:3;left:calc(var(--sl) + 20px);bottom:calc(var(--sb) + 18px);width:var(--pad);height:var(--pad);border-radius:50%;
   background:radial-gradient(circle,rgba(255,255,255,.08),rgba(255,255,255,.22));border:3px solid rgba(255,255,255,.55);pointer-events:none;opacity:.55;transition:opacity .15s}
 body.touch #tpad.on{opacity:1;transition:none}
 body.touch #tpad i{position:absolute;left:50%;top:50%;width:42%;height:42%;margin:-21% 0 0 -21%;border-radius:50%;background:var(--accent);box-shadow:0 4px 12px rgba(0,0,0,.35),inset 0 -4px 0 rgba(0,0,0,.18)}
-/* action cluster: a big Act button and the abilities in an arc around it */
-body.touch #tbtns{display:block;position:fixed;z-index:3;right:calc(var(--sr) + 14px);bottom:calc(var(--sb) + 14px);width:200px;height:200px;pointer-events:none;transform-origin:100% 100%}
-#tbtns button{position:absolute;width:54px;height:54px;border-radius:50%;border:2px solid rgba(255,255,255,.35);background:rgba(43,29,58,.78);color:#fff;font:800 12px var(--font-display);touch-action:none;pointer-events:auto;padding:0;
-  box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .08s,opacity .2s,background .2s}
+/* action cluster, by priority: Act in the corner under the thumb, Dash beside it, Trace above it,
+   Echo between them, Sight and Ward on the outer arc. Slots stay fixed when an ability is still locked. */
+body.touch #tbtns{display:block;position:fixed;z-index:3;right:calc(var(--sr) + 16px);bottom:calc(var(--sb) + 16px);width:196px;height:190px;pointer-events:none}
+#tbtns button{position:absolute;width:46px;height:46px;border-radius:50%;border:2px solid rgba(255,255,255,.4);background:rgba(43,29,58,.8);color:#fff;font:800 12px var(--font-display);touch-action:none;pointer-events:auto;padding:0;
+  box-shadow:0 4px 12px rgba(0,0,0,.3);transition:transform .08s,opacity .2s,background .2s;--cdp:0}
 #tbtns button:active,#tbtns button.press{transform:scale(.9)}
 #tbtns button[hidden]{display:none}
-#tbtns button.cd{opacity:.45}
+#tbtns button.cd{opacity:.55;background:conic-gradient(rgba(255,255,255,.28) calc(var(--cdp) * 1turn),rgba(43,29,58,.8) 0)}
 #tbtns button.on{background:#7b2cbf;border-color:#fff}
-#tbtns button[data-b=act]{right:0;bottom:0;width:82px;height:82px;background:var(--accent);border:3px solid rgba(255,255,255,.75);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1}
-#tbtns button[data-b=act] b{font-size:20px;line-height:1}
-#tbtns button[data-b=act] span{font-size:13px;max-width:74px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px}
+#tbtns button[data-b=act]{right:0;bottom:0;width:76px;height:76px;background:var(--accent);border:3px solid rgba(255,255,255,.8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;line-height:1}
+#tbtns button[data-b=act] b{font-size:18px;line-height:1}
+#tbtns button[data-b=act] span{font-size:14px;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
 #tbtns button[data-b=act].idle{opacity:.6}
 #tbtns button[data-b=act].ready{animation:actpulse 1.4s ease-in-out infinite}
-#tbtns button[data-b=dash]{right:106px;bottom:14px}
-#tbtns button[data-b=echo]{right:84px;bottom:84px}
-#tbtns button[data-b=trace]{right:14px;bottom:106px}
-#tbtns button[data-b=sight]{right:146px;bottom:76px}
-#tbtns button[data-b=ward]{right:76px;bottom:146px}
+#tbtns button[data-b=dash]{right:86px;bottom:10px;width:56px;height:56px;font-size:13px}
+#tbtns button[data-b=trace]{right:12px;bottom:86px;width:52px;height:52px}
+#tbtns button[data-b=echo]{right:74px;bottom:74px;width:50px;height:50px}
+#tbtns button[data-b=sight]{right:146px;bottom:61px}
+#tbtns button[data-b=ward]{right:61px;bottom:141px}
 @keyframes actpulse{50%{box-shadow:0 0 0 7px rgba(255,255,255,.28),0 4px 12px rgba(0,0,0,.3)}}
-/* top-right buttons: menu, satchel, avatar, sound */
-body.touch #ttop{display:flex;gap:7px;position:fixed;z-index:4;top:calc(var(--st) + 8px);right:calc(var(--sr) + 10px)}
-#ttop button{width:42px;height:42px;border-radius:12px;border:none;background:rgba(255,250,242,.92);color:var(--ink);box-shadow:0 4px 14px rgba(30,10,60,.25);display:grid;place-items:center;padding:0;touch-action:manipulation}
+/* top bar, one row: goals card on the left; stats, Satchel and Menu on the right (Menu in the corner) */
+body.touch #ttop{display:flex;gap:8px;position:fixed;z-index:4;top:calc(var(--st) + 8px);right:calc(var(--sr) + 8px)}
+#ttop button{width:44px;height:44px;border-radius:12px;border:none;background:rgba(255,250,242,.92);color:var(--ink);box-shadow:0 4px 14px rgba(30,10,60,.25);display:grid;place-items:center;padding:0;touch-action:manipulation}
 #ttop svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
-#ttop button[data-b=mute] .m{display:none}
-body.muted #ttop button[data-b=mute] .m{display:inline}body.muted #ttop button[data-b=mute] .w{display:none}
 body.dark #ttop button{background:rgba(24,20,48,.86);color:var(--ink);box-shadow:0 6px 22px rgba(0,0,0,.45),0 0 0 1px rgba(160,140,255,.14)}
-body.touch #hud-stats{top:calc(var(--st) + 58px);right:calc(var(--sr) + 10px)}
+body.touch #hud-stats{top:calc(var(--st) + 14px);right:calc(var(--sr) + 114px)}
 body.touch #hud-abil{display:none}
 body.touch #hud-level{top:calc(var(--st) + 8px);left:calc(var(--sl) + 8px)}
-body.touch #prompt{pointer-events:auto;bottom:calc(var(--sb) + 16px);max-width:calc(100vw - var(--pad) - 290px);min-width:0}
-body.touch #prompt b{color:var(--glow);margin-right:4px}
+/* the hint becomes a caption above the action buttons: it names the target, the Act button does the act.
+   It never takes a tap, so it can never sit on the joystick or a button. */
+body.touch #prompt{pointer-events:none;left:auto;right:calc(var(--sr) + 16px);bottom:calc(var(--sb) + 214px);transform:translateY(10px);max-width:40vw;min-width:0;overflow:hidden;text-overflow:ellipsis;
+  font-size:13px;padding:6px 12px;line-height:20px}
+body.touch #prompt.on{transform:none}
+body.touch #prompt b{color:var(--glow);margin-right:5px}
 /* while a panel or dialogue is open, the game controls step aside */
-body.touch.ui-open #tzone,body.touch.ui-open #tpad,body.touch.ui-open #tbtns,body.touch.ui-open #prompt{display:none}
-body.touch.ui-open #ttop{display:none}
+body.touch.ui-open #tzone,body.touch.ui-open #tpad,body.touch.ui-open #tbtns,body.touch.ui-open #prompt,body.touch.ui-open #ttop{display:none}
+body.touch.ui-open #hud-stats,body.touch.ui-open #hud-level{opacity:.35;pointer-events:none}
 body.touch.ui-open.fullui #hud-stats,body.touch.ui-open.fullui #hud-level{visibility:hidden}
 body.touch #prompt kbd,body.touch .opt kbd,body.touch kbd.big,body.touch #dlg .more kbd{display:none}
 .touch-only{display:none}body.touch .touch-only{display:revert}body.touch .key-only{display:none}
+/* story on touch screens: a real Next button beside the words; the whole box still taps through */
+#dlg .dnext{display:none}
+body.touch #dlg:not(.choice){display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:12px;align-items:end}
+body.touch #dlg .more{display:none}
+body.touch #dlg .dnext{display:block;align-self:end;min-width:96px;height:44px;border:none;border-radius:22px;background:var(--accent);color:#fff;font:800 15px var(--font-display);padding:0 16px;box-shadow:0 4px 0 rgba(0,0,0,.18);cursor:pointer;touch-action:manipulation}
+body.touch #dlg .dnext:active{transform:translateY(2px);box-shadow:none}
 /* rotate-your-phone screen: phones play in landscape only */
 body.phone.portrait #rotate{display:grid;position:fixed;inset:0;z-index:60;place-items:center;padding:24px;text-align:center;color:#fff;background:radial-gradient(circle at 50% 35%,#7b2cbf,#1d1a39 70%)}
 #rotate h2{font-size:1.6rem;margin:18px 0 4px}#rotate p{margin:6px auto;max-width:300px}
@@ -218,7 +228,7 @@ body.phone.portrait #tzone,body.phone.portrait #tpad,body.phone.portrait #tbtns,
 
 /* ===== Phones in landscape: short screens, notches, thumbs ===== */
 body.phone{--vh:100dvh}
-body.phone #hud-level{width:min(240px,34vw);max-height:44vh;overflow:hidden;padding:6px 9px 7px;font-size:11px}
+body.phone #hud-level{width:min(240px,34vw);max-height:46vh;overflow:hidden;padding:6px 9px 7px;font-size:11px}
 body.phone #hud-level .hud-head{min-height:28px}
 body.phone #hud-level .hud-title{font-size:12px}
 body.phone #hud-level ul{font-size:11px;max-height:30vh;overflow:hidden}
@@ -226,22 +236,21 @@ body.phone #hud-level .hud-next{font-size:11px}
 body.phone #hud-stats{gap:5px}
 body.phone #hud-stats>div{font-size:12px;padding:3px 9px}
 body.phone #hud-stats .sig{height:22px}
-body.phone #toasts{top:calc(var(--st) + 22vh);width:min(440px,58vw);gap:4px}
+body.phone #toasts{top:calc(var(--st) + 60px);width:min(400px,46vw);gap:4px}
 body.phone .toast{font-size:13px;padding:6px 12px;border-radius:12px}
 body.phone .toast.big{font-size:14px}
-body.phone #prompt{font-size:14px;padding:8px 14px}
 body.phone #dlg{bottom:calc(var(--sb) + 8px);width:min(760px,calc(100vw - var(--sl) - var(--sr) - 20px));padding:12px 16px 8px;border-radius:16px}
 body.phone #dlg .who{top:-13px;font-size:13px;padding:2px 12px}
 body.phone #dlg .txt{font-size:15px;line-height:1.4;min-height:2.6em}
 body.phone #dlg .txt{max-height:34vh;overflow:auto}
 body.phone #dlg.choice .txt{max-height:22vh}
 body.phone #dlg .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:6px;margin-top:8px;max-height:calc(var(--vh) - 38vh);overflow:auto;padding:2px}
-body.phone .opt{font-size:14px;padding:9px 12px;border-radius:12px;min-height:44px}
+body.phone .opt{font-size:14px;padding:9px 12px;border-radius:12px;min-height:48px}
 body.phone .ov{padding:6px calc(var(--sr) + 6px) 6px calc(var(--sl) + 6px)}
 body.phone .panel{max-height:calc(var(--vh) - 12px);border-radius:18px;border-top-width:5px;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
 body.phone .panel.wide{width:min(940px,100%)}
 body.phone .pin{padding:14px 18px 16px}
-body.phone .x{top:6px;right:8px;width:40px;height:40px}
+body.phone .x{top:4px;right:6px;width:44px;height:44px}
 body.phone h1{font-size:1.45rem}body.phone h2{font-size:1.2rem}body.phone h3{font-size:1rem;margin-top:.7em}
 body.phone p{margin:.3em 0 .5em;line-height:1.4}
 body.phone .lead,body.phone .teach,body.phone .learn{font-size:.98rem}
@@ -272,17 +281,33 @@ body.phone .title .lead{font-size:.92rem}
 /* avatar studio: panel on the right, your avatar in view on the left */
 body.phone .studio .panel{width:min(440px,60vw);margin-right:calc(var(--sr) + 4px)}
 body.phone .studio .pick .lab{width:52px}
-body.phone .menu .col{display:grid;grid-template-columns:1fr 1fr}
+body.phone .menu .col{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr))}
 body.phone .menu .col .primary{grid-column:1 / -1}
+/* trials and the vault on short screens: the buttons that move you on stay in reach */
+body.phone .station .pin>.row,body.phone .studio .pin>.row:last-child{position:sticky;bottom:0;margin:8px -18px -16px;padding:8px 18px 10px;background:var(--paper);z-index:1;justify-content:flex-end;box-shadow:0 -8px 12px -8px rgba(0,0,0,.18)}
+body.phone .station .ui-diag{max-height:38vh}
+body.phone .locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
+body.phone .lock{padding:8px 12px;min-height:56px;grid-template-columns:32px 1fr;border-radius:14px}
+body.phone .lock .ic{font-size:22px}
 @media (max-height:360px){
-  body.touch #tbtns{transform:scale(.86)}
-  body.touch{--pad:clamp(96px,34vh,124px)}
+  body.touch{--pad:104px}
+  body.touch #tbtns{right:calc(var(--sr) + 12px);bottom:calc(var(--sb) + 10px);width:176px;height:172px}
+  #tbtns button{width:44px;height:44px;font-size:11px}
+  #tbtns button[data-b=act]{width:68px;height:68px}
+  #tbtns button[data-b=act] span{font-size:13px;max-width:60px}
+  #tbtns button[data-b=dash]{right:74px;bottom:8px;width:52px;height:52px;font-size:12px}
+  #tbtns button[data-b=trace]{right:10px;bottom:74px;width:48px;height:48px}
+  #tbtns button[data-b=echo]{right:66px;bottom:66px;width:46px;height:46px}
+  #tbtns button[data-b=sight]{right:130px;bottom:54px}
+  #tbtns button[data-b=ward]{right:54px;bottom:126px}
+  body.touch #prompt{bottom:calc(var(--sb) + 188px)}
+  body.touch #dlg .dnext{min-width:88px}
+  body.phone .opt{min-height:44px}
   body.phone #hud-level{max-height:40vh}
   body.phone .pin{padding:12px 16px 14px}
   body.phone h1.game{font-size:2rem}
   body.phone .title .lead{display:none}
 }
-@media (max-width:700px){body.touch #prompt{max-width:calc(100vw - var(--pad) - 250px)}}
 @keyframes fade{from{opacity:0}}@keyframes rise{from{opacity:0;transform:translateY(30px) scale(.96)}}
 @keyframes drop{from{opacity:0;transform:translateY(-14px) scale(.9)}}@keyframes pop{0%{transform:scale(.3);opacity:0}70%{transform:scale(1.2)}}
 @keyframes bob{50%{transform:translateY(3px)}}@keyframes flash{0%{opacity:1}100%{opacity:0}}@keyframes spin{to{transform:rotate(360deg)}}
@@ -335,7 +360,7 @@ body.dark .ui-diag .ui-tp,body.dark .ui-graph .ui-tp{fill:#fff}
 <div id="tzone" aria-hidden="true"></div>
 <div id="tpad" aria-hidden="true"><i></i></div>
 <div id="tbtns"><button data-b="act" aria-label="Act"><b>◆</b><span>Act</span></button><button data-b="dash">Dash</button><button data-b="echo">Echo</button><button data-b="trace">Trace</button><button data-b="sight">Sight</button><button data-b="ward">Ward</button></div>
-<div id="ttop"><button data-b="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button><button data-b="bag" aria-label="Satchel and Codex"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button><button data-b="ava" aria-label="Avatar studio"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4-6 8-6s7 2 8 6"/></svg></button><button data-b="mute" aria-label="Sound on or off"><svg viewBox="0 0 24 24"><path d="M4 10h4l5-4v12l-5-4H4z"/><path class="w" d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/><path class="m" d="M16 9l5 6M21 9l-5 6"/></svg></button></div>
+<div id="ttop"><button data-b="bag" aria-label="Satchel and Codex"><svg viewBox="0 0 24 24"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></button><button data-b="menu" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button></div>
 <div id="rotate" role="dialog" aria-live="polite"><div class="rot-in"><div class="rot-phone"><i></i></div><h2>Turn your phone sideways</h2><p>Netweaver plays in landscape.</p><button class="btn primary" id="rot-go">Play in landscape</button><p class="small rot-tip">If the screen does not turn, switch off rotation lock (Portrait Orientation Lock) in your phone's quick settings.</p></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
@@ -9948,7 +9973,7 @@ function openPanel(html, opt) {
   wrap.addEventListener('keydown', e => { if (e.key === 'Escape' && opt.closable !== false) { e.stopPropagation(); close(); } });
   wrap._close = close; wrap._closable = opt.closable !== false;
   const pan = wrap.querySelector('.panel'); pan.tabIndex = -1;
-  setTimeout(() => { if (closed) return; const f = wrap.querySelector('[autofocus]') || wrap.querySelector('.primary') || wrap.querySelector('button:not(.x)') || pan; f.focus(); }, 30); // in that order, not document order
+  setTimeout(() => { if (closed) return; const f = wrap.querySelector('[autofocus]') || wrap.querySelector('.primary') || wrap.querySelector('button:not(.x)') || pan; try { f.focus({ preventScroll: true }); } catch (e) { f.focus(); } pan.scrollTop = 0; }, 30); // in that order, not document order
   return { el: wrap.querySelector('.pin'), close, wrap };
 }
 function topPanel() { const o = $('overlays'); return o && o.lastElementChild; }
@@ -9960,7 +9985,7 @@ function say(s, t) {
     F.dialog = true; clearKeys();
     const box = $('dlg'); box.classList.add('on');
     const full = CORE.fmt(t, S);
-    box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div><div class="more">${TOUCH ? 'Tap' : 'Space'} ▸</div>`;
+    box.innerHTML = `<div class="who">${esc(CORE.fmt(s, S))}</div><div class="txt"></div>${TOUCH ? '<button class="dnext" type="button">Next ▸</button>' : '<div class="more">Space ▸</div>'}`;
     const tx = box.querySelector('.txt');
     let i = 0, done = false;
     const tick = setInterval(() => { i += 2; tx.textContent = full.slice(0, i); if (i >= full.length) { clearInterval(tick); done = true; } }, 14);
@@ -10356,7 +10381,7 @@ function studio(isNew) {
       ${opt(AVATARS, S.avatar.body, AV_UNLOCK, 'body', 'Body')}
       <div class="pick"><span class="lab">Colour</span>${SHADES.map(s => `<button class="sw ${S.avatar.shade === s.id ? 'sel' : ''}" data-k="shade" data-v="${s.id}" title="${s.name}" style="background:#${s.robe.toString(16).padStart(6, '0')}"></button>`).join('')}</div>
       ${opt(HATS, S.avatar.hat, HAT_UNLOCK, 'hat', 'Hat')}${opt(MARKS, S.avatar.mark, MARK_UNLOCK, 'mark', 'Mark')}
-      <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. ${TOUCH ? 'Tap the person button at the top' : 'Press C in the field'} to come back here.</p>
+      <p class="muted small">${esc((AVATARS.find(a => a.id === S.avatar.body) || {}).desc || '')}. More looks unlock as you clear levels. ${TOUCH ? 'Open the menu at the top right' : 'Press C in the field'} to come back here.</p>
       <div class="row"><button class="btn primary" data-a="go">${isNew ? 'Set out' : 'Done'}</button></div>`;
     P.el.querySelectorAll('[data-k]').forEach(b => (b.onclick = () => { sfx('click'); const k = b.dataset.k; S.avatar[k] = k === 'shade' ? +b.dataset.v : b.dataset.v; rebuildAvatar(); draw(); }));
     const inp = P.el.querySelector('#pname'); inp.oninput = () => { S.name = inp.value.trim() || 'Kai'; save(); };
@@ -10384,9 +10409,11 @@ function helpPanel() {
     const tab = Object.keys(ABILITY_KEYS).map(a => `<tr class="${W.L && hasAbility(a) ? '' : 'lock'}"><td><b>${ABILITY_INFO[a].name}</b></td><td>${esc(ABILITY_INFO[a].what)}${W.L && hasAbility(a) ? '' : ` <i>(level ${UNLOCK_AT[a]})</i>`}</td></tr>`).join('');
     openPanel(`<div class="kicker">How to play</div><h2>Touch controls</h2><table class="keys">
     <tr><td><b>Left thumb</b></td><td>Touch anywhere on the left side and slide to walk</td></tr>
-    <tr><td><b>◆ Act</b></td><td>Talk, pick up, begin a trial, open the vault. You can also tap the pink hint at the bottom.</td></tr>
+    <tr><td><b>◆ Act</b></td><td>The big button at the bottom right. It shows what it will do: Talk, Take, Begin, Read or Enter. The line above it names who or what.</td></tr>
     <tr><td><b>Right side</b></td><td>Drag to turn the camera · pinch with two fingers to zoom</td></tr>
-    <tr><td><b>Top buttons</b></td><td>Menu · Satchel and Codex · Avatar studio · Sound on or off</td></tr>
+    <tr><td><b>Abilities</b></td><td>Dash sits next to Act, Trace above it, the rest around them. A ring fills while one recharges.</td></tr>
+    <tr><td><b>Top right</b></td><td>Satchel and Codex · Menu (avatar studio, sound on or off, settings, levels)</td></tr>
+    <tr><td><b>Story</b></td><td>Tap Next, or anywhere on the words, to go on</td></tr>
     <tr><td><b>Goals</b></td><td>Tap the level title at the top left to show or hide the goals</td></tr>${tab}</table>
     <h3>How a level works</h3><p>Finish the glowing trials (gold diamonds), gather clues, then solve the escape room at the vault. Lotus seeds buy hints. Hazards cost signal bars, but you never lose progress.</p>
     <p>Your choices with people change the ending. There are four. On a phone, Netweaver plays in landscape.</p>`, { cls: 'help', wide: true });
@@ -10427,12 +10454,15 @@ function menuPanel() {
     <button class="btn primary" data-a="res">Resume</button><button class="btn ghost" data-a="codex">Satchel and Codex</button>
     <button class="btn ghost" data-a="ava">Avatar studio</button><button class="btn ghost" data-a="set">Sound and settings</button>
     <button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="sel">Choose a level</button>
+    ${TOUCH ? `<button class="btn ghost" data-a="mute">${S.settings.muted ? 'Sound: off' : 'Sound: on'}</button>` : ''}
     <button class="btn ghost" data-a="restart">Restart this level</button><button class="btn ghost" data-a="title">Title screen</button></div>`, { cls: 'menu' });
   const on = (a, f) => (P.el.querySelector(`[data-a=${a}]`).onclick = () => { sfx('click'); f(); });
   on('res', () => P.close()); on('codex', () => codexPanel()); on('ava', () => studio(false)); on('set', () => settingsPanel());
   on('help', () => helpPanel()); on('sel', () => { P.close(); levelSelect(); });
   on('restart', () => { P.close(); S.lvl = null; startLevel(W.L.id); });
   on('title', () => { P.close(); titleScreen(); });
+  const mb = P.el.querySelector('[data-a=mute]');
+  if (mb) mb.onclick = () => { S.settings.muted = !S.settings.muted; audioInit(); applyVolumes(); save(); hud(); mb.textContent = S.settings.muted ? 'Sound: off' : 'Sound: on'; sfx('click'); };
 }
 function codexPanel(tab) {
   if (HEADLESS) return;
@@ -10485,8 +10515,12 @@ if (!HEADLESS) window.addEventListener('keydown', e => {
 // when the lock is refused) a "turn your phone" screen covers the game while it is held upright.
 function wantsTouch() {
   const q = /[?&](touch|mobile)=1\b/.test(location.search);
-  let coarse = false; try { coarse = matchMedia('(pointer: coarse)').matches; } catch (e) { }
-  return q || (coarse && ('ontouchstart' in window || navigator.maxTouchPoints > 0));
+  if (/[?&](keys|desktop)=1\b/.test(location.search)) return false;
+  const mq = m => { try { return matchMedia(m).matches; } catch (e) { return false; } };
+  const touchy = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
+  const mobileUA = !!(navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent || '');
+  // a phone or tablet: the main pointer is a finger and nothing hovers. A touchscreen laptop keeps the keyboard layout.
+  return q || (touchy && (mq('(pointer: coarse)') || mq('(hover: none)') || mobileUA));
 }
 function isPhone() {
   if (/[?&]mobile=1\b/.test(location.search)) return true;
@@ -10524,17 +10558,24 @@ function touchAct(r, txt) {
   b.querySelector('span').textContent = v;
   b.classList.toggle('idle', !txt); b.classList.toggle('ready', !!txt);
 }
+const CD_MAX = { dash: 0.9, echo: 2.5, trace: 3, ward: 8 };
 function touchHud() {
   document.querySelectorAll('#tbtns [data-b]').forEach(b => {
     const a = b.dataset.b; if (a === 'act') return;
     const has = !!W.L && hasAbility(a);
     b.hidden = !has; if (!has) return;
-    const cd = a === 'dash' ? W.dashCd : a === 'sight' ? 0 : W.cd[a];
+    const cd = a === 'dash' ? W.dashCd : a === 'sight' ? 0 : (W.cd[a] || 0);
     b.classList.toggle('cd', cd > 0); b.classList.toggle('on', a === 'sight' && !!W.sight);
+    if (cd > 0) b.style.setProperty('--cdp', (1 - Math.min(1, cd / (CD_MAX[a] || 1))).toFixed(3));
   });
 }
-function setupTouch() {
-  if (HEADLESS || !wantsTouch()) return;
+function setupTouch(force) {
+  if (HEADLESS || TOUCH) return;
+  if (!force && !wantsTouch()) {
+    // a keyboard device that turns out to be touched (a tablet with an odd browser): switch to thumb controls then
+    addEventListener('touchstart', function first() { removeEventListener('touchstart', first, true); if (!TOUCH) { setupTouch(true); hud(); } }, { capture: true, passive: true });
+    return;
+  }
   TOUCH = true; PHONE = isPhone();
   document.body.classList.add('touch'); if (PHONE) document.body.classList.add('phone');
   const pad = $('tpad'), knob = pad.querySelector('i'), zone = $('tzone');
@@ -10565,11 +10606,9 @@ function setupTouch() {
   }));
   document.querySelectorAll('#ttop [data-b]').forEach(b => press(b, () => {
     const k = b.dataset.b;
-    if (k === 'mute') { S.settings.muted = !S.settings.muted; applyVolumes(); save(); hud(); toast(S.settings.muted ? 'Sound off' : 'Sound on'); return; }
     if (!FLOW.playing()) return;
-    if (k === 'menu') menuPanel(); else if (k === 'bag') codexPanel(); else if (k === 'ava') studio(false);
+    if (k === 'menu') menuPanel(); else if (k === 'bag') codexPanel();
   }));
-  $('prompt').addEventListener('click', () => { if (FLOW.playing()) interactNear(); });
   $('rot-go').addEventListener('click', () => { audioInit(); goLandscape(); });
   // iPhone Safari cannot go full screen or lock the screen: there the button would do nothing, so it hides
   const el = document.documentElement;
@@ -10590,6 +10629,7 @@ function touchFrame() { // hide the thumb controls while a panel or dialogue is 
   if (o !== uiOpen) { uiOpen = o; document.body.classList.toggle('ui-open', o); if (o) { W.touch = null; } }
   const full = !!(F.overlay && topPanel() && !topPanel().classList.contains('studio'));
   document.body.classList.toggle('fullui', full);
+  if (!o && W.L) touchHud();
 }
 function interactNear() { if (W.near) interact(W.near); }
 
