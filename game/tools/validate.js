@@ -34,6 +34,18 @@ function validateLevel(L, file) {
   ['id', 'title', 'realm', 'concept', 'designer', 'theme', 'size', 'start', 'intro', 'outro', 'entities', 'vault'].forEach(k => { if (L[k] == null) err('missing top-level key: ' + k); });
   if (E.length) return { E, W };
   if (!(L.id >= 1 && L.id <= 30)) err('id must be 1..30');
+  if (L.lesson != null) { // optional: the lesson after the level
+    const ls = L.lesson;
+    len(ls.title, 60, 'lesson.title');
+    if (ls.phase != null) len(ls.phase, 60, 'lesson.phase');
+    if (!Array.isArray(ls.idea) || ls.idea.length < 2 || ls.idea.length > 6) err('lesson.idea must list 2..6 lines'); else ls.idea.forEach((t, i) => len(t, 220, 'lesson.idea[' + i + ']'));
+    if (ls.terms != null) { if (!Array.isArray(ls.terms) || ls.terms.length > 8) err('lesson.terms must list up to 8 [term, meaning] pairs'); else ls.terms.forEach((t, i) => { if (!Array.isArray(t) || t.length !== 2) err('lesson.terms[' + i + '] must be [term, meaning]'); else { len(t[0], 30, 'lesson.terms[' + i + '][0]'); len(t[1], 200, 'lesson.terms[' + i + '][1]'); } }); }
+    len(ls.world, 420, 'lesson.world');
+    if (!ls.tryIt || !Array.isArray(ls.tryIt.steps) || ls.tryIt.steps.length < 2 || ls.tryIt.steps.length > 7) err('lesson.tryIt needs a title and 2..7 steps');
+    else { len(ls.tryIt.title, 70, 'lesson.tryIt.title'); ls.tryIt.steps.forEach((t, i) => len(t, 200, 'lesson.tryIt.steps[' + i + ']')); if (ls.tryIt.look != null) len(ls.tryIt.look, 260, 'lesson.tryIt.look'); }
+    if (!Array.isArray(ls.interview) || ls.interview.length < 2 || ls.interview.length > 5) err('lesson.interview must list 2..5 questions');
+    else ls.interview.forEach((q, i) => { len(q.q, 140, 'lesson.interview[' + i + '].q'); len(q.a, 420, 'lesson.interview[' + i + '].a'); });
+  }
   const expect = 'L' + String(L.id).padStart(2, '0') + '.js';
   if (file && path.basename(file) !== expect) err(`file should be named ${expect}`);
   if (!['light', 'dark'].includes(L.theme)) err('theme must be light|dark');

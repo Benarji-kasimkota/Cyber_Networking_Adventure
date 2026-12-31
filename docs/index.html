@@ -356,6 +356,25 @@ body.dark ::-webkit-scrollbar{width:10px}body.dark ::-webkit-scrollbar-thumb{bac
 body.dark .ui-primary,body.dark .ui-sel,body.dark .ui-ch [aria-pressed="true"],body.dark .ui-bit.ui-on{color:#fff!important}
 body.dark .ui-diag .ui-tp,body.dark .ui-graph .ui-tp{fill:#fff}
 
+/* ---- lessons (after each level) ---- */
+.lessonnote{background:var(--fill);border-left:4px solid var(--accent);padding:6px 10px;border-radius:8px;font-weight:700;font-size:14px}
+.lessonscore{background:var(--fill);padding:8px 12px;border-radius:12px;font-size:15px}
+.lesson h3{margin:.6em 0 .3em}
+.lsteps{display:flex;gap:5px;margin:6px 0 4px}.lsteps i{flex:1;height:5px;border-radius:9px;background:var(--line)}
+.lsteps i.done{background:var(--accent);opacity:.45}.lsteps i.on{background:var(--accent)}
+.lidea{margin:.2em 0;padding-left:1.2em;font-size:1.05rem}.lidea li{margin:.35em 0}
+.lterms{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:0 10px}
+.ltry{padding-left:1.3em;font-size:1.02rem}.ltry li{margin:.4em 0}
+.lq{font:800 1.3rem var(--font-display);margin:.4em 0;color:var(--ink)}
+.la{background:var(--fill);border-radius:14px;padding:10px 14px;border-left:5px solid var(--accent)}.la p{margin:.3em 0 0;font-size:1.05rem}
+.lessonrow{display:flex;align-items:center;justify-content:space-between;gap:12px}.lessonrow .btn{flex:none}
+body.phone .lesson .pin>.row{position:sticky;bottom:0;margin:8px -18px -16px;padding:8px 18px 10px;background:var(--paper);z-index:1;box-shadow:0 -8px 12px -8px rgba(0,0,0,.18)}
+body.dark.phone .lesson .pin>.row{background:rgb(24,20,50)}
+body.phone .lesson h2{font-size:1.25rem;margin:.1em 0}body.phone .lesson h3{margin:.35em 0 .2em;font-size:1.05rem}
+body.phone .lidea,body.phone .ltry{font-size:.95rem}body.phone .lq{font-size:1.1rem}
+body.phone .lterms{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+body.phone .lterms .card{padding:6px 10px;margin:4px 0}
+
 </style>
 <style id="ui-css"></style>
 </head>
@@ -617,6 +636,45 @@ GAME.registerLevel({
   size: [56, 60],
   start: [0, 23],
   unlock: 'dash',
+
+  // The lesson that follows the level: plain words, the real world, a hands-on try, and an interview check.
+  lesson: {
+    title: 'What a network is',
+    phase: 'Roadmap phase 1: Foundations',
+    idea: [
+      'A network is devices that can talk, joined by paths that carry what they say.',
+      'Every exchange has the same four parts: a sender, a receiver, a message, and the link it travels over.',
+      'Devices take roles. A client starts by asking; a server waits and answers. The role is about behaviour, so one machine can be both.',
+      'They only understand each other because they follow shared rules for the conversation. Those rules are a protocol.'
+    ],
+    terms: [
+      ['Node', 'Anything that sends or receives: a laptop, a phone, a printer, a server, a smart bulb.'],
+      ['Link', 'The path a message travels: copper cable, fibre-optic glass, or Wi-Fi radio waves.'],
+      ['Client', 'The side that starts the conversation with a request, like your web browser.'],
+      ['Server', 'The side that listens and sends a response, like the computer that hosts a website.'],
+      ['Protocol', 'Shared rules for talking: who starts, what each message means, the order, and how to finish. HTTP and SMTP are protocols.']
+    ],
+    world: 'When you open a website, your browser (the client, a node) sends an HTTP request over Wi-Fi and cables (the links) to a web server, which sends the page back as an HTTP response. If that web server then asks a database for your account, it is acting as a client too.',
+    tryIt: {
+      title: 'Watch your own browser be a client',
+      steps: [
+        'On a laptop, open any website in Chrome, Edge or Firefox.',
+        'Open the developer tools (F12, or Cmd+Option+I on a Mac) and pick the Network tab.',
+        'Reload the page. Each row is one request your client sent and the response a server sent back.',
+        'Click the first row and find the Status (200 means OK) and the Method (usually GET).',
+        'Count how many different servers (the Domain column) answered for one page.'
+      ],
+      look: 'Most pages need dozens of requests, many of them to servers other than the site itself, like font, image and analytics servers.'
+    },
+    interview: [
+      { q: 'What is a computer network?',
+        a: 'A set of devices, called nodes, connected by links so they can share data and resources such as files, printers and Internet access. For example, my home Wi-Fi joins my laptop, phone and printer to a router, which links them to the Internet.' },
+      { q: 'Explain the client-server model. Can one machine be both?',
+        a: 'The client starts the exchange by sending a request, and the server listens and returns a response. Yes: the roles describe behaviour, not hardware. A web server is a server to browsers, but a client when it queries a database or calls another API.' },
+      { q: 'What is a protocol? Give two examples.',
+        a: 'A protocol is an agreed set of rules for the format, order and meaning of messages, including how to start, acknowledge and end a conversation. Examples are HTTP for web pages, SMTP for sending email, and TCP for reliable delivery.' }
+    ]
+  },
 
   intro: [
     { s: 'Mira', t: '{name}! Wake up, little messenger. Yes, you. Hello. I am the voice in the glowing stone. Don\'t panic.' },
@@ -9757,7 +9815,7 @@ const AV_UNLOCK = { owl: 6, golem: 11, dancer: 16, auto: 21 }, HAT_UNLOCK = { tu
 
 function defaultState() {
   return { v: 1, name: 'Kai', avatar: { body: 'courier', shade: 0, hat: 'none', mark: 'plain' }, level: 1, maxLevel: 1,
-    harmony: 0, vigilance: 0, seeds: 3, flags: {}, choicesMade: {}, codex: [], stars: {}, light: 0, streak: 0, bestStreak: 0,
+    harmony: 0, vigilance: 0, seeds: 3, flags: {}, choicesMade: {}, codex: [], stars: {}, lessons: {}, light: 0, streak: 0, bestStreak: 0,
     settings: { master: 0.8, music: 0.5, sfx: 0.8, muted: false, pulse: false, reduce: false, theme: 'auto' }, lvl: null, playMs: 0, started: false, done: false, ending: null, endings: [] };
 }
 function freshLvl(id) { return { id, solved: {}, clues: [], revealed: {}, courier: {}, pads: {}, beacons: {}, talked: {}, locks: {}, mistakes: 0, hints: 0, light: 0, introDone: false }; }
@@ -10258,6 +10316,7 @@ async function finishLevel() {
   S.maxLevel = Math.max(S.maxLevel, Math.min(LEVELS.length, L.id + 1));
   save();
   await runScript(L.outro, { key: 'outro', n: 0 });
+  if (L.lesson) await lessonPanel(L);
   if (L.id === LEVELS.length) { await ending(); return; }
   const learned = S.codex.filter(c => c.level === L.id);
   const unlocks = [];
@@ -10271,10 +10330,85 @@ async function finishLevel() {
     <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>
     <div class="stats"><div><b>+${lv.light}</b>light</div><div><b>${S.bestStreak}</b>best streak</div><div><b>${rankOf(S.light)}</b>rank</div></div>
     <h3>What you can do now</h3><ul class="learned">${learned.map(c => `<li><b>${T(c.title)}</b></li>`).join('')}</ul>
+    ${lessonScoreHTML(L)}
     ${unlocks.length ? `<p class="unlock">Unlocked in the avatar studio: ${unlocks.map(esc).join(', ')}</p>` : ''}
     <div class="row"><button class="btn ghost" data-a="sel">Choose a level</button><button class="btn primary" data-a="next">Next level</button></div>`, { cls: 'done', closable: false });
   P.el.querySelector('[data-a=next]').onclick = () => { sfx('click'); P.close(); startLevel(L.id + 1); };
   P.el.querySelector('[data-a=sel]').onclick = () => { sfx('click'); P.close(); levelSelect(); };
+}
+
+// ---------- lessons ----------
+// A level's lesson: the idea in plain words, the real world, a hands-on try, then interview questions
+// that the player answers out loud and marks themselves. Results stay in S.lessons[levelId].
+function lessonOpen(L) { return !!(L && L.lesson && (S.stars[L.id] || S.lessons[L.id])); }
+function lessonScoreHTML(L) {
+  const r = L.lesson && S.lessons[L.id];
+  if (!r || !r.got) return '';
+  const n = r.got.filter(Boolean).length, all = L.lesson.interview.length;
+  return `<p class="lessonscore"><b>Interview check:</b> you had ${n} of ${all} answers${n < all ? '. The rest wait in Codex, Lessons.' : '.'}</p>`;
+}
+function lessonsListHTML() {
+  const ls = LEVELS.filter(L => L.lesson);
+  if (!ls.length) return '<h2>Lessons</h2><p class="muted">No lessons yet.</p>';
+  return `<h2>Lessons · ${ls.filter(lessonOpen).length} of ${ls.length} open</h2><p class="muted">Each lesson opens once you clear its level. Replay one any time to practise its interview questions.</p>` +
+    ls.map(L => {
+      const r = S.lessons[L.id], got = r && r.got ? r.got.filter(Boolean).length : null, all = L.lesson.interview.length;
+      return `<div class="card lessonrow"><div><b>Level ${L.id} · ${T(L.lesson.title)}</b><p>${esc(L.lesson.phase || '')}${got != null ? ` · interview check ${got} of ${all}` : ''}</p></div>` +
+        (lessonOpen(L) ? `<button class="btn ${got != null && got < all ? 'primary' : 'ghost'}" data-lesson="${L.id}">${got == null ? 'Open' : got < all ? 'Practise' : 'Review'}</button>` : `<span class="muted">Clear level ${L.id} first</span>`) + '</div>';
+    }).join('');
+}
+function lessonPanel(L) {
+  const ls = L && L.lesson;
+  if (!ls || HEADLESS || AUTO) return Promise.resolve();
+  return new Promise(res => {
+    const qs = ls.interview || [], got = qs.map(() => null), shown = qs.map(() => false);
+    const pages = ['idea', 'world', 'try'].concat(qs.map((q, i) => 'q' + i), ['review']);
+    let i = 0;
+    const record = () => {
+      const old = S.lessons[L.id] || {};
+      S.lessons[L.id] = { seen: true, got: got.map((g, k) => g == null ? !!(old.got && old.got[k]) : g), at: Date.now() };
+      save();
+    };
+    const P = openPanel('', { cls: 'lesson', wide: true, onClose: () => { if (got.some(g => g != null)) record(); else if (!S.lessons[L.id]) { S.lessons[L.id] = { seen: true, got: null, at: Date.now() }; save(); } res(); } });
+    const bar = () => `<div class="lsteps">${pages.map((p, k) => `<i class="${k < i ? 'done' : k === i ? 'on' : ''}"></i>`).join('')}</div>`;
+    const head = `<div class="kicker">Lesson · Level ${L.id}${ls.phase ? ' · ' + esc(ls.phase) : ''}</div><h2>${T(ls.title)}</h2>`;
+    const nav = (next, label, back) => `<div class="row">${back !== false ? `<button class="btn ghost" data-a="back" ${i ? '' : 'disabled'}>Back</button>` : ''}<button class="btn primary" data-a="${next}">${label}</button></div>`;
+    const show = () => {
+      const p = pages[i];
+      let body = '';
+      if (p === 'idea') body = `<h3>The idea</h3><ul class="lidea">${ls.idea.map(t => `<li>${T(t)}</li>`).join('')}</ul>
+        ${ls.terms && ls.terms.length ? `<div class="lterms">${ls.terms.map(([k, v]) => `<div class="card"><b>${T(k)}</b><p>${T(v)}</p></div>`).join('')}</div>` : ''}` + nav('next', 'Next');
+      else if (p === 'world') body = `<h3>In the real world</h3><p class="learn">${T(ls.world)}</p>` + nav('next', 'Next');
+      else if (p === 'try') {
+        const tr = ls.tryIt;
+        body = `<h3>Try it yourself: ${T(tr.title)}</h3>${PHONE ? '<p class="lessonnote">This one needs a laptop or desktop. Try it later, or skip ahead to the interview check.</p>' : ''}
+          <ol class="ltry">${tr.steps.map(t => `<li>${T(t)}</li>`).join('')}</ol>${tr.look ? `<p class="muted"><b>What you should notice:</b> ${T(tr.look)}</p>` : ''}` + nav('next', 'Interview check');
+      } else if (p[0] === 'q') {
+        const k = +p.slice(1), q = qs[k];
+        body = `<h3>Interview check · question ${k + 1} of ${qs.length}</h3><p class="lq">“${T(q.q)}”</p>` +
+          (shown[k] ? `<div class="la"><div class="kicker">A strong answer</div><p>${T(q.a)}</p></div><p class="muted">Did your answer cover the same points?</p>
+            <div class="row"><button class="btn ghost" data-a="back">Back</button><button class="btn ghost" data-a="miss">Practise again</button><button class="btn primary" data-a="hit">I had it</button></div>`
+          : `<p class="muted">Answer out loud first, the way you would in an interview: say what it is, how it works, and give an example.</p>` +
+            `<div class="row"><button class="btn ghost" data-a="back">Back</button><button class="btn primary" data-a="show">Show a strong answer</button></div>`);
+      } else {
+        const n = got.filter(Boolean).length, miss = qs.filter((q, k) => !got[k]);
+        body = `<h3>Quick review</h3><div class="stats"><div><b>${n}/${qs.length}</b>answers you had</div></div>` +
+          (miss.length ? `<p>Practise these out loud once more:</p><ul class="lidea">${miss.map(q => `<li>${T(q.q)}</li>`).join('')}</ul><p class="muted">You can come back to this lesson any time from the Codex, under Lessons.</p>`
+            : '<p>All of them. Say them once more tomorrow and they will stick.</p>') + nav('done', 'Done');
+      }
+      P.el.innerHTML = head + bar() + body;
+      const on = (a, f) => { const b = P.el.querySelector(`[data-a=${a}]`); if (b) b.onclick = () => { sfx('click'); f(); }; };
+      on('back', () => { i = Math.max(0, i - 1); show(); });
+      on('next', () => { i++; show(); });
+      on('show', () => { const k = +pages[i].slice(1); shown[k] = true; show(); });
+      on('hit', () => { got[+pages[i].slice(1)] = true; sfx('correct'); i++; show(); });
+      on('miss', () => { got[+pages[i].slice(1)] = false; i++; show(); });
+      on('done', () => { record(); P.close(); });
+      const f = P.el.querySelector('.primary'); if (f) try { f.focus({ preventScroll: true }); } catch (e) { }
+      const pan = P.el.closest('.panel'); if (pan) pan.scrollTop = 0;
+    };
+    show();
+  });
 }
 
 // ---------- ending ----------
@@ -10336,7 +10470,7 @@ function levelCard(L) {
   return new Promise(res => {
     const act = ACTS[Math.ceil(L.id / 10)];
     const P = openPanel(`<div class="kicker">${esc(act.name)} · Level ${L.id} of ${LEVELS.length}</div><h1>${esc(L.title)}</h1><p class="realm">${esc(L.realm)}</p>
-      <p class="concept"><b>You will learn:</b> ${esc(L.concept)}</p><p class="muted">Designed by the ${esc(L.designer)}</p>
+      <p class="concept"><b>You will learn:</b> ${esc(L.concept)}</p>${L.lesson ? `<p class="lessonnote">After the vault: a short lesson, a hands-on try and ${L.lesson.interview.length} interview questions.</p>` : ''}<p class="muted">Designed by the ${esc(L.designer)}</p>
       <div class="row"><button class="btn primary">Begin</button></div>`, { cls: 'levelcard', onClose: res, closable: false });
     P.el.querySelector('.primary').onclick = () => { sfx('click'); audioInit(); P.close(); };
   });
@@ -10491,13 +10625,14 @@ function codexPanel(tab) {
   if (HEADLESS) return;
   const P = openPanel('', { cls: 'codex', wide: true });
   const draw = t => {
-    const tabs = `<div class="tabs">${[['satchel', 'Satchel'], ['codex', 'Codex'], ['journey', 'Journey']].map(([k, n]) => `<button class="tab ${t === k ? 'sel' : ''}" data-t="${k}">${n}</button>`).join('')}</div>`;
+    const tabs = `<div class="tabs">${[['satchel', 'Satchel'], ['codex', 'Codex'], ['lessons', 'Lessons'], ['journey', 'Journey']].map(([k, n]) => `<button class="tab ${t === k ? 'sel' : ''}" data-t="${k}">${n}</button>`).join('')}</div>`;
     let body = '';
     if (t === 'satchel') body = `<h2>Satchel · level ${W.L.id}</h2>${satchelHTML()}${carrying() ? `<p><b>Carrying:</b> ${esc(carrying().item)}</p>` : ''}`;
     if (t === 'codex') {
       const by = {}; S.codex.forEach(c => (by[c.level] = by[c.level] || []).push(c));
       body = `<h2>Codex · ${S.codex.length} concepts</h2><input class="find" placeholder="Search your Codex" aria-label="Search your Codex"><div class="cx">${Object.keys(by).sort((a, b) => a - b).map(l => `<h3>Level ${l} · ${esc(levelById(+l).title)}</h3>${by[l].map(c => `<div class="card"><b>${T(c.title)}</b><p>${T(c.text)}</p></div>`).join('')}`).join('') || '<p class="muted">Finish trials to fill your Codex.</p>'}</div>`;
     }
+    if (t === 'lessons') body = lessonsListHTML();
     if (t === 'journey') {
       const stars = Object.values(S.stars).reduce((a, b) => a + b, 0);
       body = `<h2>Your journey</h2><div class="stats"><div><b>${rankOf(S.light)}</b>rank</div><div><b>${S.light}</b>light</div><div><b>${stars}/90</b>stars</div><div><b>${S.bestStreak}</b>best streak</div></div>
@@ -10506,6 +10641,7 @@ function codexPanel(tab) {
     }
     P.el.innerHTML = tabs + body;
     P.el.querySelectorAll('.tab').forEach(b => (b.onclick = () => { sfx('click'); draw(b.dataset.t); }));
+    P.el.querySelectorAll('[data-lesson]').forEach(b => (b.onclick = async () => { sfx('click'); await lessonPanel(levelById(+b.dataset.lesson)); draw('lessons'); }));
     const f = P.el.querySelector('.find');
     if (f) f.oninput = () => { const q = f.value.toLowerCase(); P.el.querySelectorAll('.cx .card').forEach(c => (c.style.display = c.textContent.toLowerCase().includes(q) ? '' : 'none')); };
   };
