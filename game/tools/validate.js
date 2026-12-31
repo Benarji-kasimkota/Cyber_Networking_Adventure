@@ -226,7 +226,13 @@ if (require.main === module) {
   let files = process.argv.slice(2);
   if (!files.length) files = fs.readdirSync(path.join(ROOT, 'levels')).filter(f => /^L\d\d\.js$/.test(f)).sort().map(f => path.join(ROOT, 'levels', f));
   let bad = 0;
-  for (const r of loadLevels(files)) {
+  const all = loadLevels(files);
+  if (process.argv.length <= 2) { // whole set: ids must run 1..N with no gaps, and only level 30 ends the story
+    const ids = all.filter(r => r.level).map(r => r.level.id).sort((x, y) => x - y);
+    ids.forEach((id, i) => { if (id !== i + 1) { console.log('✗ level ids must run 1..' + ids.length + ' with no gaps; found ' + id + ' at place ' + (i + 1)); bad++; } });
+    all.filter(r => r.level && r.level.endings && r.level.id !== 30).forEach(r => { console.log('✗ ' + path.basename(r.file) + ': only level 30 may hold endings'); bad++; });
+  }
+  for (const r of all) {
     if (r.error) { console.log('✗ ' + r.file + '\n   ' + r.error); bad++; continue; }
     const { E, W, stats } = validateLevel(r.level, r.file);
     console.log((E.length ? '✗ ' : '✓ ') + path.basename(r.file) + ' — ' + r.level.title + '  ' + JSON.stringify(stats));

@@ -16,7 +16,7 @@ function keyless(t) {
     .replace(/Space to talk or use things/g, 'Tap the big Act button to talk or use things')
     .replace(/Hold Shift to (Dash|zoom)/g, (m, w) => w === 'Dash' ? 'Tap Dash to race' : 'Tap Dash to zoom')
     .replace(/\b([Pp])ress Tab\b/g, (m, p) => (p === 'P' ? 'T' : 't') + 'ap the Satchel button at the top right')
-    .replace(/\b([Pp])ress ([QTRE])(?: (?:to|for) (?:Echo|ECHO|Trace)\b)?/g, (m, p, k) => (p === 'P' ? 'T' : 't') + 'ap ' + KEY_ABILITY[k])
+    .replace(/\b([Pp])ress ([QTRE])\b(?: (?:to|for) (?:Echo|ECHO|Trace)\b)?/g, (m, p, k) => (p === 'P' ? 'T' : 't') + 'ap ' + KEY_ABILITY[k])
     .replace(/ \((?:Shift|Tab|[QTREMCH])\)/g, '');
 }
 const ACTS = [null, { name: 'Act I · The Silent Villages', guildNote: 'Learn how the Net is woven' }, { name: 'Act II · The Guarded Roads', guildNote: 'Learn to keep the Net safe' }, { name: 'Act III · The Coil of Silence', guildNote: 'Face Hush with every tool you have' }, { name: 'Act IV · The Roots of the Net', guildNote: 'Learn the machines the Net runs on' }];
@@ -62,6 +62,11 @@ function adopt(d) {
   S = Object.assign(base, d); S.settings = Object.assign(base.settings, d.settings || {}); S.avatar = Object.assign(base.avatar, d.avatar || {});
   // saves from before a new level was added: a cleared level opens the one after it
   Object.keys(S.stars || {}).forEach(k => { if (S.stars[k]) S.maxLevel = Math.max(S.maxLevel, Math.min(LEVELS.length, +k + 1)); });
+  // a finished story whose save still points at the last story level: Continue goes to the next level
+  if (S.done && S.stars[S.level] && levelById(S.level) && levelById(S.level).endings && levelById(S.level + 1)) {
+    const lv = S.lvl, need = levelById(S.level).vault.locks.length;
+    if (!lv || lv.id !== S.level || Object.values(lv.locks || {}).filter(Boolean).length >= need) { S.level += 1; S.lvl = null; }
+  }
   return true;
 }
 function readLocal() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; } }
@@ -634,7 +639,9 @@ function lessonPanel(L) {
 // ---------- ending ----------
 async function ending() {
   const L = W.L, key = CORE.endingOf(S, TOTAL_CHOICES());
-  S.ending = key; S.done = true; if (!S.endings.includes(key)) S.endings.push(key); save();
+  S.ending = key; S.done = true; if (!S.endings.includes(key)) S.endings.push(key);
+  if (levelById(L.id + 1)) { S.level = L.id + 1; S.lvl = null; } // Continue goes on past the ending
+  save();
   const E = L.endings || {};
   await runScript(E[key], { key: 'end', n: 0 });
   const redeemed = CORE.flagTrue(S, 'chhaya_redeemed');

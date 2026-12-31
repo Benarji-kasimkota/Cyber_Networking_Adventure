@@ -280,7 +280,7 @@ body.phone .menu .btn{padding:8px 10px;font-size:14px}
 body.phone .menu .panel{width:min(620px,100%)}
 body.phone .menu .col .primary{grid-column:1 / -1}
 /* trials and the vault on short screens: the buttons that move you on stay in reach */
-body.phone .station .pin>.row,body.phone .vault .pin>.row,body.phone .studio .pin>.row:last-child{position:sticky;bottom:0;margin:8px -18px -16px;padding:8px 18px 10px;background:var(--paper);z-index:1;justify-content:flex-end;box-shadow:0 -8px 12px -8px rgba(0,0,0,.18)}
+body.phone .station .pin>.row,body.phone .vault .pin>.row,body.phone .done .pin>.row:last-child,body.phone .studio .pin>.row:last-child{position:sticky;bottom:0;margin:8px -18px -16px;padding:8px 18px 10px;background:var(--paper);z-index:1;justify-content:flex-end;box-shadow:0 -8px 12px -8px rgba(0,0,0,.18)}
 body.phone .station .ui-diag{max-height:38vh}
 body.phone .locks{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:8px}
 body.phone button.lock{padding:8px 12px;min-height:56px;grid-template-columns:32px 1fr;border-radius:14px}
@@ -301,7 +301,7 @@ body.phone button.lock .ic{font-size:22px}
   body.phone .opt{min-height:44px}
   body.phone #hud-level{max-height:40vh}
   body.phone .pin{padding:12px 16px 14px}
-  body.phone .station .pin>.row,body.phone .vault .pin>.row,body.phone .studio .pin>.row:last-child{margin:8px -16px -14px;padding:8px 16px 10px}
+  body.phone .station .pin>.row,body.phone .vault .pin>.row,body.phone .done .pin>.row:last-child,body.phone .studio .pin>.row:last-child{margin:8px -16px -14px;padding:8px 16px 10px}
   body.phone .station .ui-diag{max-height:34vh}
   body.phone h1.game{font-size:2rem}
   body.phone .title .lead{display:none}

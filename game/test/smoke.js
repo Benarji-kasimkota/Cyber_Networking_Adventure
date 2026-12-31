@@ -74,7 +74,7 @@ async function playLevel(w, id, log) {
   for (const pol of pols) {
     const w = makeGame(pol); const D = w.GAME.debug;
     D.boot({}); const log = [];
-    ok(D.LEVELS.length === 30, '30 levels registered');
+    ok(D.LEVELS.length >= 30, D.LEVELS.length + ' levels registered (30 tell the story)');
     for (let id = 1; id <= 30; id++) {
       try { await playLevel(w, id, log); } catch (e) { fails++; console.log(`  ERROR in L${id} (${pol}):`, e.stack.split('\n').slice(0, 4).join(' | ')); break; }
     }
