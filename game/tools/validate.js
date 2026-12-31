@@ -33,7 +33,7 @@ function validateLevel(L, file) {
 
   ['id', 'title', 'realm', 'concept', 'designer', 'theme', 'size', 'start', 'intro', 'outro', 'entities', 'vault'].forEach(k => { if (L[k] == null) err('missing top-level key: ' + k); });
   if (E.length) return { E, W };
-  if (!(L.id >= 1 && L.id <= 30)) err('id must be 1..30');
+  if (!(Number.isInteger(L.id) && L.id >= 1 && L.id <= 99)) err('id must be 1..99'); // 1-30 tell the story; later levels continue past the ending
   if (L.lesson != null) { // optional: the lesson after the level
     const ls = L.lesson;
     len(ls.title, 60, 'lesson.title');

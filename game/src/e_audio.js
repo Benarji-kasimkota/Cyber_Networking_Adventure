@@ -119,7 +119,7 @@ function musicStart(L) {
   if (!AUDIO.ctx) return;
   musicStop();
   const act = L && L.id ? Math.ceil(L.id / 10) : 1;
-  AUDIO.root = [146.83, 146.83, 164.81, 130.81][act] || 146.83;
+  AUDIO.root = [146.83, 146.83, 164.81, 130.81, 174.61][act] || 146.83;
   const dark = L && L.theme === 'dark';
   const c = AUDIO.ctx, r = AUDIO.root, now = c.currentTime + 0.1;
   AUDIO.musicOn = true;

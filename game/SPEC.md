@@ -39,6 +39,8 @@ The journey climbs Mount Meru, one knot (realm) per level, through three acts up
 the summit. **30 levels.** Act I (1-10) the Lower Net: networking foundations. Act II (11-20) the
 Middle Net: services, protocols, crypto, defences, tools, identity, logging. Act III (21-30) the High
 Net: attacks, red team, endpoint, blue team, threat intel, automation, cloud, incident response, finale.
+Act IV (31 on), the Roots of the Net, carries the game on past the ending with topics the first 30 levels leave out,
+one level at a time, each with a lesson after its vault. The ending stays at level 30.
 Whenever a level teaches a job, NAME THE REAL TOOLS professionals use for it (open-source and
 commercial) and show what using them looks like (a command, a filter, a query, a rule, a log line).
 
@@ -74,6 +76,7 @@ commercial) and show what using them looks like (a command, a filter, a query, a
 | 28 | The Cloud Terraces | Cloud security: IaaS/PaaS/SaaS, shared responsibility, VPC/subnets/route tables, security groups vs NACLs, IAM roles & policies, public bucket misconfig, secrets managers, CloudTrail / GuardDuty / Defender for Cloud, CSPM, containers & Kubernetes basics, IaC scanning | — |
 | 29 | The Burning Archive | Incident response & forensics: NIST SP 800-61 lifecycle, severity & triage, playbooks, communication, evidence & chain of custody, order of volatility, disk & memory images, hashing evidence, tools Autopsy / Volatility / FTK Imager / KAPE, timelines, ransomware response, 3-2-1 backups, lessons learned | — |
 | 30 | The Heart of the Net | VPNs & tunnels (IPsec, WireGuard, site-to-site vs remote access), Zero Trust (never trust, always verify: identity + device + context, micro-segmentation), defence in depth, GRC in one breath (risk = likelihood × impact, NIST CSF functions Identify/Protect/Detect/Respond/Recover, ISO 27001, policies, BCP/DR); a multi-stage finale against Vritra using EVERYTHING; the final choice; the ending | — |
+| 31 | The Root Halls (Act IV, after the ending) | The Linux command line: the file tree (/etc, /home, /var/log, /tmp, /bin), absolute vs relative paths, pwd / ls -la / cd, cat / cp / mv / rm / mkdir / man, permissions rwx and chmod numbers (640, 600, 755), chown, users, root, sudo, /etc/passwd and /etc/shadow, grep, pipes, redirects, tail -f, reading auth.log | — |
 
 **Ending.** The engine computes the ending from two meters and flags collected across all levels:
 - `harmony` (kindness, helping people, openness) and `vigilance` (careful, security-minded choices).

@@ -1,6 +1,6 @@
 # Netweaver: The Jewel Net
 
-A 3D browser adventure that teaches networking and cyber security from zero, in 30 levels across 3 acts, with an escape-room vault at the end of every level and four endings.
+A 3D browser adventure that teaches networking and cyber security from zero, in 31 levels across 4 acts, with an escape-room vault at the end of every level and four endings. The story ends at level 30; Act IV (level 31 on) carries on past the ending with new topics.
 
 **Play:** open `dist/index.html` in a recent Chrome, Edge, Firefox or Safari (needs WebGL and an internet connection for three.js and fonts).
 
@@ -20,7 +20,7 @@ A 3D browser adventure that teaches networking and cyber security from zero, in 
 
 ## Build and test
 ```
-node tools/validate.js        # checks all 30 level files
+node tools/validate.js        # checks all level files
 node tools/build.js           # writes dist/index.html
 cd test && npm install        # jsdom + three for tests
 node smoke.js first care caution both   # headless playthrough, all levels, every ending

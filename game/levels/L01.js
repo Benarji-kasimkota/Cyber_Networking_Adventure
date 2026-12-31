@@ -11,45 +11,6 @@ GAME.registerLevel({
   start: [0, 23],
   unlock: 'dash',
 
-  // The lesson that follows the level: plain words, the real world, a hands-on try, and an interview check.
-  lesson: {
-    title: 'What a network is',
-    phase: 'Roadmap phase 1: Foundations',
-    idea: [
-      'A network is devices that can talk, joined by paths that carry what they say.',
-      'Every exchange has the same four parts: a sender, a receiver, a message, and the link it travels over.',
-      'Devices take roles. A client starts by asking; a server waits and answers. The role is about behaviour, so one machine can be both.',
-      'They only understand each other because they follow shared rules for the conversation. Those rules are a protocol.'
-    ],
-    terms: [
-      ['Node', 'Anything that sends or receives: a laptop, a phone, a printer, a server, a smart bulb.'],
-      ['Link', 'The path a message travels: copper cable, fibre-optic glass, or Wi-Fi radio waves.'],
-      ['Client', 'The side that starts the conversation with a request, like your web browser.'],
-      ['Server', 'The side that listens and sends a response, like the computer that hosts a website.'],
-      ['Protocol', 'Shared rules for talking: who starts, what each message means, the order, and how to finish. HTTP and SMTP are protocols.']
-    ],
-    world: 'When you open a website, your browser (the client, a node) sends an HTTP request over Wi-Fi and cables (the links) to a web server, which sends the page back as an HTTP response. If that web server then asks a database for your account, it is acting as a client too.',
-    tryIt: {
-      title: 'Watch your own browser be a client',
-      steps: [
-        'On a laptop, open any website in Chrome, Edge or Firefox.',
-        'Open the developer tools (F12, or Cmd+Option+I on a Mac) and pick the Network tab.',
-        'Reload the page. Each row is one request your client sent and the response a server sent back.',
-        'Click the first row and find the Status (200 means OK) and the Method (usually GET).',
-        'Count how many different servers (the Domain column) answered for one page.'
-      ],
-      look: 'Most pages need dozens of requests, many of them to servers other than the site itself, like font, image and analytics servers.'
-    },
-    interview: [
-      { q: 'What is a computer network?',
-        a: 'A set of devices, called nodes, connected by links so they can share data and resources such as files, printers and Internet access. For example, my home Wi-Fi joins my laptop, phone and printer to a router, which links them to the Internet.' },
-      { q: 'Explain the client-server model. Can one machine be both?',
-        a: 'The client starts the exchange by sending a request, and the server listens and returns a response. Yes: the roles describe behaviour, not hardware. A web server is a server to browsers, but a client when it queries a database or calls another API.' },
-      { q: 'What is a protocol? Give two examples.',
-        a: 'A protocol is an agreed set of rules for the format, order and meaning of messages, including how to start, acknowledge and end a conversation. Examples are HTTP for web pages, SMTP for sending email, and TCP for reliable delivery.' }
-    ]
-  },
-
   intro: [
     { s: 'Mira', t: '{name}! Wake up, little messenger. Yes, you. Hello. I am the voice in the glowing stone. Don\'t panic.' },
     { s: 'Mira', t: 'I am Mira, last weaver of the Jewel Net: a web of jewels that lets every village on Mount Lumen talk to every other.' },

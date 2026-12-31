@@ -19,7 +19,11 @@ function keyless(t) {
     .replace(/\b([Pp])ress ([QTRE])(?: (?:to|for) (?:Echo|ECHO|Trace)\b)?/g, (m, p, k) => (p === 'P' ? 'T' : 't') + 'ap ' + KEY_ABILITY[k])
     .replace(/ \((?:Shift|Tab|[QTREMCH])\)/g, '');
 }
-const ACTS = [null, { name: 'Act I · The Silent Villages', guildNote: 'Learn how the Net is woven' }, { name: 'Act II · The Guarded Roads', guildNote: 'Learn to keep the Net safe' }, { name: 'Act III · The Coil of Silence', guildNote: 'Face Hush with every tool you have' }];
+const ACTS = [null, { name: 'Act I · The Silent Villages', guildNote: 'Learn how the Net is woven' }, { name: 'Act II · The Guarded Roads', guildNote: 'Learn to keep the Net safe' }, { name: 'Act III · The Coil of Silence', guildNote: 'Face Hush with every tool you have' }, { name: 'Act IV · The Roots of the Net', guildNote: 'Learn the machines the Net runs on' }];
+const actOf = L => ACTS[Math.min(ACTS.length - 1, Math.ceil(L.id / 10))];
+// The story ends at the level that holds the endings (30). Levels after it continue the game past the ending.
+const STORY_END = () => { const E = LEVELS.find(L => L.endings); return E ? E.id : LEVELS.length; };
+const MAX_STARS = () => LEVELS.length * 3;
 const GUILD_COLOR = { Conch: '#ef476f', Lotus: '#ff5d8f', Peacock: '#118ab2', Banyan: '#2a9d8f', Monsoon: '#3a86ff', Garuda: '#fb8500' };
 const RANKS = [[0, 'Lamp-lighter'], [150, 'Knot-tier'], [400, 'Link runner'], [800, 'Packet pilgrim'], [1300, 'Route sage'], [2000, 'Net guardian'], [2800, 'Jewel weaver']];
 const AV_UNLOCK = { owl: 6, golem: 11, dancer: 16, auto: 21 }, HAT_UNLOCK = { turban: 3, cone: 8, crown: 13 }, MARK_UNLOCK = { sash: 5, dots: 10, cape: 20 };
@@ -56,6 +60,8 @@ function adopt(d) {
   if (!d || d.v !== 1) return false;
   const base = defaultState(); rehydrate(d);
   S = Object.assign(base, d); S.settings = Object.assign(base.settings, d.settings || {}); S.avatar = Object.assign(base.avatar, d.avatar || {});
+  // saves from before a new level was added: a cleared level opens the one after it
+  Object.keys(S.stars || {}).forEach(k => { if (S.stars[k]) S.maxLevel = Math.max(S.maxLevel, Math.min(LEVELS.length, +k + 1)); });
   return true;
 }
 function readLocal() { try { return JSON.parse(localStorage.getItem(SAVE_KEY) || 'null'); } catch (e) { return null; } }
@@ -163,7 +169,7 @@ function setAccent(L) {
   document.documentElement.style.setProperty('--accent', c);
   document.documentElement.style.setProperty('--glow', '#' + PAL.glow.toString(16).padStart(6, '0'));
 }
-const TOTAL_CHOICES = () => LEVELS.reduce((n, L) => n + countChoices(L), 0);
+const TOTAL_CHOICES = () => LEVELS.filter(L => L.id <= STORY_END()).reduce((n, L) => n + countChoices(L), 0); // the ending counts the story's choices only
 function countChoices(L) {
   let n = 0; const walk = st => (st || []).forEach(s => { if (s.choice) n++; if (s.then) walk(s.then); if (s.else) walk(s.else); if (s.choice) s.choice.options.forEach(o => walk(o.reply)); });
   L.entities.forEach(e => { if (e.type === 'npc') { walk(e.talk); } }); return n;
@@ -528,7 +534,7 @@ async function finishLevel() {
   save();
   await runScript(L.outro, { key: 'outro', n: 0 });
   if (L.lesson) await lessonPanel(L);
-  if (L.id === LEVELS.length) { await ending(); return; }
+  if (L.endings) { await ending(); return; }
   const learned = S.codex.filter(c => c.level === L.id);
   const unlocks = [];
   const n = cleared();
@@ -536,15 +542,18 @@ async function finishLevel() {
   Object.entries(HAT_UNLOCK).forEach(([k, v]) => { if (v === L.id + 1) unlocks.push(HATS.find(a => a.id === k).name); });
   Object.entries(MARK_UNLOCK).forEach(([k, v]) => { if (v === L.id + 1) unlocks.push(MARKS.find(a => a.id === k).name); });
   F.lastFinished = L.id;
-  if (HEADLESS || AUTO) { S.level = L.id + 1; S.lvl = null; save(); return; }
+  const next = levelById(L.id + 1);
+  if (HEADLESS || AUTO) { if (next) S.level = L.id + 1; S.lvl = null; save(); return; }
   const P = openPanel(`<div class="kicker">Level ${L.id} complete</div><h2>${esc(L.title)}</h2>
     <div class="stars">${[1, 2, 3].map(i => `<span class="${i <= stars ? 'on' : ''}">★</span>`).join('')}</div>
     <div class="stats"><div><b>+${lv.light}</b>light</div><div><b>${S.bestStreak}</b>best streak</div><div><b>${rankOf(S.light)}</b>rank</div></div>
     <h3>What you can do now</h3><ul class="learned">${learned.map(c => `<li><b>${T(c.title)}</b></li>`).join('')}</ul>
     ${lessonScoreHTML(L)}
     ${unlocks.length ? `<p class="unlock">Unlocked in the avatar studio: ${unlocks.map(esc).join(', ')}</p>` : ''}
-    <div class="row"><button class="btn ghost" data-a="sel">Choose a level</button><button class="btn primary" data-a="next">Next level</button></div>`, { cls: 'done', closable: false });
-  P.el.querySelector('[data-a=next]').onclick = () => { sfx('click'); P.close(); startLevel(L.id + 1); };
+    ${next ? '' : '<p class="muted">That is the newest level. More are on the way.</p>'}
+    <div class="row">${next ? '<button class="btn ghost" data-a="sel">Choose a level</button><button class="btn primary" data-a="next">Next level</button>' : '<button class="btn ghost" data-a="title">Back to the title</button><button class="btn primary" data-a="sel">Choose a level</button>'}</div>`, { cls: 'done', closable: false });
+  if (next) P.el.querySelector('[data-a=next]').onclick = () => { sfx('click'); P.close(); startLevel(L.id + 1); };
+  else P.el.querySelector('[data-a=title]').onclick = () => { sfx('click'); P.close(); titleScreen(); };
   P.el.querySelector('[data-a=sel]').onclick = () => { sfx('click'); P.close(); levelSelect(); };
 }
 
@@ -633,12 +642,15 @@ async function ending() {
   F.endingKey = key;
   if (HEADLESS || AUTO) return;
   const totalStars = Object.values(S.stars).reduce((a, b) => a + b, 0);
+  const goOn = levelById(L.id + 1);
   const P = openPanel(`<div class="kicker">The ending you wove</div><h1 class="endt">${esc(CORE.ENDINGS[key].title)}</h1><p class="lead">${esc(CORE.ENDINGS[key].tone)}</p>
     <p>${redeemed ? 'Nox stands at the edge knot now, listening for storms.' : 'Nox stayed in the dark. The Net now goes looking for lost messengers.'}</p>
-    <div class="stats"><div><b>${S.light}</b>light</div><div><b>${totalStars}/90</b>stars</div><div><b>${S.codex.length}</b>concepts in your Codex</div><div><b>${S.bestStreak}</b>best streak</div></div>
+    <div class="stats"><div><b>${S.light}</b>light</div><div><b>${totalStars}/${MAX_STARS()}</b>stars</div><div><b>${S.codex.length}</b>concepts in your Codex</div><div><b>${S.bestStreak}</b>best streak</div></div>
     <p class="muted">There are four endings. ${S.endings.length} found. Your choices about care and caution shaped this one: replay any level from the level menu to try another path.</p>
+    ${goOn ? `<p class="lessonnote">Your story is told, but the Net keeps growing. Level ${goOn.id}, ${esc(goOn.title)}, is open now.</p>` : ''}
     <details class="credits"><summary>Credits: who made this</summary>${creditsHTML()}</details>
-    <div class="row"><button class="btn ghost" data-a="codex">Open my Codex</button><button class="btn ghost" data-a="sel">Choose a level</button><button class="btn primary" data-a="title">Back to the title</button></div>`, { cls: 'ending', wide: true, closable: false });
+    <div class="row"><button class="btn ghost" data-a="codex">Open my Codex</button><button class="btn ghost" data-a="sel">Choose a level</button><button class="btn ${goOn ? 'ghost' : 'primary'}" data-a="title">Back to the title</button>${goOn ? `<button class="btn primary" data-a="goon">Go on to Level ${goOn.id}</button>` : ''}</div>`, { cls: 'ending', wide: true, closable: false });
+  if (goOn) P.el.querySelector('[data-a=goon]').onclick = () => { sfx('click'); P.close(); startLevel(goOn.id); };
   P.el.querySelector('[data-a=codex]').onclick = () => { codexPanel('codex'); };
   P.el.querySelector('[data-a=sel]').onclick = () => { P.close(); levelSelect(); };
   P.el.querySelector('[data-a=title]').onclick = () => { P.close(); titleScreen(); };
@@ -679,7 +691,7 @@ async function startLevel(id, resume) {
 function levelCard(L) {
   if (HEADLESS || AUTO) return Promise.resolve();
   return new Promise(res => {
-    const act = ACTS[Math.ceil(L.id / 10)];
+    const act = actOf(L);
     const P = openPanel(`<div class="kicker">${esc(act.name)} · Level ${L.id} of ${LEVELS.length}</div><h1>${esc(L.title)}</h1><p class="realm">${esc(L.realm)}</p>
       <p class="concept"><b>You will learn:</b> ${esc(L.concept)}</p>${L.lesson ? `<p class="lessonnote">After the vault: a short lesson, a hands-on try and ${L.lesson.interview.length} interview questions.</p>` : ''}<p class="muted">Designed by the ${esc(L.designer)}</p>
       <div class="row"><button class="btn primary">Begin</button></div>`, { cls: 'levelcard', onClose: res, closable: false });
@@ -716,7 +728,7 @@ function titleScreen() {
     <button class="btn ${has ? 'ghost' : 'primary'}" data-a="new">${has ? 'Start a new journey' : 'Begin the journey'}</button>
     ${S.maxLevel > 1 ? '<button class="btn ghost" data-a="sel">Choose a level</button>' : ''}
     <button class="btn ghost" data-a="help">How to play</button><button class="btn ghost" data-a="set">Sound and settings</button></div>
-    <p class="muted small">30 levels · 3 acts · 4 endings · your progress saves by itself</p>`, { cls: 'title', closable: false, onClose: () => { F.onTitle = false; } });
+    <p class="muted small">${LEVELS.length} levels · ${ACTS.length - 1} acts · 4 endings · your progress saves by itself</p>`, { cls: 'title', closable: false, onClose: () => { F.onTitle = false; } });
   F.onTitle = true;
   const on = (a, f) => { const b = P.el.querySelector(`[data-a=${a}]`); if (b) b.onclick = () => { audioInit(); sfx('click'); f(); }; };
   on('cont', () => { P.close(); startLevel(S.level, true); });
@@ -764,7 +776,7 @@ function rebuildAvatar() {
 }
 function levelSelect() {
   if (HEADLESS) return;
-  const P = openPanel(`<div class="kicker">Choose a level</div><h2>The Jewel Net</h2>${[1, 2, 3].map(a => `<h3>${esc(ACTS[a].name)}</h3><div class="lgrid">${LEVELS.slice((a - 1) * 10, a * 10).map(L => {
+  const P = openPanel(`<div class="kicker">Choose a level</div><h2>The Jewel Net</h2>${ACTS.map((A, a) => a).filter(a => a && LEVELS.some(L => actOf(L) === ACTS[a])).map(a => `<h3>${esc(ACTS[a].name)}</h3><div class="lgrid">${LEVELS.filter(L => actOf(L) === ACTS[a]).map(L => {
     const lock = L.id > S.maxLevel, st = S.stars[L.id] || 0;
     return `<button class="lv" data-i="${L.id}" ${lock ? 'disabled' : ''}><span class="n">${L.id}</span><b>${esc(L.title)}</b><small>${esc(L.concept)}</small><span class="st">${lock ? 'Locked' : '★'.repeat(st) + '☆'.repeat(3 - st)}</span></button>`;
   }).join('')}</div>`).join('')}`, { cls: 'select', wide: true });
@@ -846,7 +858,7 @@ function codexPanel(tab) {
     if (t === 'lessons') body = lessonsListHTML();
     if (t === 'journey') {
       const stars = Object.values(S.stars).reduce((a, b) => a + b, 0);
-      body = `<h2>Your journey</h2><div class="stats"><div><b>${rankOf(S.light)}</b>rank</div><div><b>${S.light}</b>light</div><div><b>${stars}/90</b>stars</div><div><b>${S.bestStreak}</b>best streak</div></div>
+      body = `<h2>Your journey</h2><div class="stats"><div><b>${rankOf(S.light)}</b>rank</div><div><b>${S.light}</b>light</div><div><b>${stars}/${MAX_STARS()}</b>stars</div><div><b>${S.bestStreak}</b>best streak</div></div>
         <div class="meters"><div>Care <span class="m"><b style="width:${Math.min(100, Math.max(0, S.harmony) * 9)}%"></b></span></div><div>Caution <span class="m"><b style="width:${Math.min(100, Math.max(0, S.vigilance) * 9)}%"></b></span></div></div>
         <p class="muted">Care grows when you help people; caution grows when you protect secrets and check before you trust. Both shape your ending.</p>`;
     }

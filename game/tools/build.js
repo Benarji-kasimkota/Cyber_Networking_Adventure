@@ -11,7 +11,7 @@ const html = `<!DOCTYPE html>
 <head>
 <meta charset="utf-8">
 <title>Netweaver: The Jewel Net</title>
-<meta name="claude:search" content="Netweaver is a 3D adventure game that teaches networking and cyber security from zero across 30 levels. Walk a colourful world of the Jewel Net, learn packets, IP, routing, DNS, TLS, firewalls, SIEM, pentesting and incident response, and solve an escape room at the end of every level. Choices shape one of four endings.">
+<meta name="claude:search" content="Netweaver is a 3D adventure game that teaches networking and cyber security from zero across 31 levels. Walk a colourful world of the Jewel Net, learn packets, IP, routing, DNS, TLS, firewalls, SIEM, pentesting and incident response, and solve an escape room at the end of every level. Choices shape one of four endings.">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="screen-orientation" content="landscape"><meta name="x5-orientation" content="landscape"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#1d1a39">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
